@@ -46,10 +46,12 @@ I dettagli sono in `docs/requisiti.md`.
 - **Interfaccia:** mobile first. La maggior parte del team usa il telefono.
 
 ## Stato attuale
-- Repository: `Alessandro-Fasoli/ganbaru` (pubblico).
 - Progetto Supabase già creato: nome `ganbaru`, ref `wprdvgxvvyearzpnxcmq`, URL `https://wprdvgxvvyearzpnxcmq.supabase.co`, regione eu-central-2, piano Free. "Enable RLS on new tables automatically" è attivo.
-- Repository rinominato: `ganbaru-milan/ganbaru`. Sito: `https://ganbaru-milan.github.io/ganbaru/`.
-- Fase 1 (account e permessi) scritta: tabelle, regole di accesso, funzioni protette, accesso e pagina Persone. Da installare su Supabase e provare.
+- Repository: `ganbaru-milan/ganbaru` (pubblico; prima si chiamava `Alessandro-Fasoli/ganbaru`). Sito: `https://ganbaru-milan.github.io/ganbaru/`.
+- Fase 1 (account e permessi) installata su Supabase e provata: tabelle, regole di accesso, funzioni protette, accesso, cambio password e pagina Persone.
+- Registrazione libera chiusa in Supabase Auth, password minima 8 caratteri.
+- Account admin: `alessandro.fasoli`. Esistono account di prova `prova.*`, da cancellare dopo le prove.
+- Prossimo passo: Fase 2, home del team.
 - Le risposte alle decisioni sono in `docs/decisioni-aperte.md`.
 
 ## Regole che non cambiano
