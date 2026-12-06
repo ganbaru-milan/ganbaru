@@ -42,6 +42,11 @@ I dettagli sono in `docs/requisiti.md`.
 - **Codice:** semplice e mantenibile da chi non è sviluppatore. Niente build complesse se non servono: va bene HTML, CSS e JavaScript con i moduli ES e la libreria supabase-js caricata da CDN con versione fissata.
 - **Interfaccia:** mobile first. La maggior parte del team usa il telefono.
 
+## Stato attuale
+- Repository: `Alessandro-Fasoli/ganbaru` (pubblico).
+- Progetto Supabase già creato: nome `ganbaru`, ref `wprdvgxvvyearzpnxcmq`, URL `https://wprdvgxvvyearzpnxcmq.supabase.co`, regione eu-central-2, piano Free. "Enable RLS on new tables automatically" è attivo.
+- Nessuna tabella, funzione o utente ancora creati.
+
 ## Regole che non cambiano
 - **Linguaggio:** mai "errori". Si parla di "punti di forza" e "aree di opportunità".
 - **Coffee Talk:** non si registra nel sito.
