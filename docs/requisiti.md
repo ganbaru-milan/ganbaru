@@ -1,0 +1,114 @@
+# Requisiti
+
+## Ruoli e permessi
+| Azione | Team | Manager | Admin |
+|---|---|---|---|
+| Vedere la guida | ✓ | ✓ | ✓ |
+| Vedere i propri dati (obiettivi, check-in condivisi, review condivise) | ✓ | ✓ | ✓ |
+| Proporre o modificare i propri obiettivi in bozza | ✓ | — | — |
+| Preparare il proprio check-in e l'autovalutazione Hansei | ✓ | — | — |
+| Vedere e compilare i dati delle persone assegnate | — | ✓ | ✓ (tutte) |
+| Approvare obiettivi, chiuderli con esito | — | ✓ | ✓ |
+| Creare account del team | — | ✓ | ✓ |
+| Resettare la password di una persona del team | — | ✓ | ✓ |
+| Assegnare il line manager a una persona | — | ✓ (vedi decisioni aperte) | ✓ |
+| Creare, promuovere, disattivare manager | — | — | ✓ |
+| Disattivare account, cancellare i dati di una persona | — | — | ✓ |
+| Modificare contenuti e impostazioni (es. testi della guida, cicli) | — | — | ✓ |
+| Export CSV | — | ✓ (le sue persone) | ✓ (tutto) |
+
+L'unico admin è Alessandro. Un manager è anche una persona del team: può avere a sua volta un line manager e il suo Ganbaru.
+
+## Account
+- **Login:** nome utente e password.
+- **Creazione:** il manager crea l'account con nome, cognome, reparto (es. Vendita, Stockroom) e line manager. Il sistema genera una password temporanea, che il manager comunica alla persona.
+- **Primo accesso:** la persona deve scegliere una nuova password.
+- **Reset:** il manager genera una nuova password temporanea. Anche dopo il reset, la persona deve cambiarla al primo accesso.
+- **Disattivazione:** un account disattivato non può più accedere, ma il suo storico resta all'admin.
+- **Sessione:** resta aperta sul telefono personale, con un pulsante "Esci" sempre visibile.
+
+## Schermate lato team
+
+### 1. Il mio Ganbaru (home)
+Tutto deve stare in poche schermate su telefono.
+- **Benvenuto:** saluto con il nome e il ciclo Kaizen 90 in corso (es. "Kaizen 90 · nov 2026 – gen 2027").
+- **I miei obiettivi:** una card per obiettivo con categoria, titolo, indicatore, scadenza e stato (bozza / approvato / in linea / a rischio / raggiunto). Avviso se manca un obiettivo personal o business.
+- **Prossimo check-in:** mese, stato ("da preparare" / "preparato" / "fatto") e pulsante "Prepara".
+- **Ultimo check-in:** sintesi condivisa dal manager (numeri e prossimi passi).
+- **Prossima Hansei Review:** mese, stato dell'autovalutazione e pulsante "Compila".
+- **Storico:** cicli passati con gli esiti e review condivise.
+
+### 2. I miei obiettivi
+- Scheda a 8 campi, con un massimo di 5 obiettivi e almeno 1 per categoria.
+- Il valore si sceglie dalla lista dei sei.
+- Il test a 5 domande si spunta per ogni obiettivo.
+- La persona può modificare solo le bozze. Gli obiettivi approvati sono in sola lettura, salvo la modifica unica a metà ciclo, che fa il manager.
+- Pulsante "Invia al manager": la bozza diventa "da rivedere" per il manager.
+
+### 3. Prepara il check-in
+Per il mese in corso, la persona compila:
+- la visione del mese;
+- budget personale (%), UPT, ATV;
+- l'attitude;
+- lo stato di ogni obiettivo;
+- di cosa ha bisogno.
+
+### 4. Autovalutazione Hansei
+- **Voti:** 5 comportamenti e 6 valori da 1 a 5, ognuno con un esempio.
+- **Tre domande:** di cosa sono orgoglioso, dove voglio crescere, cosa mi serve.
+- **Invio:** una volta inviata la vede il manager. La persona può correggerla fino a quando la review non è fatta.
+
+### 5. Guida
+Pagina separata e breve. Una scheda per argomento, ognuna leggibile in pochi secondi su telefono:
+- i momenti;
+- check-in;
+- Kaizen 90 (con il test e l'esempio di scheda);
+- Hansei Review;
+- la scala;
+- comportamenti e valori;
+- il nostro anno;
+- chi fa cosa;
+- Coffee Talk.
+
+I contenuti sono in `contenuti.md`. Deve essere più corta e ordinata della guida del prototipo.
+
+### 6. Profilo
+Cambia password ed esci.
+
+## Schermate lato manager
+
+### 1. Panoramica del mese
+- **Riepilogo:** check-in fatti su totale, obiettivi da rivedere, persone senza obiettivi approvati, prossima Hansei Review.
+- **Elenco persone:** per ognuna, stato del check-in del mese, obiettivi del ciclo (approvati su totale) e media dell'ultima Hansei.
+
+### 2. Scheda persona
+- **Kaizen 90 per ciclo** (navigazione tra cicli):
+  - approva, modifica, aggiorna lo stato e chiudi con esito;
+  - la modifica a metà ciclo è consentita una sola volta e va registrata.
+- **Check-in:**
+  - la preparazione della persona compare accanto ai campi del manager;
+  - il manager compila performance, media della checklist dell'ascolto, attitude, stato degli obiettivi, note e prossimi passi;
+  - interruttore "Condividi con la persona".
+- **Hansei Review:**
+  - l'autovalutazione compare accanto ai voti del manager;
+  - il bilancio dei due Kaizen 90 e la media della checklist dell'ascolto del semestre si calcolano da soli;
+  - il manager compila comportamenti, valori e job description (1-5 con esempio), 2 punti di forza, fino a 3 aree di opportunità con azione e supporto, direzione di crescita e spunti per il prossimo Kaizen 90;
+  - interruttore "Condividi con la persona".
+
+### 3. Il mio team
+Elenco delle persone, crea account, reset password e assegnazione del line manager (vedi decisioni aperte).
+
+### 4. Export
+CSV con separatore punto e virgola per check-in, obiettivi e Hansei delle persone visibili.
+
+## Schermate lato admin
+Tutto quello del manager, su tutte le persone, più:
+- **Gestione utenti:** ruoli (team / manager), disattivazione e cancellazione dei dati di una persona.
+- **Impostazioni:** nome del negozio, testi della guida se serve, e la calibrazione, cioè la vista di tutte le Hansei di un periodo affiancate per allineare i voti tra manager.
+- **Export completo.**
+
+## Requisiti generali
+- **Interfaccia:** in italiano.
+- **Accessibilità:** testi leggibili su telefono, pulsanti grandi (almeno 44 px), contrasto alto e navigazione da tastiera.
+- **Conferme:** chiedere conferma prima di eliminare e mostrare un messaggio chiaro dopo ogni salvataggio.
+- **Date:** fuso orario Europa/Roma.

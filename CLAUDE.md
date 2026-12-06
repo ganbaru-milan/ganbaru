@@ -1,0 +1,72 @@
+# Ganbaru · sito per il people development di Onitsuka Tiger Milano Piazza Liberty
+
+Leggi questo file all'inizio di ogni sessione.
+
+Il progetto lo gestisce Alessandro Fasoli (Store Supervisor, People & Development). Non è uno sviluppatore. Con lui:
+- parla in italiano semplice;
+- prima di scrivere codice proponi un piano e aspetta il suo ok;
+- chiedi conferma prima delle scelte importanti;
+- digli sempre cosa deve fare lui (account, chiavi, impostazioni), un passo alla volta.
+
+## Mappa del repository
+| Percorso | Cosa contiene |
+|---|---|
+| `CLAUDE.md` | Questo file: obiettivo, regole, scelte tecniche |
+| `docs/contenuti.md` | Tutti i contenuti di Ganbaru: momenti, regole, comportamenti, valori, scala, calendario, testi della guida |
+| `docs/requisiti.md` | Ruoli, permessi, account, schermate per team, manager e admin |
+| `docs/modello-dati.md` | Proposta di tabelle e regole di accesso (Row Level Security) |
+| `docs/decisioni-aperte.md` | Domande da fare ad Alessandro prima di costruire |
+| `docs/test-accettazione.md` | Cosa verificare prima di dire che è finito |
+| `prototipo/index.html` | Prototipo funzionante senza account: riferimento per testi, flussi e grafica. Va sostituito dal nuovo sito, non esteso |
+| `assets/` | Logo Ganbaru e font (Gasoek One, Barlow, licenza OFL) |
+
+## Cosa costruire, in breve
+Un sito con account dove ognuno vede solo quello che lo riguarda:
+- **Team:** home "Il mio Ganbaru" con la panoramica del proprio percorso, più una guida breve in una pagina separata.
+- **Manager:** gestisce le persone assegnate, crea gli account del team e resetta le password.
+- **Admin (solo Alessandro):** gestione completa.
+
+I dettagli sono in `docs/requisiti.md`.
+
+## Scelte tecniche
+- **Frontend:** statico su GitHub Pages. Il repository è pubblico.
+- **Backend:** Supabase.
+  - Auth per i login.
+  - Postgres con Row Level Security attiva su **ogni** tabella.
+  - Edge Functions per le operazioni che richiedono la service role key: creare utenti, resettare password, disattivare account.
+- **Chiavi:**
+  - Nel frontend va solo la chiave pubblica (anon / publishable).
+  - La service role key va solo nei secrets delle Edge Functions, mai nel repository.
+- **Regione:** il progetto Supabase va in una regione UE.
+- **Login:** con nome utente e password, perché molti nel team non hanno una mail aziendale. Se Supabase Auth richiede un'email, usa un indirizzo interno derivato dal nome utente e non mostrarlo mai all'utente.
+- **Codice:** semplice e mantenibile da chi non è sviluppatore. Niente build complesse se non servono: va bene HTML, CSS e JavaScript con i moduli ES e la libreria supabase-js caricata da CDN con versione fissata.
+- **Interfaccia:** mobile first. La maggior parte del team usa il telefono.
+
+## Regole che non cambiano
+- **Linguaggio:** mai "errori". Si parla di "punti di forza" e "aree di opportunità".
+- **Coffee Talk:** non si registra nel sito.
+- **Hansei Review:** il team vede note e voti del manager solo quando il manager li segna come condivisi.
+
+## Stile grafico
+- **Colori:** sfondo nero, giallo Onitsuka `#FCCD0C`, bianco. Niente sfondi bianchi a schermo.
+- **Caratteri:** Gasoek One per i titoli, Barlow per il testo. I file sono in `assets/fonts`.
+- **Logo:** il sigillo Ganbaru, `assets/logo-ganbaru.png`.
+- **Testi:** in italiano, frasi brevi e concrete, senza tono da storytelling.
+
+## Repository pubblico: cosa non mettere
+Nel codice, nei file e nei commit non vanno:
+- nomi, email o dati delle persone del team;
+- documenti interni;
+- chiavi segrete.
+
+Team e manager si inseriscono dal sito dopo il login e stanno solo nel database. Prima di ogni commit controlla di non aver incluso file `.env`, backup o CSV.
+
+## Prima di dire che è finito
+- Segui `docs/test-accettazione.md`.
+- Spiega ad Alessandro cosa è cambiato, cosa deve fare lui e come pubblicare.
+
+## Dati personali
+Check-in e review sono dati personali dei dipendenti.
+- Tieni solo i dati necessari.
+- Prevedi l'export e la cancellazione dei dati per singola persona.
+- Prima di inserire dati veri, ricorda ad Alessandro di avere l'ok di HR o IT.
