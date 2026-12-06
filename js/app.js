@@ -5,6 +5,9 @@ import { vistaAccesso, vistaCambioPassword } from "./viste/accesso.js";
 import { vistaHome } from "./viste/home.js";
 import { vistaPersone } from "./viste/persone.js";
 import { vistaProfilo } from "./viste/profilo.js";
+import { vistaObiettivi } from "./viste/obiettivi.js";
+import { vistaCheckin } from "./viste/checkin.js";
+import { vistaHansei } from "./viste/hansei.js";
 
 // Quello che sappiamo dell'utente collegato
 export const stato = { profilo: null, negozi: [] };
@@ -14,6 +17,9 @@ const menu = $("#menu");
 
 const PAGINE = {
   "": { titolo: "Il mio Ganbaru", vista: vistaHome },
+  obiettivi: { titolo: "I miei obiettivi", vista: vistaObiettivi, solo: ["team", "manager"] },
+  checkin: { titolo: "Prepara il check-in", vista: vistaCheckin, solo: ["team", "manager"] },
+  hansei: { titolo: "Autovalutazione Hansei", vista: vistaHansei, solo: ["team", "manager"] },
   persone: { titolo: "Persone", vista: vistaPersone, solo: ["manager", "admin"] },
   profilo: { titolo: "Profilo", vista: vistaProfilo },
 };
@@ -25,7 +31,9 @@ function disegnaMenu() {
     menu.hidden = true;
     return;
   }
-  const attuale = location.hash.replace(/^#\/?/, "");
+  const pagina = location.hash.replace(/^#\/?/, "").split("/")[0];
+  // Le pagine del proprio percorso stanno sotto "Home"
+  const attuale = ["obiettivi", "checkin", "hansei"].includes(pagina) ? "" : pagina;
   const voci = [["", "Home"], ...(gestisce() ? [["persone", "Persone"]] : []), ["profilo", "Profilo"]];
   menu.hidden = false;
   menu.innerHTML = voci
@@ -77,6 +85,7 @@ async function mostra() {
     console.error(err);
     app.innerHTML = `<div class="riquadro-avviso" role="alert">${esc(messaggioErrore(err))}</div>`;
   }
+  scrollTo(0, 0);
   app.focus({ preventScroll: true });
 }
 

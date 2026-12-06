@@ -12,7 +12,7 @@ Date: 6 dicembre 2026.
    - **non** vede i colleghi manager né il proprio line manager.
 2. **Assegnazione del line manager:** la possono cambiare l'admin e anche i manager (nel proprio negozio).
 3. **Cosa vede la persona del check-in:** quando il manager lo condivide, la persona vede **tutto**: numeri, checklist dell'ascolto, attitude, stato degli obiettivi, note e prossimi passi.
-4. **Calibrazione:** non serve nella prima versione. Va pronta **entro gennaio 2027**, prima della Hansei Review di febbraio.
+4. **Calibrazione:** non serve nella prima versione. Va pronta **entro maggio 2027**, prima della prima Hansei Review di giugno.
 5. **Notifiche:** nessuna per ora. Basta la home, che mostra cosa c'è da fare.
 6. **Più negozi:** il sito serve **da subito a due negozi**, Piazza Liberty e Corso Como.
    - Ogni persona ha il campo "negozio".
@@ -25,3 +25,11 @@ Date: 6 dicembre 2026.
 11. **Manager e account:** i manager creano account del team e generano nuove password solo per le persone del team. Gli account dei manager li gestiscono gli admin.
 12. **Admin:** possono esserci più admin: Alessandro e un altro manager, da indicare. Un account admin serve **solo** a gestire il sito: non ha un percorso personale e non fa da line manager. Chi è admin ha anche un account personale da manager, con il suo Ganbaru.
 13. **I manager hanno il loro Ganbaru:** lo ricevono dal proprio line manager.
+14. **Calendario corretto** (7 dicembre 2026). Il calendario della presentazione era sbagliato. Quello giusto:
+    - **Kaizen 90:** segue i trimestri dell'anno solare, con kick-off a gennaio, aprile, luglio e ottobre;
+    - **Hansei Review:** a giugno (chiude i cicli 1 e 2) e a dicembre (chiude i cicli 3 e 4), sempre preceduta dalla calibrazione dei manager;
+    - **check-in:** a febbraio, marzo, maggio, agosto, settembre e novembre;
+    - **partenza:** gennaio 2027, senza pilot.
+15. **Autovalutazione Hansei:** si apre il mese prima della review, cioè a maggio e a novembre.
+16. **Bozza degli obiettivi del ciclo nuovo:** si può scrivere dall'ultimo mese del ciclo prima, per esempio a dicembre per gennaio, così arriva pronta al kick-off.
+17. **Rilascio al team:** il team entra nel sito quando è pronta anche la Fase 3, il lato manager.

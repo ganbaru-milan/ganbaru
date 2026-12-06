@@ -16,16 +16,17 @@ Fonte: la presentazione Ganbaru mostrata al team il 29 novembre 2026. I testi de
 ## I momenti
 | Momento | Quando | Durata | Con chi | Di cosa si parla |
 |---|---|---|---|---|
-| Check-in mensile | Ogni mese, nelle prime due settimane | 30 min | Il proprio line manager | Numeri, attitude e Kaizen 90 |
-| Kaizen 90 | Kick-off a novembre, febbraio, maggio, agosto | 45 min | Il proprio line manager | Gli obiettivi del trimestre |
-| Hansei Review | Febbraio e agosto | 60-75 min | Il proprio line manager | Il semestre: risultati, comportamenti, valori |
-| Coffee Talk (accanto a Ganbaru) | Ogni 6 settimane, da lunedì a mercoledì, durante il turno | 20 min | Alessandro | Come sta andando, senza valutazioni |
+| Check-in mensile | Febbraio, marzo, maggio, agosto, settembre, novembre, nelle prime due settimane | 30 min | Il proprio line manager | Numeri, attitude e Kaizen 90 |
+| Kaizen 90 | Kick-off a gennaio, aprile, luglio, ottobre | 45 min | Il proprio line manager | Gli obiettivi del trimestre |
+| Hansei Review | Giugno e dicembre | 60-75 min | Il proprio line manager | Il semestre: risultati, comportamenti, valori |
+| Coffee Talk (accanto a Ganbaru) | Ogni 6 settimane, tutto l'anno, da lunedì a mercoledì, durante il turno | 20 min | — | Come sta andando, senza valutazioni |
 
 ### Check-in mensile
 - **Performance:** i numeri del mese, cioè budget personale (%), UPT, ATV e media della checklist dell'ascolto.
 - **Attitude:** come la persona ha lavorato sul piano vendita e con il team.
 - **Kaizen 90:** a che punto sono gli obiettivi del trimestre (in linea / a rischio / raggiunto).
 - **Come si svolge:**
+  - nei mesi senza kick-off né Hansei Review: febbraio, marzo, maggio, agosto, settembre, novembre;
   - sempre con lo stesso manager, nelle prime due settimane del mese;
   - parla prima la persona: il check-in parte dalla sua visione del mese;
   - la persona può prepararla sul sito (visione del mese, numeri, stato degli obiettivi, di cosa ha bisogno).
@@ -59,8 +60,8 @@ Kaizen vuol dire cambiare in meglio, a piccoli passi. Ogni 90 giorni la persona 
 **Esempi**
 | Vago | Verificabile |
 |---|---|
-| Migliorare sul prodotto | Supero il quiz prodotto FW26 con almeno 9 su 10 entro il 30 novembre |
-| Vendere più accessori | Porto il mio UPT da [x] a [y] entro fine gennaio |
+| Migliorare sul prodotto | Supero il quiz prodotto FW26 con almeno 9 su 10 entro il 31 marzo |
+| Vendere più accessori | Porto il mio UPT da [x] a [y] entro fine marzo |
 
 **La scheda: 8 campi per obiettivo, con un esempio**
 | Campo | Esempio |
@@ -69,15 +70,15 @@ Kaizen vuol dire cambiare in meglio, a piccoli passi. Ogni 90 giorni la persona 
 | 2. Perché | Il negozio cresce sull'APAC e io imparo a spiegare il prodotto |
 | 3. Indicatore | Da 0 a 3 formazioni |
 | 4. Prova | Calendario dei brief e materiale preparato |
-| 5. Scadenza | 31 gennaio |
-| 6. Tappe | Prima formazione a novembre, seconda a dicembre |
+| 5. Scadenza | 31 marzo |
+| 6. Tappe | Prima formazione a gennaio, seconda a febbraio |
 | 7. Supporto | Un'ora a settimana fuori dal piano per prepararle |
 | 8. Valore | Ownership (uno dei sei valori) |
 
-**Cicli:** iniziano a novembre, febbraio, maggio e agosto. Ognuno dura 3 mesi (es. nov–gen, feb–apr, mag–lug, ago–ott).
+**Cicli:** seguono i trimestri dell'anno solare. Iniziano a gennaio, aprile, luglio e ottobre e durano 3 mesi: gen–mar, apr–giu, lug–set, ott–dic.
 
 ### Hansei Review
-Hansei vuol dire riflettere su se stessi per capire dove andare. A febbraio e ad agosto si fa un 1to1 lungo sul semestre appena chiuso.
+Hansei vuol dire riflettere su se stessi per capire dove andare. A giugno e a dicembre si fa un 1to1 lungo sul semestre. Quella di giugno chiude i cicli di gennaio e aprile, quella di dicembre i cicli di luglio e ottobre.
 
 **Lo spirito**
 1. Punti di forza e aree di opportunità, mai errori.
@@ -92,7 +93,7 @@ Hansei vuol dire riflettere su se stessi per capire dove andare. A febbraio e ad
   - dove voglio crescere;
   - cosa mi serve.
 - **Il manager** raccoglie i dati del semestre e il punto di vista degli altri manager.
-- **La calibrazione:** i manager allineano i voti, così ogni livello vale lo stesso per tutti.
+- **La calibrazione:** prima di ogni Hansei Review i manager allineano i voti, così ogni livello vale lo stesso per tutti.
 
 **La review: 4 parti**
 1. **Bilancio (15 min):** KPI e risultati dei due Kaizen 90. Solo fatti.
@@ -134,30 +135,33 @@ Il 3 vuol dire «fai bene il tuo lavoro». Ogni voto ha un esempio e, dove c'è 
 
 ## Coffee Talk
 - **Formato:** un caffè per condividere come sta andando e le proprie idee. Ci si confronta, non si valuta: niente KPI, schede o valutazioni.
-- **Ritmo:** ogni 6 settimane, 20 minuti, da lunedì a mercoledì durante il turno.
+- **Ritmo:** ogni 6 settimane, tutto l'anno, 20 minuti, da lunedì a mercoledì durante il turno.
 - **Tre regole:**
   - si parla liberamente;
   - resta tra noi;
   - non è un obbligo.
 - **Nel sito:** non si registra. Al massimo compare nella guida.
 
-## Il nostro anno (novembre 2026 – ottobre 2027)
+## Il nostro anno (gennaio – dicembre 2027)
+Si parte a gennaio 2027 con il primo kick-off, senza pilot. Primo check-in a febbraio, prima Hansei Review a giugno 2027.
+
 | Mese | Momento |
 |---|---|
-| Novembre | Kick-off Kaizen 90 (ciclo 1) |
-| Dicembre | Check-in |
-| Gennaio | Check-in |
-| Febbraio | Hansei Review + kick-off (ciclo 2) |
+| Gennaio | Kick-off Kaizen 90 (ciclo 1, gen–mar) |
+| Febbraio | Check-in |
 | Marzo | Check-in |
-| Aprile | Check-in |
-| Maggio | Kick-off (ciclo 3) |
-| Giugno | Check-in |
-| Luglio | Check-in |
-| Agosto | Hansei Review + kick-off (ciclo 4) |
+| Aprile | Kick-off Kaizen 90 (ciclo 2, apr–giu) |
+| Maggio | Check-in |
+| Giugno | Calibrazione dei manager + Hansei Review (cicli 1 e 2) |
+| Luglio | Kick-off Kaizen 90 (ciclo 3, lug–set) |
+| Agosto | Check-in |
 | Settembre | Check-in |
-| Ottobre | Check-in |
+| Ottobre | Kick-off Kaizen 90 (ciclo 4, ott–dic) |
+| Novembre | Check-in |
+| Dicembre | Calibrazione dei manager + Hansei Review (cicli 3 e 4) |
 
-- All'inizio di ogni ciclo, al team meeting, il management presenta le priorità del trimestre.
+- Il Coffee Talk va avanti tutto l'anno, ogni 6 settimane, e non si registra nel sito.
+- All'inizio di ogni trimestre, al team meeting, il management presenta le priorità.
 - Nei periodi più intensi (Natale, saldi, settimane della moda) i momenti si spostano nelle fasce più tranquille.
 
 ## Chi fa cosa

@@ -31,7 +31,7 @@ Gli admin sono Alessandro e un altro manager. Un account admin serve solo a gest
 
 ### 1. Il mio Ganbaru (home)
 Tutto deve stare in poche schermate su telefono.
-- **Benvenuto:** saluto con il nome e il ciclo Kaizen 90 in corso (es. "Kaizen 90 · nov 2026 – gen 2027").
+- **Benvenuto:** saluto con il nome e il ciclo Kaizen 90 in corso (es. "Kaizen 90 · gen – mar 2027").
 - **I miei obiettivi:** una card per obiettivo con categoria, titolo, indicatore, scadenza e stato (bozza / approvato / in linea / a rischio / raggiunto). Avviso se manca un obiettivo personal o business.
 - **Prossimo check-in:** mese, stato ("da preparare" / "preparato" / "fatto") e pulsante "Prepara".
 - **Ultimo check-in:** sintesi condivisa dal manager (numeri e prossimi passi).
@@ -46,7 +46,7 @@ Tutto deve stare in poche schermate su telefono.
 - Pulsante "Invia al manager": la bozza diventa "da rivedere" per il manager.
 
 ### 3. Prepara il check-in
-Per il mese in corso, la persona compila:
+Nei mesi di check-in (febbraio, marzo, maggio, agosto, settembre, novembre) la persona compila:
 - la visione del mese;
 - budget personale (%), UPT, ATV;
 - l'attitude;

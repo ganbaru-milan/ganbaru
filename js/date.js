@@ -1,10 +1,17 @@
-// Date e cicli di Ganbaru, sempre con il fuso orario di Roma
+// Date e cicli di Ganbaru, sempre con il fuso orario di Roma.
+// Calendario:
+//  - Kaizen 90 segue i trimestri: kick-off a gennaio, aprile, luglio, ottobre;
+//  - Hansei Review a giugno e dicembre;
+//  - check-in negli altri mesi: febbraio, marzo, maggio, agosto, settembre, novembre.
 
 const MESI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
 const MESI_LUNGHI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto",
   "settembre", "ottobre", "novembre", "dicembre"];
 
-// Anno e mese di oggi a Roma: { anno: 2026, mese: 12 }
+export const MESI_CHECKIN = [2, 3, 5, 8, 9, 11];
+export const MESI_HANSEI = [6, 12];
+
+// Anno e mese di oggi a Roma: { anno: 2027, mese: 1 }
 export function oggiRoma() {
   const parti = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "numeric" })
     .formatToParts(new Date());
@@ -14,25 +21,67 @@ export function oggiRoma() {
   };
 }
 
-// Ciclo Kaizen 90 di un mese: i cicli iniziano a novembre, febbraio, maggio e agosto
+// Sposta un mese di n mesi (anche negativi)
+export function sposta({ anno, mese }, n) {
+  const t = anno * 12 + (mese - 1) + n;
+  return { anno: Math.floor(t / 12), mese: (t % 12) + 1 };
+}
+
+// Ciclo Kaizen 90 di un mese: il trimestre che lo contiene
 export function cicloKaizen({ anno, mese } = oggiRoma()) {
-  const inizi = [11, 8, 5, 2];
-  let a = anno;
-  let m = inizi.find((x) => mese >= x);
-  if (!m) { m = 11; a = anno - 1; }
-  return { anno: a, mese: m };
+  return { anno, mese: Math.floor((mese - 1) / 3) * 3 + 1 };
 }
 
 export function etichettaCiclo(c = cicloKaizen()) {
-  const fine = new Date(c.anno, c.mese - 1 + 2, 1);
-  return `Kaizen 90 · ${MESI[c.mese - 1]} ${c.anno} – ${MESI[fine.getMonth()]} ${fine.getFullYear()}`;
+  const fine = sposta(c, 2);
+  return `Kaizen 90 · ${MESI[c.mese - 1]} – ${MESI[fine.mese - 1]} ${fine.anno}`;
 }
 
-// Prossima Hansei Review: febbraio o agosto
+// Prossima Hansei Review (o quella del mese in corso): giugno o dicembre
 export function prossimaHansei({ anno, mese } = oggiRoma()) {
-  if (mese <= 2) return { anno, mese: 2 };
-  if (mese <= 8) return { anno, mese: 8 };
-  return { anno: anno + 1, mese: 2 };
+  return { anno, mese: mese <= 6 ? 6 : 12 };
+}
+
+// I due cicli chiusi da una Hansei: giugno → gennaio e aprile; dicembre → luglio e ottobre
+export const cicliDellaHansei = (h) => [sposta(h, -5), sposta(h, -2)];
+
+// Prossimo mese di check-in (o quello in corso)
+export function prossimoCheckin(da = oggiRoma()) {
+  let m = da;
+  while (!MESI_CHECKIN.includes(m.mese)) m = sposta(m, 1);
+  return m;
 }
 
 export const etichettaMese = ({ anno, mese }) => `${MESI_LUNGHI[mese - 1]} ${anno}`;
+export const meseBreve = ({ anno, mese }) => `${MESI[mese - 1]} ${anno}`;
+
+// Per il database: { anno: 2027, mese: 1 } → "2027-01-01" e viceversa
+export const aData = ({ anno, mese }) => `${anno}-${String(mese).padStart(2, "0")}-01`;
+export const daData = (s) => ({ anno: Number(s.slice(0, 4)), mese: Number(s.slice(5, 7)) });
+export const stessoMese = (a, b) => a.anno === b.anno && a.mese === b.mese;
+
+// Ganbaru parte a gennaio 2027: prima di allora si lavora sul primo ciclo
+export const AVVIO = { anno: 2027, mese: 1 };
+const prima = (a, b) => a.anno * 12 + a.mese < b.anno * 12 + b.mese;
+export const primaDi = prima;
+
+// Il "mese di Ganbaru": oggi, oppure gennaio 2027 se non siamo ancora partiti
+export function oggiGanbaru() {
+  const o = oggiRoma();
+  return prima(o, AVVIO) ? AVVIO : o;
+}
+
+// Cicli in cui la persona può scrivere obiettivi:
+// il ciclo in corso e, nell'ultimo mese, anche quello successivo
+export function cicliScrivibili() {
+  const o = oggiRoma();
+  if (prima(o, AVVIO)) return [AVVIO];
+  const c = cicloKaizen(o);
+  return o.mese === c.mese + 2 ? [c, sposta(c, 3)] : [c];
+}
+
+// Un momento (check-in o Hansei) si prepara nel suo mese e nel mese prima
+export function preparabile(momento) {
+  const o = oggiRoma();
+  return stessoMese(o, momento) || stessoMese(sposta(o, 1), momento);
+}
