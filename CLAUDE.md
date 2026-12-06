@@ -17,6 +17,9 @@ Il progetto lo gestisce Alessandro Fasoli (Store Supervisor, People & Developmen
 | `docs/modello-dati.md` | Proposta di tabelle e regole di accesso (Row Level Security) |
 | `docs/decisioni-aperte.md` | Domande da fare ad Alessandro prima di costruire |
 | `docs/test-accettazione.md` | Cosa verificare prima di dire che è finito |
+| `index.html`, `css/`, `js/` | Il sito vero (GitHub Pages). `js/config.js` ha l'URL e la chiave pubblica di Supabase |
+| `supabase/migrations/` | Tabelle e regole di accesso del database |
+| `supabase/functions/` | Funzioni protette: crea-utente, reset-password, gestisci-ruolo, cancella-persona |
 | `prototipo/index.html` | Prototipo funzionante senza account: riferimento per testi, flussi e grafica. Va sostituito dal nuovo sito, non esteso |
 | `assets/` | Logo Ganbaru e font (Gasoek One, Barlow, licenza OFL) |
 
@@ -43,9 +46,13 @@ I dettagli sono in `docs/requisiti.md`.
 - **Interfaccia:** mobile first. La maggior parte del team usa il telefono.
 
 ## Stato attuale
-- Repository: `Alessandro-Fasoli/ganbaru` (pubblico).
 - Progetto Supabase già creato: nome `ganbaru`, ref `wprdvgxvvyearzpnxcmq`, URL `https://wprdvgxvvyearzpnxcmq.supabase.co`, regione eu-central-2, piano Free. "Enable RLS on new tables automatically" è attivo.
-- Nessuna tabella, funzione o utente ancora creati.
+- Repository: `ganbaru-milan/ganbaru` (pubblico; prima si chiamava `Alessandro-Fasoli/ganbaru`). Sito: `https://ganbaru-milan.github.io/ganbaru/`.
+- Fase 1 (account e permessi) installata su Supabase e provata: tabelle, regole di accesso, funzioni protette, accesso, cambio password e pagina Persone.
+- Registrazione libera chiusa in Supabase Auth, password minima 8 caratteri.
+- Account admin: `alessandro.fasoli`. Esistono account di prova `prova.*`, da cancellare dopo le prove.
+- Prossimo passo: Fase 2, home del team.
+- Le risposte alle decisioni sono in `docs/decisioni-aperte.md`.
 
 ## Regole che non cambiano
 - **Linguaggio:** mai "errori". Si parla di "punti di forza" e "aree di opportunità".

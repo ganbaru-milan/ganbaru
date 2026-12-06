@@ -2,14 +2,21 @@
 
 Chiedi queste cose ad Alessandro prima di costruire le parti che ne dipendono. Quando ti risponde, scrivi la risposta qui sotto e togli la domanda dall'elenco.
 
-1. **Visibilità dei manager:** un manager vede solo le persone di cui è line manager, o tutte le persone del negozio?
-2. **Assegnazione del line manager:** chi può cambiare il line manager di una persona, l'admin soltanto o anche i manager?
-3. **Cosa vede la persona del check-in:** tutto quello che scrive il manager quando lo condivide, o solo numeri e prossimi passi?
-4. **Calibrazione:** la vista per allineare i voti Hansei tra manager serve già dalla prima versione o dopo?
-5. **Notifiche:** servono promemoria (es. "prepara il check-in") o per ora basta la home?
-6. **Più negozi:** il sito resta solo per Piazza Liberty, o in futuro anche per Corso Como? Se sì, aggiungere fin da subito il campo "negozio".
-7. **Dati di prova:** Alessandro vuole importare quello che è già stato inserito nel prototipo? Il prototipo esporta un backup JSON.
-8. **Indirizzo del sito:** quale nome usare per il repository e per il link (es. ganbaru)?
+(Nessuna domanda aperta al momento.)
 
 ## Risposte
-(da compilare)
+Date: 6 dicembre 2026.
+
+1. **Visibilità dei manager:** un manager vede e compila i dati di tutte le persone del **proprio negozio**, non solo di quelle di cui è line manager. Vede e compila anche le persone dell'altro negozio di cui è line manager: i percorsi possono essere seguiti da un manager dell'altro team.
+2. **Assegnazione del line manager:** la possono cambiare l'admin e anche i manager (nel proprio negozio).
+3. **Cosa vede la persona del check-in:** quando il manager lo condivide, la persona vede **tutto**: numeri, checklist dell'ascolto, attitude, stato degli obiettivi, note e prossimi passi.
+4. **Calibrazione:** non serve nella prima versione. Va pronta **entro gennaio 2027**, prima della Hansei Review di febbraio.
+5. **Notifiche:** nessuna per ora. Basta la home, che mostra cosa c'è da fare.
+6. **Più negozi:** il sito serve **da subito a due negozi**, Piazza Liberty e Corso Como.
+   - Ogni persona ha il campo "negozio".
+   - Ogni manager vede il proprio negozio, più le persone dell'altro negozio di cui è line manager (vedi punto 1).
+   - Eccezione: il **senior store manager** vede entrambi i negozi. È un manager con un'opzione in più, non un admin.
+7. **Dati di prova:** nessuna importazione dal prototipo. Si parte da zero.
+8. **Indirizzo del sito:** Alessandro ha rinominato il suo account GitHub. Nuovo nome: `ganbaru-milan`. Il repository è `ganbaru-milan/ganbaru` e il link sarà `ganbaru-milan.github.io/ganbaru`. Niente organizzazione.
+9. **Coffee Talk:** nella guida non si scrive con chi si fa (togliere "con Alessandro").
+10. **Piano Supabase:** si resta sul piano Free. Se il progetto va in pausa dopo 7 giorni senza uso, Alessandro lo riattiva dal pannello.
