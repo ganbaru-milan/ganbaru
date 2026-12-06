@@ -1,47 +1,57 @@
-# Modello dati (proposta)
+# Modello dati
 
-Questa è una proposta di partenza: adattala se trovi una soluzione più semplice, ma spiega ad Alessandro cosa cambi.
+Le tabelle sono in `supabase/migrations/`. Questo file le spiega in breve.
+
+## Cosa è cambiato rispetto alla proposta iniziale
+- **Negozi:** c'è la tabella `negozi` (Piazza Liberty, Corso Como) e ogni persona ha un negozio.
+- **Senior store manager:** è un manager con `vede_tutti_i_negozi = true`.
+- **Parte della persona separata da quella del manager:** la preparazione del check-in e l'autovalutazione Hansei sono in tabelle a parte. Così le regole di accesso sono semplici e sicure: la persona scrive solo nelle sue tabelle, e i campi del manager non le arrivano finché non sono condivisi.
+- **Prossimi passi:** nel check-in sono un campo separato dalle note.
 
 ## Tabelle
-| Tabella | Campi principali | Note |
+| Tabella | Cosa contiene | Chi scrive |
 |---|---|---|
-| `profiles` | id (= auth.users.id), username, nome, cognome, reparto, ruolo (`team`/`manager`/`admin`), line_manager_id, attivo, deve_cambiare_password, creato_il | Una riga per persona |
-| `goals` | id, person_id, ciclo (data di inizio, es. 2026-11-01), categoria (`personal`/`business`), obiettivo, perche, indicatore, prova, scadenza, tappe, supporto, valore, test (jsonb, 5 booleani), stato (`bozza`/`da_rivedere`/`approvato`), avanzamento (`in_linea`/`a_rischio`/`raggiunto`), esito (`raggiunto`/`parziale`/`non_raggiunto`), nota_esito, modificato_meta_ciclo (bool), aggiornato_il | Massimo 5 per persona e ciclo |
-| `checkins` | id, person_id, mese (primo giorno del mese), manager_id, data, budget_pct, upt, atv, ascolto_media, attitude, note, stati_obiettivi (jsonb), preparazione (jsonb: visione, attitude, bisogno, numeri, stati), fatto (bool), condiviso (bool), aggiornato_il | Uno per persona e mese |
-| `hansei` | id, person_id, periodo (es. 2027-02-01), manager_id, data, bilancio, voti (jsonb: comportamenti e valori con voto ed esempio, job description), forza_1, forza_2, opportunita (jsonb, fino a 3 con area, azione, supporto), direzione, spunti, autovalutazione (jsonb: voti, esempi, tre domande), autovalutazione_inviata (bool), fatta (bool), condivisa (bool), aggiornato_il | Una per persona e periodo |
-| `audit_log` | id, chi, azione, su_chi, quando | Facoltativa: chi ha creato account, resettato password, cancellato dati |
+| `negozi` | id e nome del negozio | Nessuno dal sito |
+| `profiles` | Una riga per persona: username, nome, cognome, reparto, negozio, ruolo (`team`/`manager`/`admin`), `vede_tutti_i_negozi`, line manager, attivo, `deve_cambiare_password` | Le funzioni protette. Il manager cambia solo nome, cognome, reparto e line manager |
+| `goals` | Obiettivi Kaizen 90: ciclo, categoria, gli 8 campi, test (5 sì/no), stato (`bozza`/`da_rivedere`/`approvato`), avanzamento, esito, modifica a metà ciclo | La persona (solo bozze) e il manager |
+| `checkin_preparazioni` | La preparazione della persona: visione, numeri, attitude, stato degli obiettivi, di cosa ha bisogno, `inviata` | Solo la persona, finché il check-in non è fatto |
+| `checkins` | La parte del manager: numeri, checklist dell'ascolto, attitude, stati, note, prossimi passi, `fatto`, `condiviso` | Solo il manager |
+| `hansei_autovalutazioni` | Voti ed esempi della persona, le tre domande, `inviata` | Solo la persona, finché la review non è fatta |
+| `hansei` | La parte del manager: bilancio, voti, punti di forza, aree di opportunità, direzione, spunti, `fatta`, `condivisa` | Solo il manager |
+| `audit_log` | Chi ha creato account, resettato password, cambiato ruoli, cancellato dati. Solo id, niente nomi | Solo le funzioni protette. Lo legge solo l'admin |
+
+## Chi gestisce chi
+Funzione `puo_gestire_da(chi, persona)`. È vera se chi ha l'account attivo, non è la persona stessa, e vale una di queste condizioni:
+- è admin;
+- è manager e la persona non è admin, e inoltre la persona è nel suo negozio, oppure ha lui come line manager, oppure lui è senior store manager.
+
+Nessuno gestisce i propri dati da manager: il proprio check-in e la propria Hansei li compila il proprio line manager.
 
 ## Regole di accesso (Row Level Security)
-- **`profiles`:**
-  - ognuno legge il proprio profilo;
-  - il manager legge e modifica i profili di cui è line manager;
-  - l'admin legge e modifica tutto.
-- **`goals`:**
-  - la persona legge i propri obiettivi e inserisce o modifica solo quelli in `bozza` o `da_rivedere`;
-  - il manager legge e modifica quelli delle sue persone;
-  - l'admin legge e modifica tutto.
-- **`checkins`:**
-  - la persona scrive solo il campo `preparazione` del proprio check-in;
-  - la persona legge i campi del manager solo se `condiviso = true`;
-  - manager e admin leggono e scrivono come sopra.
-- **`hansei`:**
-  - la persona scrive solo `autovalutazione` e `autovalutazione_inviata`, finché `fatta = false`;
-  - la persona legge voti e note del manager solo se `condivisa = true`;
-  - manager e admin leggono e scrivono come sopra.
-- **Campi riservati:** se la RLS da sola non basta per nascondere i campi del manager alla persona, usa viste o funzioni dedicate che restituiscono solo i campi permessi.
-- **Ruolo:** il ruolo si legge sempre dal database, non da quello che dice il browser.
+- **Persone:** ognuno legge il proprio profilo e quelli che gestisce.
+- **Obiettivi:**
+  - la persona legge i suoi e scrive solo bozze;
+  - non può approvare, né mettere esiti o stati.
+- **Check-in e Hansei del manager:** la persona li vede solo se sono condivisi.
+- **Preparazione e autovalutazione:** il manager le vede solo quando la persona le invia.
+- **Regole controllate dal database:**
+  - massimo 5 obiettivi per ciclo;
+  - un obiettivo approvato non torna in bozza;
+  - un obiettivo approvato si modifica una sola volta a metà ciclo, e la modifica resta registrata.
+- **Ruolo:** si legge sempre dal database.
 
-## Edge Functions (con service role key)
-| Funzione | Chi può chiamarla | Cosa fa |
+## Funzioni protette (Edge Functions, in `supabase/functions/`)
+| Funzione | Chi | Cosa fa |
 |---|---|---|
-| `crea-utente` | Manager, admin | Crea l'utente Auth e il profilo, genera una password temporanea e imposta `deve_cambiare_password = true`. Un manager può creare solo profili `team` con sé stesso come line manager. |
-| `reset-password` | Manager (solo per le sue persone), admin | Genera una nuova password temporanea e imposta `deve_cambiare_password = true`. |
-| `gestisci-ruolo` | Solo admin | Cambia il ruolo, disattiva o riattiva un account. |
-| `cancella-persona` | Solo admin | Cancella i dati di una persona (diritto all'oblio), dopo una conferma. |
+| `crea-utente` | Manager, admin | Crea account e profilo con password temporanea. Il manager crea solo `team` nel proprio negozio (il senior sceglie il negozio). |
+| `reset-password` | Manager (solo persone `team` che gestisce), admin | Nuova password temporanea, da cambiare al primo accesso |
+| `gestisci-ruolo` | Admin | Ruolo, negozio, senior store manager, disattiva/riattiva |
+| `cancella-persona` | Admin | Cancella account e tutti i dati della persona. Per confermare va scritto il nome utente |
 
-Ogni funzione verifica il chiamante leggendo il suo ruolo dal database prima di agire.
+## Login
+L'email interna è `nomeutente@utenti.ganbaru.invalid`. Il dominio `.invalid` non esiste e non riceve mail. Non si mostra mai all'utente.
 
 ## Calcoli
-- **Ciclo Kaizen:** si ricava da una data; i cicli iniziano a novembre, febbraio, maggio e agosto.
+- **Ciclo Kaizen:** si ricava dal mese. I cicli iniziano a novembre, febbraio, maggio e agosto.
 - **Prossima Hansei Review:** febbraio o agosto. Quella di febbraio copre i cicli di agosto e novembre, quella di agosto i cicli di febbraio e maggio.
 - **Media Hansei:** media dei voti presenti su comportamenti e valori.

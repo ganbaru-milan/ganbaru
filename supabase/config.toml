@@ -1,0 +1,16 @@
+# Impostazioni delle funzioni protette.
+# verify_jwt = false: ogni funzione controlla da sola chi la chiama
+# (legge l'utente dal token e il ruolo dal database).
+project_id = "wprdvgxvvyearzpnxcmq"
+
+[functions.crea-utente]
+verify_jwt = false
+
+[functions.reset-password]
+verify_jwt = false
+
+[functions.gestisci-ruolo]
+verify_jwt = false
+
+[functions.cancella-persona]
+verify_jwt = false
