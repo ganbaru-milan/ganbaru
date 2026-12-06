@@ -23,7 +23,10 @@ Le tabelle sono in `supabase/migrations/`. Questo file le spiega in breve.
 ## Chi gestisce chi
 Funzione `puo_gestire_da(chi, persona)`. È vera se chi ha l'account attivo, non è la persona stessa, e vale una di queste condizioni:
 - è admin;
-- è manager e la persona non è admin, e inoltre la persona è nel suo negozio, oppure ha lui come line manager, oppure lui è senior store manager.
+- è manager e la persona ha lui come line manager;
+- è manager e la persona è del **team** del suo negozio (di tutti i negozi se ha `vede_tutti_i_negozi`).
+
+Quindi un manager non vede i colleghi manager né il proprio line manager. Gli admin non fanno da line manager e nessun manager li vede.
 
 Nessuno gestisce i propri dati da manager: il proprio check-in e la propria Hansei li compila il proprio line manager.
 
@@ -43,9 +46,9 @@ Nessuno gestisce i propri dati da manager: il proprio check-in e la propria Hans
 ## Funzioni protette (Edge Functions, in `supabase/functions/`)
 | Funzione | Chi | Cosa fa |
 |---|---|---|
-| `crea-utente` | Manager, admin | Crea account e profilo con password temporanea. Il manager crea solo `team` nel proprio negozio (il senior sceglie il negozio). |
+| `crea-utente` | Manager, admin | Crea account e profilo con password temporanea. Il manager crea solo `team` nel proprio negozio (chi vede entrambi i negozi sceglie il negozio). L'admin crea anche manager e altri admin (senza line manager). |
 | `reset-password` | Manager (solo persone `team` che gestisce), admin | Nuova password temporanea, da cambiare al primo accesso |
-| `gestisci-ruolo` | Admin | Ruolo, negozio, senior store manager, disattiva/riattiva |
+| `gestisci-ruolo` | Admin | Ruolo (team/manager), negozio, "vede entrambi i negozi", disattiva/riattiva. Di un altro admin si cambia solo lo stato. Un manager con persone assegnate non torna team. |
 | `cancella-persona` | Admin | Cancella account e tutti i dati della persona. Per confermare va scritto il nome utente |
 
 ## Login

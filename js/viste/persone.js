@@ -14,7 +14,7 @@ let filtroNegozio = "";
 const io = () => stato.profilo;
 const sonoAdmin = () => io().ruolo === "admin";
 const vedoPiuNegozi = () => sonoAdmin() || io().vede_tutti_i_negozi;
-const puoResettare = (p) => p.ruolo !== "admin" && (sonoAdmin() || p.ruolo === "team");
+const puoResettare = (p) => sonoAdmin() || p.ruolo === "team";
 
 async function carica() {
   const [r1, r2] = await Promise.all([
@@ -74,15 +74,16 @@ function schedaPersona(p) {
       <div class="riga">
         <h2>${esc(nomeCompleto(p))}</h2>
         <span class="etichetta">${RUOLI[p.ruolo]}</span>
-        ${p.vede_tutti_i_negozi ? '<span class="etichetta gialla">Senior store manager</span>' : ""}
+        ${p.vede_tutti_i_negozi ? '<span class="etichetta gialla">Entrambi i negozi</span>' : ""}
         ${p.attivo ? "" : '<span class="etichetta">Disattivato</span>'}
       </div>
       <p class="nota-grigia">${esc(p.username)} · ${esc(nomeNegozio(p.negozio_id))}${p.reparto ? " · " + esc(p.reparto) : ""}</p>
+      ${p.ruolo === "admin" ? '<p class="nota-grigia">Account per gestire il sito, senza percorso personale.</p>' : `
       <label for="lm-${p.id}">Line manager</label>
-      <select id="lm-${p.id}" data-lm="${p.id}">${opzioniManager(p.line_manager_id, p.id)}</select>
+      <select id="lm-${p.id}" data-lm="${p.id}">${opzioniManager(p.line_manager_id, p.id)}</select>`}
       <div class="riga">
         ${puoResettare(p) && p.attivo ? `<button type="button" class="pulsante piccolo" data-a="reset" data-id="${p.id}">Nuova password</button>` : ""}
-        ${sonoAdmin() ? `<button type="button" class="pulsante piccolo" data-a="gestisci" data-id="${p.id}">Ruolo e accesso</button>` : ""}
+        ${sonoAdmin() ? `<button type="button" class="pulsante piccolo" data-a="gestisci" data-id="${p.id}">${p.ruolo !== "admin" ? "Ruolo e accesso" : p.attivo ? "Disattiva" : "Riattiva"}</button>` : ""}
         ${sonoAdmin() ? `<button type="button" class="pulsante piccolo pericolo" data-a="cancella" data-id="${p.id}">Cancella dati</button>` : ""}
       </div>
     </article>`;
@@ -134,11 +135,17 @@ function nuovoAccount(app) {
         <label for="n-negozio">Negozio</label>
         <select id="n-negozio" name="negozio_id">${stato.negozi.map((n) =>
           `<option value="${esc(n.id)}" ${n.id === io().negozio_id ? "selected" : ""}>${esc(n.nome)}</option>`).join("")}</select>` : ""}
-      <label for="n-lm">Line manager</label>
-      <select id="n-lm" name="line_manager_id">${opzioniManager(io().id)}</select>
       ${sonoAdmin() ? `
         <label for="n-ruolo">Ruolo</label>
-        <select id="n-ruolo" name="ruolo"><option value="team">Team</option><option value="manager">Manager</option></select>` : ""}
+        <select id="n-ruolo" name="ruolo">
+          <option value="team">Team</option>
+          <option value="manager">Manager</option>
+          <option value="admin">Admin · solo per gestire il sito</option>
+        </select>` : ""}
+      <div id="n-blocco-lm">
+        <label for="n-lm">Line manager</label>
+        <select id="n-lm" name="line_manager_id">${opzioniManager(io().ruolo === "manager" ? io().id : null)}</select>
+      </div>
       <p id="n-errore" class="errore" role="alert" hidden></p>
       <div class="riga fine">
         <button type="button" class="pulsante vuoto" data-chiudi>Annulla</button>
@@ -153,6 +160,10 @@ function nuovoAccount(app) {
     if (!toccato) form.username.value = suggerisci(form.nome.value, form.cognome.value);
   };
   form.nome.addEventListener("input", aggiorna);
+  // Un account admin non ha line manager
+  form.ruolo?.addEventListener("change", () => {
+    $("#n-blocco-lm", box).hidden = form.ruolo.value === "admin";
+  });
   form.cognome.addEventListener("input", aggiorna);
 
   form.addEventListener("submit", async (e) => {
@@ -160,6 +171,8 @@ function nuovoAccount(app) {
     const errore = $("#n-errore", box);
     errore.hidden = true;
     const dati = Object.fromEntries(new FormData(form));
+    if (dati.ruolo === "admin") delete dati.line_manager_id;
+    if (dati.ruolo === "admin" && !confirm("Creare un account admin? Potrà gestire tutto il sito e vedere i dati di tutti.")) return;
     if (!dati.nome.trim()) {
       errore.textContent = "Scrivi il nome.";
       errore.hidden = false;
@@ -204,6 +217,7 @@ async function resetPassword(p, pulsante) {
 }
 
 function gestisci(p, app) {
+  if (p.ruolo === "admin") return gestisciAdmin(p, app);
   const box = finestra(`
     <h2>${esc(nomeCompleto(p))}</h2>
     <form id="form-ruolo" novalidate>
@@ -216,7 +230,7 @@ function gestisci(p, app) {
       <select id="g-negozio" name="negozio_id">${stato.negozi.map((n) =>
         `<option value="${esc(n.id)}" ${n.id === p.negozio_id ? "selected" : ""}>${esc(n.nome)}</option>`).join("")}</select>
       <label class="spunta"><input type="checkbox" name="vede_tutti_i_negozi" ${p.vede_tutti_i_negozi ? "checked" : ""}>
-        Senior store manager: vede entrambi i negozi</label>
+        Vede il team di entrambi i negozi (es. senior store manager)</label>
       <label class="spunta"><input type="checkbox" name="attivo" ${p.attivo ? "checked" : ""}>
         Account attivo (se lo togli, la persona non può più entrare)</label>
       <p id="g-errore" class="errore" role="alert" hidden></p>
@@ -253,6 +267,21 @@ function gestisci(p, app) {
       }
     });
   });
+}
+
+// Di un altro account admin si può solo cambiare lo stato
+async function gestisciAdmin(p, app) {
+  const attiva = !p.attivo;
+  if (!confirm(attiva ? `Riattivare l'account admin ${p.username}?`
+    : `Disattivare l'account admin ${p.username}? Non potrà più entrare.`)) return;
+  try {
+    await funzione("gestisci-ruolo", { persona_id: p.id, attivo: attiva });
+    avviso(attiva ? "Account riattivato" : "Account disattivato");
+    await carica();
+    disegna(app);
+  } catch (err) {
+    avviso(err.message, "errore");
+  }
 }
 
 function cancella(p, app) {

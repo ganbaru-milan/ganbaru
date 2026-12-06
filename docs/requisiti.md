@@ -7,17 +7,17 @@
 | Vedere i propri dati (obiettivi, check-in condivisi, review condivise) | ✓ | ✓ | ✓ |
 | Proporre o modificare i propri obiettivi in bozza | ✓ | — | — |
 | Preparare il proprio check-in e l'autovalutazione Hansei | ✓ | — | — |
-| Vedere e compilare i dati delle persone assegnate | — | ✓ | ✓ (tutte) |
+| Vedere e compilare i dati delle persone (team del proprio negozio e chi segue come line manager) | — | ✓ | ✓ (tutte) |
 | Approvare obiettivi, chiuderli con esito | — | ✓ | ✓ |
 | Creare account del team | — | ✓ | ✓ |
 | Resettare la password di una persona del team | — | ✓ | ✓ |
-| Assegnare il line manager a una persona | — | ✓ (vedi decisioni aperte) | ✓ |
-| Creare, promuovere, disattivare manager | — | — | ✓ |
+| Assegnare il line manager a una persona | — | ✓ (persone che vede) | ✓ |
+| Creare, promuovere, disattivare manager; creare altri admin | — | — | ✓ |
 | Disattivare account, cancellare i dati di una persona | — | — | ✓ |
 | Modificare contenuti e impostazioni (es. testi della guida, cicli) | — | — | ✓ |
 | Export CSV | — | ✓ (le sue persone) | ✓ (tutto) |
 
-L'unico admin è Alessandro. Un manager è anche una persona del team: può avere a sua volta un line manager e il suo Ganbaru.
+Gli admin sono Alessandro e un altro manager. Un account admin serve solo a gestire il sito: chi è admin usa un secondo account, personale, per il proprio Ganbaru. Un manager è anche una persona del team: ha un line manager e il suo Ganbaru.
 
 ## Account
 - **Login:** nome utente e password.

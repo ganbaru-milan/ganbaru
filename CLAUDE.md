@@ -26,8 +26,8 @@ Il progetto lo gestisce Alessandro Fasoli (Store Supervisor, People & Developmen
 ## Cosa costruire, in breve
 Un sito con account dove ognuno vede solo quello che lo riguarda:
 - **Team:** home "Il mio Ganbaru" con la panoramica del proprio percorso, più una guida breve in una pagina separata.
-- **Manager:** gestisce le persone assegnate, crea gli account del team e resetta le password.
-- **Admin (solo Alessandro):** gestione completa.
+- **Manager:** gestisce il team del suo negozio e chi segue come line manager, crea gli account del team e resetta le password. Ha anche il suo Ganbaru, dal suo line manager.
+- **Admin (Alessandro e un altro manager):** gestione completa, con un account separato da quello personale.
 
 I dettagli sono in `docs/requisiti.md`.
 
@@ -50,7 +50,8 @@ I dettagli sono in `docs/requisiti.md`.
 - Repository: `ganbaru-milan/ganbaru` (pubblico; prima si chiamava `Alessandro-Fasoli/ganbaru`). Sito: `https://ganbaru-milan.github.io/ganbaru/`.
 - Fase 1 (account e permessi) installata su Supabase e provata: tabelle, regole di accesso, funzioni protette, accesso, cambio password e pagina Persone.
 - Registrazione libera chiusa in Supabase Auth, password minima 8 caratteri.
-- Account admin: `alessandro.fasoli`. Esistono account di prova `prova.*`, da cancellare dopo le prove.
+- Account di Alessandro: `admin.alessandro` (admin, gestione del sito) e `alessandro.fasoli` (personale, manager, vede entrambi i negozi). Esistono account di prova `prova.*`, da cancellare dopo le prove.
+- Regole tra manager e admin multipli: migrazione `20261207000000_manager_e_admin.sql`.
 - Prossimo passo: Fase 2, home del team.
 - Le risposte alle decisioni sono in `docs/decisioni-aperte.md`.
 

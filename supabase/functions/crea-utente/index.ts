@@ -2,7 +2,8 @@
 // Chi può: manager e admin.
 //   - Un manager crea solo account "team", nel proprio negozio
 //     (il senior store manager può scegliere il negozio).
-//   - L'admin può creare anche account "manager".
+//   - L'admin può creare anche account "manager" e altri account "admin".
+//     Un account admin serve solo a gestire il sito: niente line manager.
 // La password temporanea si mostra una volta sola, a chi ha creato l'account.
 
 import {
@@ -28,9 +29,9 @@ servi(async (req) => {
   }
 
   // Ruolo
-  const ruolo = corpo.ruolo === "manager" ? "manager" : "team";
+  const ruolo = corpo.ruolo === "manager" || corpo.ruolo === "admin" ? corpo.ruolo : "team";
   if (ruolo !== "team" && io.ruolo !== "admin") {
-    throw new Problema("Solo l'admin può creare un manager", 403);
+    throw new Problema("Solo l'admin può creare un manager o un admin", 403);
   }
 
   // Negozio
@@ -39,12 +40,16 @@ servi(async (req) => {
   const { data: neg } = await admin.from("negozi").select("id").eq("id", negozio).maybeSingle();
   if (!neg) throw new Problema("Negozio non valido");
 
-  // Line manager: di base chi crea l'account
-  const lineManager = testo(corpo.line_manager_id, 40) || io.id;
-  const { data: lm } = await admin
-    .from("profiles").select("id").eq("id", lineManager)
-    .eq("attivo", true).in("ruolo", ["manager", "admin"]).maybeSingle();
-  if (!lm) throw new Problema("Il line manager scelto non è un manager attivo");
+  // Line manager: di base chi crea l'account, se è un manager.
+  // Gli account admin non hanno line manager.
+  let lineManager: string | null = testo(corpo.line_manager_id, 40) || (io.ruolo === "manager" ? io.id : null);
+  if (ruolo === "admin") lineManager = null;
+  if (lineManager) {
+    const { data: lm } = await admin
+      .from("profiles").select("id").eq("id", lineManager)
+      .eq("attivo", true).eq("ruolo", "manager").maybeSingle();
+    if (!lm) throw new Problema("Il line manager scelto non è un manager attivo");
+  }
 
   // Nome utente libero?
   const { data: esiste } = await admin.from("profiles").select("id").eq("username", username).maybeSingle();

@@ -1,5 +1,6 @@
 // Cambia ruolo, negozio, opzione "senior store manager" o stato di un account.
 // Chi può: solo l'admin, e non su se stesso.
+// Su un altro account admin si può solo disattivare o riattivare.
 // Un account disattivato non può più entrare; il suo storico resta.
 
 import {
@@ -18,12 +19,24 @@ servi(async (req) => {
   const persona = await profilo(admin, testo(corpo.persona_id, 40));
   if (!persona) throw new Problema("Persona non trovata", 404);
   if (persona.id === io.id) throw new Problema("Non puoi cambiare il tuo stesso account da qui");
-  if (persona.ruolo === "admin") throw new Problema("L'account admin non si modifica da qui");
+  if (persona.ruolo === "admin" && (corpo.ruolo !== undefined || corpo.negozio_id !== undefined ||
+      corpo.vede_tutti_i_negozi !== undefined)) {
+    throw new Problema("Di un account admin si può solo cambiare lo stato (attivo o no)");
+  }
 
   const modifiche: Record<string, unknown> = {};
 
   if (corpo.ruolo !== undefined) {
-    if (corpo.ruolo !== "team" && corpo.ruolo !== "manager") throw new Problema("Ruolo non valido");
+    if (corpo.ruolo !== "team" && corpo.ruolo !== "manager") {
+      throw new Problema("Ruolo non valido. Un nuovo admin si crea come account a parte.");
+    }
+    if (corpo.ruolo === "team" && persona.ruolo === "manager") {
+      const { count } = await admin.from("profiles").select("id", { count: "exact", head: true })
+        .eq("line_manager_id", persona.id);
+      if (count) {
+        throw new Problema(`È line manager di ${count} ${count === 1 ? "persona" : "persone"}: assegna prima un altro line manager`);
+      }
+    }
     modifiche.ruolo = corpo.ruolo;
     if (corpo.ruolo === "team") modifiche.vede_tutti_i_negozi = false;
   }
