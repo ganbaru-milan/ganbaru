@@ -17,6 +17,6 @@ Date: 6 dicembre 2026.
    - Ogni manager vede il proprio negozio, più le persone dell'altro negozio di cui è line manager (vedi punto 1).
    - Eccezione: il **senior store manager** vede entrambi i negozi. È un manager con un'opzione in più, non un admin.
 7. **Dati di prova:** nessuna importazione dal prototipo. Si parte da zero.
-8. **Indirizzo del sito:** Alessandro ha rinominato il suo account GitHub. Il link sarà `nuovo-nome.github.io/ganbaru`. Niente organizzazione.
+8. **Indirizzo del sito:** Alessandro ha rinominato il suo account GitHub. Nuovo nome: `ganbaru-milan`. Il repository è `ganbaru-milan/ganbaru` e il link sarà `ganbaru-milan.github.io/ganbaru`. Niente organizzazione.
 9. **Coffee Talk:** nella guida non si scrive con chi si fa (togliere "con Alessandro").
 10. **Piano Supabase:** si resta sul piano Free. Se il progetto va in pausa dopo 7 giorni senza uso, Alessandro lo riattiva dal pannello.
