@@ -55,6 +55,7 @@ Nessuno gestisce i propri dati da manager: il proprio check-in e la propria Hans
 L'email interna è `nomeutente@utenti.ganbaru.invalid`. Il dominio `.invalid` non esiste e non riceve mail. Non si mostra mai all'utente.
 
 ## Calcoli
-- **Ciclo Kaizen:** si ricava dal mese. I cicli iniziano a novembre, febbraio, maggio e agosto.
-- **Prossima Hansei Review:** febbraio o agosto. Quella di febbraio copre i cicli di agosto e novembre, quella di agosto i cicli di febbraio e maggio.
+- **Ciclo Kaizen:** è il trimestre dell'anno solare. I cicli iniziano a gennaio, aprile, luglio e ottobre (campo `ciclo`: 1° giorno del trimestre).
+- **Prossima Hansei Review:** giugno o dicembre (campo `periodo`: 1° giugno o 1° dicembre). Quella di giugno chiude i cicli di gennaio e aprile, quella di dicembre i cicli di luglio e ottobre.
+- **Mesi dei check-in:** febbraio, marzo, maggio, agosto, settembre, novembre. Negli altri mesi c'è il kick-off o la Hansei Review.
 - **Media Hansei:** media dei voti presenti su comportamenti e valori.

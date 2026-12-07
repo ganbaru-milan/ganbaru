@@ -1,0 +1,103 @@
+// Pezzi di interfaccia usati in più pagine
+import { esc } from "./ui.js";
+import { SCALA, COMPORTAMENTI, VALORI, CATEGORIE, statoObiettivo, mediaVoti, numero } from "./contenuti.js";
+
+export const etichetta = (testo, classe = "") => `<span class="etichetta ${classe}">${esc(testo)}</span>`;
+
+export const etichettaCategoria = (c) => etichetta(CATEGORIE[c]?.t || c, c === "business" ? "gialla" : "");
+
+export function etichettaStato(g) {
+  const s = statoObiettivo(g);
+  return etichetta(s.t, s.c);
+}
+
+// Data "2027-03-31" → "31 mar 2027"
+export const dataBreve = (d) =>
+  d ? new Date(d + "T12:00:00").toLocaleDateString("it-IT", { day: "numeric", month: "short", year: "numeric" }) : "–";
+
+// Voto da 1 a 5 con pulsanti grandi; sotto, il significato del voto scelto
+export function sceltaVoto(nome, valore, etichettaAccessibile) {
+  const v = Number(valore) || 0;
+  return `
+    <div class="voto" role="radiogroup" aria-label="${esc(etichettaAccessibile)}">
+      ${[1, 2, 3, 4, 5].map((n) => `
+        <label title="${n} · ${esc(SCALA[n - 1][0])}">
+          <input type="radio" name="${esc(nome)}" value="${n}" ${v === n ? "checked" : ""}>
+          <span>${n}</span>
+        </label>`).join("")}
+    </div>
+    <p class="significato" data-significato="${esc(nome)}">${v ? significato(v) : "Scegli da 1 a 5"}</p>`;
+}
+export const significato = (v) => `${v} · ${SCALA[v - 1][0]}: ${SCALA[v - 1][1]}`;
+
+// Aggiorna il significato quando si sceglie un voto
+export function attivaVoti(radice) {
+  radice.addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.type !== "radio") return;
+    const p = radice.querySelector(`[data-significato="${CSS.escape(t.name)}"]`);
+    if (p) p.textContent = significato(Number(t.value));
+  });
+}
+
+// Mini scheda di un obiettivo (home e storico)
+export function obiettivoBreve(g) {
+  return `
+    <div class="obiettivo">
+      <div class="riga">${etichettaCategoria(g.categoria)}${etichettaStato(g)}</div>
+      <p class="titolo-obiettivo">${esc(g.obiettivo || "Obiettivo senza titolo")}</p>
+      <p class="nota-grigia">${g.indicatore ? esc(g.indicatore) + " · " : ""}entro ${esc(dataBreve(g.scadenza))}</p>
+      ${g.nota_esito ? `<p class="nota-grigia">${esc(g.nota_esito)}</p>` : ""}
+    </div>`;
+}
+
+// Check-in condiviso dal manager
+export function checkinCondiviso(c, obiettivi = []) {
+  const stati = Object.entries(c.stati_obiettivi || {})
+    .map(([id, s]) => [obiettivi.find((g) => g.id === id), s]).filter(([g]) => g);
+  return `
+    <dl class="numeri">
+      <div><dt>Budget</dt><dd>${c.budget_pct != null ? numero(c.budget_pct) + "%" : "–"}</dd></div>
+      <div><dt>UPT</dt><dd>${numero(c.upt, 2)}</dd></div>
+      <div><dt>ATV</dt><dd>${c.atv != null ? numero(c.atv, 0) + " €" : "–"}</dd></div>
+      <div><dt>Ascolto</dt><dd>${numero(c.ascolto_media)}</dd></div>
+    </dl>
+    ${c.prossimi_passi ? `<h3>Prossimi passi</h3><p class="a-capo">${esc(c.prossimi_passi)}</p>` : ""}
+    ${c.attitude || c.note || stati.length ? `
+      <details><summary>Tutto il check-in</summary>
+        ${c.attitude ? `<h3>Attitude</h3><p class="a-capo">${esc(c.attitude)}</p>` : ""}
+        ${stati.length ? `<h3>Kaizen 90</h3><ul class="semplice">${stati.map(([g, s]) =>
+          `<li>${esc(g.obiettivo)}: <b>${esc({ in_linea: "In linea", a_rischio: "A rischio", raggiunto: "Raggiunto" }[s] || s)}</b></li>`).join("")}</ul>` : ""}
+        ${c.note ? `<h3>Note</h3><p class="a-capo">${esc(c.note)}</p>` : ""}
+      </details>` : ""}`;
+}
+
+// Hansei Review condivisa dal manager
+export function hanseiCondivisa(h) {
+  const voti = h.voti || {};
+  const riga = (gruppo, x) => {
+    const v = voti[gruppo]?.[x.k];
+    return `<li><b>${esc(x.t)}</b>: ${v?.v ? `${v.v} · ${esc(SCALA[v.v - 1][0])}` : "–"}${v?.es ? `<br><span class="nota-grigia">${esc(v.es)}</span>` : ""}</li>`;
+  };
+  const opp = (h.opportunita || []).filter((o) => o?.area);
+  const media = mediaVoti(voti);
+  return `
+    ${media != null ? `<p class="grande">Media ${numero(media)}</p>` : ""}
+    ${h.forza_1 || h.forza_2 ? `<h3>Punti di forza</h3><ul class="semplice">${[h.forza_1, h.forza_2].filter(Boolean).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+    ${opp.length ? `<h3>Aree di opportunità</h3><ul class="semplice">${opp.map((o) =>
+      `<li><b>${esc(o.area)}</b>${o.azione ? `<br>Azione: ${esc(o.azione)}` : ""}${o.supporto ? `<br>Supporto del manager: ${esc(o.supporto)}` : ""}</li>`).join("")}</ul>` : ""}
+    ${h.direzione ? `<h3>Direzione di crescita</h3><p class="a-capo">${esc(h.direzione)}</p>` : ""}
+    <details><summary>Tutti i voti e il bilancio</summary>
+      ${h.bilancio ? `<h3>Bilancio</h3><p class="a-capo">${esc(h.bilancio)}</p>` : ""}
+      <h3>Comportamenti</h3><ul class="semplice">${COMPORTAMENTI.map((x) => riga("comportamenti", x)).join("")}</ul>
+      <h3>Valori</h3><ul class="semplice">${VALORI.map((x) => riga("valori", x)).join("")}</ul>
+      ${voti.job_description?.v ? `<h3>Job description</h3><p>${voti.job_description.v} · ${esc(SCALA[voti.job_description.v - 1][0])}${voti.job_description.es ? ` · ${esc(voti.job_description.es)}` : ""}</p>` : ""}
+      ${h.spunti ? `<h3>Spunti per il prossimo Kaizen 90</h3><p class="a-capo">${esc(h.spunti)}</p>` : ""}
+    </details>`;
+}
+
+// Numero scritto con la virgola → numero, oppure null se vuoto. NaN se non valido.
+export function leggiNumero(testo) {
+  const t = String(testo ?? "").trim().replace(/\s|%|€/g, "").replace(",", ".");
+  return t === "" ? null : Number(t);
+}
