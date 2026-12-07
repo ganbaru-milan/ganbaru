@@ -263,3 +263,19 @@ ol.anno li.ora span { color: #000; }
   dl.scala { grid-template-columns: 1fr; gap: 0; }
   dl.scala dd { margin-bottom: 8px; }
 }
+
+/* ---- Fase 5: calibrazione ---- */
+.tabella-scorre { overflow-x: auto; border: 1px solid var(--linea); border-radius: 12px; margin-bottom: 8px; }
+table.calibra { border-collapse: collapse; width: 100%; font-size: 15px; }
+table.calibra th, table.calibra td { padding: 8px 8px; border-bottom: 1px solid var(--linea); text-align: center; white-space: nowrap; }
+table.calibra thead th { color: var(--grigio); font-size: 13px; position: sticky; top: 0; background: #101010; }
+table.calibra abbr { text-decoration: none; }
+table.calibra th[scope="row"] { text-align: left; position: sticky; left: 0; background: var(--scheda); min-width: 150px; white-space: normal; }
+table.calibra th[scope="row"] small { display: block; color: var(--grigio); font-weight: 500; font-size: 12px; }
+table.calibra td.basso { color: #ffc27a; }
+table.calibra td.alto { color: var(--giallo); font-weight: 700; }
+table.calibra td.media { font-weight: 700; }
+table.calibra td.scosta { font-weight: 700; color: #ffc27a; }
+table.calibra td.scosta.su::after { content: " ↑"; }
+table.calibra td.scosta.giu::after { content: " ↓"; }
+table.calibra tr.totale th, table.calibra tr.totale td { border-bottom: 0; background: #101010; font-weight: 700; }

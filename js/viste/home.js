@@ -170,7 +170,8 @@ async function homeAdmin(app) {
       </div>
       ${senzaLm ? `<div class="riquadro-avviso">${senzaLm} ${senzaLm === 1 ? "persona senza" : "persone senza"} line manager.</div>` : ""}
       <p class="riga" style="margin-top:16px"><a class="pulsante giallo" href="#/persone">Vai alle persone</a>
-        <a class="pulsante" href="#/team">Percorsi del team</a></p>
+        <a class="pulsante" href="#/team">Percorsi del team</a>
+        <a class="pulsante" href="#/calibrazione">Calibrazione</a></p>
       <p class="nota-grigia">Questo account serve solo a gestire il sito. Il tuo percorso Ganbaru è nel tuo account personale.</p>
     </section>`;
 }

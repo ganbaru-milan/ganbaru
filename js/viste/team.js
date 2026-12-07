@@ -8,12 +8,13 @@ import {
 import { etichetta } from "../componenti.js";
 import { mediaVoti, numero } from "../contenuti.js";
 import { stato, nomeNegozio } from "../app.js";
-import { esporta } from "../csv.js";
+import { esporta, TIPI } from "../csv.js";
 
-const filtro = { negozio: "", chi: "" };
+const filtro = { negozio: "", chi: "", disattivati: false };
 
 export async function vistaTeam(app) {
   const io = stato.profilo;
+  const admin = io.ruolo === "admin";
   const oggi = oggiGanbaru();
   const ciclo = cicloKaizen(oggi);
   const mese = prossimoCheckin(oggi);
@@ -21,8 +22,8 @@ export async function vistaTeam(app) {
   const cicli = [...new Set([aData(ciclo), ...cicliScrivibili().map(aData)])];
 
   const [pr, g, c, pp, h, a] = await Promise.all([
-    sb.from("profiles").select("id, nome, cognome, reparto, negozio_id, ruolo, line_manager_id")
-      .neq("id", io.id).neq("ruolo", "admin").eq("attivo", true).order("nome").order("cognome"),
+    sb.from("profiles").select("id, nome, cognome, reparto, negozio_id, ruolo, line_manager_id, attivo")
+      .neq("id", io.id).neq("ruolo", "admin").order("nome").order("cognome"),
     sb.from("goals").select("person_id, ciclo, stato").in("ciclo", cicli),
     sb.from("checkins").select("person_id, fatto, condiviso").eq("mese", aData(mese)),
     sb.from("checkin_preparazioni").select("person_id").eq("mese", aData(mese)),
@@ -31,7 +32,9 @@ export async function vistaTeam(app) {
   ]);
   for (const r of [pr, g, c, pp, h, a]) if (r.error) throw r.error;
 
-  const tutti = pr.data;
+  // Le persone disattivate le vede solo l'admin, se lo chiede
+  const tutti = pr.data.filter((p) => p.attivo || (admin && filtro.disattivati));
+  const quantiDisattivati = pr.data.filter((p) => !p.attivo).length;
   const ids = new Set(tutti.map((p) => p.id));
   const di = (lista, id) => lista.filter((x) => x.person_id === id && ids.has(x.person_id));
 
@@ -68,13 +71,16 @@ export async function vistaTeam(app) {
     app.innerHTML = `
       <section>
         <div class="riga">
-          <h1>Il mio team</h1>
+          <h1>${admin ? "Team" : "Il mio team"}</h1>
           <span class="spazio"></span>
-          <a class="pulsante piccolo" href="#/persone">Account e password</a>
+          ${admin ? '<a class="pulsante piccolo giallo" href="#/calibrazione">Calibrazione</a>' : '<a class="pulsante piccolo" href="#/persone">Account e password</a>'}
           <button type="button" class="pulsante piccolo" data-a="export">Scarica CSV</button>
         </div>
         <p class="occhiello">${esc(etichettaCiclo(ciclo))}</p>
 
+        ${admin && quantiDisattivati ? `
+          <label class="spunta"><input type="checkbox" data-f="disattivati" ${filtro.disattivati ? "checked" : ""}>
+            Mostra anche gli account disattivati (${quantiDisattivati})</label>` : ""}
         ${negozi.length > 1 || seguoAlcuni ? `
           <div class="riga filtri">
             ${negozi.length > 1 ? `
@@ -111,6 +117,7 @@ export async function vistaTeam(app) {
       <div class="riga">
         <h2>${esc(nomeCompleto(r.p))}</h2>
         ${r.p.ruolo === "manager" ? etichetta("Manager") : ""}
+        ${r.p.attivo ? "" : etichetta("Disattivato")}
         ${r.aspetta ? etichetta("Ti aspetta", "gialla") : ""}
       </div>
       <p class="nota-grigia">${esc(nomeNegozio(r.p.negozio_id))}${r.p.reparto ? " · " + esc(r.p.reparto) : ""}</p>
@@ -126,6 +133,10 @@ export async function vistaTeam(app) {
   app.onchange = (e) => {
     const f = e.target.dataset.f;
     if (!f) return;
+    if (f === "disattivati") {
+      filtro.disattivati = e.target.checked;
+      return vistaTeam(app);
+    }
     filtro[f] = e.target.value;
     disegna();
   };
@@ -137,12 +148,11 @@ export async function vistaTeam(app) {
 function finestraExport(persone) {
   const box = finestra(`
     <h2>Scarica i dati</h2>
-    <p>File CSV da aprire con Excel, con i dati delle ${persone.length} persone che segui.</p>
+    <p>File CSV da aprire con Excel, con i dati delle ${persone.length} persone in elenco.
+      Preparazioni e autovalutazioni ci sono solo se la persona le ha inviate.</p>
     <div class="riquadro-avviso">Sono dati personali: salvali solo su dispositivi di lavoro e cancellali quando non servono più.</div>
     <div class="griglia-pulsanti">
-      <button type="button" class="pulsante" data-tipo="obiettivi">Obiettivi Kaizen 90</button>
-      <button type="button" class="pulsante" data-tipo="checkin">Check-in</button>
-      <button type="button" class="pulsante" data-tipo="hansei">Hansei Review</button>
+      ${Object.entries(TIPI).map(([k, t]) => `<button type="button" class="pulsante" data-tipo="${k}">${t}</button>`).join("")}
     </div>
     <div class="riga fine"><button type="button" class="pulsante vuoto" data-chiudi>Chiudi</button></div>`);
   box.addEventListener("click", async (e) => {

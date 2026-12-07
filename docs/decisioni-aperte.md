@@ -33,3 +33,6 @@ Date: 6 dicembre 2026.
 15. **Autovalutazione Hansei:** si apre il mese prima della review, cioè a maggio e a novembre.
 16. **Bozza degli obiettivi del ciclo nuovo:** si può scrivere dall'ultimo mese del ciclo prima, per esempio a dicembre per gennaio, così arriva pronta al kick-off.
 17. **Rilascio al team:** il team entra nel sito quando è pronta anche la Fase 3, il lato manager.
+18. **Guida:** senza le durate dei momenti. Il prototipo è stato tolto dal sito.
+19. **Calibrazione:** la vede solo l'admin, che la mostra nella riunione dei manager.
+20. **Secondo admin:** ancora da decidere.

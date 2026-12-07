@@ -10,6 +10,7 @@ import { COMPORTAMENTI, VALORI, SCALA, AVANZAMENTO, ESITO, mediaVoti, numero } f
 import { etichettaCategoria, etichettaStato, dataBreve, sceltaVoto, attivaVoti, leggiNumero } from "../componenti.js";
 import { moduloObiettivo, dettaglioObiettivo } from "../modulo-obiettivo.js";
 import { stato, nomeNegozio } from "../app.js";
+import { esportaPersona } from "../csv.js";
 
 const SEZIONI = { kaizen: "Kaizen 90", checkin: "Check-in", hansei: "Hansei Review" };
 const JD = { k: "job_description", t: "Job description", f: "Quanto interpreta il suo ruolo, ogni giorno." };
@@ -37,6 +38,7 @@ export async function vistaPersona(app, id) {
       <h1>${esc(nomeCompleto(persona))}</h1>
       <p class="nota-grigia">${esc(nomeNegozio(persona.negozio_id))}${persona.reparto ? " · " + esc(persona.reparto) : ""}
         · Line manager: ${lm ? esc(nomeCompleto(lm)) : "da assegnare"}${persona.attivo ? "" : " · account disattivato"}</p>
+      ${stato.profilo.ruolo === "admin" ? '<p><button type="button" class="pulsante piccolo" data-a="esporta-tutto">Scarica tutti i dati</button></p>' : ""}
       <div class="schede-ciclo" role="tablist" aria-label="Sezioni">
         ${Object.entries(SEZIONI).map(([k, t]) => `<button type="button" role="tab" data-sezione="${k}" aria-selected="${sel.sezione === k}">${t}</button>`).join("")}
       </div>
@@ -44,6 +46,8 @@ export async function vistaPersona(app, id) {
     </section>`;
 
   app.onclick = async (e) => {
+    const x = e.target.closest('[data-a="esporta-tutto"]');
+    if (x) return scaricaTutto(x, persona.id);
     const b = e.target.closest("[data-sezione]");
     if (!b) return;
     sel.sezione = b.dataset.sezione;
@@ -51,6 +55,18 @@ export async function vistaPersona(app, id) {
     await mostraSezione(app);
   };
   await mostraSezione(app);
+}
+
+// Export completo per l'admin: anche le bozze non inviate. Resta nel registro.
+export async function scaricaTutto(pulsante, id) {
+  await mentre(pulsante, async () => {
+    try {
+      await esportaPersona(id);
+      avviso("File scaricato");
+    } catch (err) {
+      avviso(messaggioErrore(err), "errore");
+    }
+  });
 }
 
 async function mostraSezione(app) {

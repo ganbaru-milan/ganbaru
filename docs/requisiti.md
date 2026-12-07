@@ -104,7 +104,10 @@ CSV con separatore punto e virgola per check-in, obiettivi e Hansei delle person
 ## Schermate lato admin
 Tutto quello del manager, su tutte le persone, più:
 - **Gestione utenti:** ruoli (team / manager), disattivazione e cancellazione dei dati di una persona.
-- **Impostazioni:** nome del negozio, testi della guida se serve, e la calibrazione, cioè la vista di tutte le Hansei di un periodo affiancate per allineare i voti tra manager.
+- **Calibrazione:** la vista di tutte le Hansei di un periodo affiancate, con la media per manager, per allineare i voti. Solo per gli admin: la si mostra nella riunione dei manager.
+- **Export completo di una persona:** un file con tutti i suoi dati, anche le bozze non inviate. Ogni export resta nel registro. Si propone anche prima di cancellare i dati.
+- **Account disattivati:** l'admin può vederli nel Team con il loro storico.
+- **Nome dei negozi e testi della guida:** cambiano di rado, si modificano nel codice su richiesta.
 - **Export completo.**
 
 ## Requisiti generali

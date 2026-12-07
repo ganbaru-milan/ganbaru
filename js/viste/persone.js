@@ -4,6 +4,7 @@
 import { sb, funzione, messaggioErrore } from "../supabase.js";
 import { $, esc, avviso, finestra, chiudiFinestra, mentre, nomeCompleto } from "../ui.js";
 import { stato, nomeNegozio } from "../app.js";
+import { scaricaTutto } from "./persona.js";
 
 const RUOLI = { team: "Team", manager: "Manager", admin: "Admin" };
 
@@ -290,6 +291,8 @@ function cancella(p, app) {
   const box = finestra(`
     <h2>Cancella i dati di ${esc(nomeCompleto(p))}</h2>
     <p>Si cancellano l'account e <b>tutti</b> i suoi dati: obiettivi, check-in, Hansei Review. Non si può annullare.</p>
+    ${p.ruolo !== "admin" ? `<p>Se servono, prima scarica i suoi dati:</p>
+    <p><button type="button" class="pulsante piccolo" data-scarica>Scarica tutti i dati</button></p>` : ""}
     <form id="form-cancella" novalidate>
       <label for="c-conferma">Per confermare scrivi il nome utente: <code>${esc(p.username)}</code></label>
       <input id="c-conferma" name="conferma" autocapitalize="none" spellcheck="false" autocomplete="off">
@@ -299,6 +302,7 @@ function cancella(p, app) {
         <button type="submit" class="pulsante pericolo">Cancella per sempre</button>
       </div>
     </form>`);
+  box.querySelector("[data-scarica]")?.addEventListener("click", (e) => scaricaTutto(e.currentTarget, p.id));
   const form = $("#form-cancella", box);
   form.addEventListener("submit", async (e) => {
     e.preventDefault();

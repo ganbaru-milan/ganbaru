@@ -11,6 +11,7 @@ import { vistaHansei } from "./viste/hansei.js";
 import { vistaTeam } from "./viste/team.js";
 import { vistaPersona } from "./viste/persona.js";
 import { vistaGuida } from "./viste/guida.js";
+import { vistaCalibrazione } from "./viste/calibrazione.js";
 
 // Quello che sappiamo dell'utente collegato
 export const stato = { profilo: null, negozi: [] };
@@ -25,6 +26,7 @@ const PAGINE = {
   hansei: { titolo: "Autovalutazione Hansei", vista: vistaHansei, solo: ["team", "manager"] },
   team: { titolo: "Il mio team", vista: (app, id) => (id ? vistaPersona(app, id) : vistaTeam(app)), solo: ["manager", "admin"] },
   persone: { titolo: "Persone", vista: vistaPersone, solo: ["manager", "admin"] },
+  calibrazione: { titolo: "Calibrazione", vista: vistaCalibrazione, solo: ["admin"] },
   guida: { titolo: "Guida", vista: vistaGuida },
   profilo: { titolo: "Profilo", vista: vistaProfilo },
 };
@@ -40,7 +42,7 @@ function disegnaMenu() {
   const admin = stato.profilo.ruolo === "admin";
   // Le pagine del proprio percorso stanno sotto "Home"; per il manager "Persone" sta sotto "Team"
   const attuale = ["obiettivi", "checkin", "hansei"].includes(pagina) ? ""
-    : pagina === "persone" && !admin ? "team" : pagina;
+    : (pagina === "persone" && !admin) || pagina === "calibrazione" ? "team" : pagina;
   const voci = [["", "Home"], ...(gestisce() ? [["team", "Team"]] : []), ...(admin ? [["persone", "Persone"]] : []), ["guida", "Guida"], ["profilo", "Profilo"]];
   menu.hidden = false;
   menu.innerHTML = voci
