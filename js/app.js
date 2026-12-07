@@ -8,6 +8,8 @@ import { vistaProfilo } from "./viste/profilo.js";
 import { vistaObiettivi } from "./viste/obiettivi.js";
 import { vistaCheckin } from "./viste/checkin.js";
 import { vistaHansei } from "./viste/hansei.js";
+import { vistaTeam } from "./viste/team.js";
+import { vistaPersona } from "./viste/persona.js";
 
 // Quello che sappiamo dell'utente collegato
 export const stato = { profilo: null, negozi: [] };
@@ -20,6 +22,7 @@ const PAGINE = {
   obiettivi: { titolo: "I miei obiettivi", vista: vistaObiettivi, solo: ["team", "manager"] },
   checkin: { titolo: "Prepara il check-in", vista: vistaCheckin, solo: ["team", "manager"] },
   hansei: { titolo: "Autovalutazione Hansei", vista: vistaHansei, solo: ["team", "manager"] },
+  team: { titolo: "Il mio team", vista: (app, id) => (id ? vistaPersona(app, id) : vistaTeam(app)), solo: ["manager", "admin"] },
   persone: { titolo: "Persone", vista: vistaPersone, solo: ["manager", "admin"] },
   profilo: { titolo: "Profilo", vista: vistaProfilo },
 };
@@ -32,9 +35,11 @@ function disegnaMenu() {
     return;
   }
   const pagina = location.hash.replace(/^#\/?/, "").split("/")[0];
-  // Le pagine del proprio percorso stanno sotto "Home"
-  const attuale = ["obiettivi", "checkin", "hansei"].includes(pagina) ? "" : pagina;
-  const voci = [["", "Home"], ...(gestisce() ? [["persone", "Persone"]] : []), ["profilo", "Profilo"]];
+  const admin = stato.profilo.ruolo === "admin";
+  // Le pagine del proprio percorso stanno sotto "Home"; per il manager "Persone" sta sotto "Team"
+  const attuale = ["obiettivi", "checkin", "hansei"].includes(pagina) ? ""
+    : pagina === "persone" && !admin ? "team" : pagina;
+  const voci = [["", "Home"], ...(gestisce() ? [["team", "Team"]] : []), ...(admin ? [["persone", "Persone"]] : []), ["profilo", "Profilo"]];
   menu.hidden = false;
   menu.innerHTML = voci
     .map(([k, t]) => `<a href="#/${k}" ${k === attuale ? 'aria-current="page"' : ""}>${t}</a>`)
@@ -69,7 +74,7 @@ export async function caricaProfilo() {
 export const nomeNegozio = (id) => stato.negozi.find((n) => n.id === id)?.nome || "";
 
 async function mostra() {
-  const chiave = location.hash.replace(/^#\/?/, "").split("/")[0];
+  const [chiave, parametro] = location.hash.replace(/^#\/?/, "").split("/");
   const pagina = PAGINE[chiave] || PAGINE[""];
   if (pagina.solo && !pagina.solo.includes(stato.profilo.ruolo)) {
     location.hash = "#/";
@@ -79,8 +84,9 @@ async function mostra() {
   document.title = `${pagina.titolo} · Ganbaru`;
   $("#negozio").textContent = nomeNegozio(stato.profilo.negozio_id);
   app.innerHTML = '<p class="nota-grigia">Caricamento…</p>';
+  app.onclick = app.onchange = null;
   try {
-    await pagina.vista(app);
+    await pagina.vista(app, parametro);
   } catch (err) {
     console.error(err);
     app.innerHTML = `<div class="riquadro-avviso" role="alert">${esc(messaggioErrore(err))}</div>`;

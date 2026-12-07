@@ -13,7 +13,7 @@ Le tabelle sono in `supabase/migrations/`. Questo file le spiega in breve.
 |---|---|---|
 | `negozi` | id e nome del negozio | Nessuno dal sito |
 | `profiles` | Una riga per persona: username, nome, cognome, reparto, negozio, ruolo (`team`/`manager`/`admin`), `vede_tutti_i_negozi`, line manager, attivo, `deve_cambiare_password` | Le funzioni protette. Il manager cambia solo nome, cognome, reparto e line manager |
-| `goals` | Obiettivi Kaizen 90: ciclo, categoria, gli 8 campi, test (5 sì/no), stato (`bozza`/`da_rivedere`/`approvato`), avanzamento, esito, modifica a metà ciclo | La persona (solo bozze) e il manager |
+| `goals` | Obiettivi Kaizen 90: ciclo, categoria, gli 8 campi, test (5 sì/no), stato (`bozza`/`da_rivedere`/`approvato`), avanzamento, esito, modifica a metà ciclo, nota del manager quando rimanda una bozza (la persona la legge ma non la cambia) | La persona (solo bozze) e il manager |
 | `checkin_preparazioni` | La preparazione della persona: visione, numeri, attitude, stato degli obiettivi, di cosa ha bisogno, `inviata` | Solo la persona, finché il check-in non è fatto |
 | `checkins` | La parte del manager: numeri, checklist dell'ascolto, attitude, stati, note, prossimi passi, `fatto`, `condiviso` | Solo il manager |
 | `hansei_autovalutazioni` | Voti ed esempi della persona, le tre domande, `inviata` | Solo la persona, finché la review non è fatta |

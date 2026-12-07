@@ -1,10 +1,11 @@
 // I miei obiettivi Kaizen 90: la bozza si scrive qui e si invia al manager.
 // Dopo l'approvazione gli obiettivi si possono solo leggere.
 import { sb, messaggioErrore } from "../supabase.js";
-import { $, esc, avviso, finestra, chiudiFinestra, mentre } from "../ui.js";
+import { esc, avviso, mentre } from "../ui.js";
 import { etichettaCiclo, cicliScrivibili, aData, stessoMese } from "../date.js";
-import { CAMPI_OBIETTIVO, CATEGORIE, TEST, VALORI } from "../contenuti.js";
+import { CATEGORIE } from "../contenuti.js";
 import { etichettaCategoria, etichettaStato, dataBreve } from "../componenti.js";
+import { moduloObiettivo, dettaglioObiettivo } from "../modulo-obiettivo.js";
 import { stato } from "../app.js";
 
 const MAX = 5;
@@ -86,19 +87,15 @@ function disegna(app, cicli) {
 }
 
 function schedaObiettivo(g) {
-  const test = Array.isArray(g.test) ? g.test : [];
   return `
     <article class="scheda">
       <div class="riga">${etichettaCategoria(g.categoria)}${etichettaStato(g)}</div>
       <h2 class="titolo-obiettivo">${esc(g.obiettivo || "Nuovo obiettivo")}</h2>
       <p class="nota-grigia">${g.indicatore ? esc(g.indicatore) + " · " : ""}entro ${esc(dataBreve(g.scadenza))}</p>
+      ${g.nota_manager && modificabile(g) ? `<div class="riquadro-info"><b>Nota del manager:</b> <span class="a-capo">${esc(g.nota_manager)}</span></div>` : ""}
       <details>
         <summary>Tutta la scheda</summary>
-        <dl class="dati colonna">
-          ${CAMPI_OBIETTIVO.slice(1).map(([k, t]) => `<dt>${esc(t)}</dt><dd>${esc(k === "scadenza" ? dataBreve(g[k]) : g[k] || "–")}</dd>`).join("")}
-          <dt>Il test</dt><dd>${TEST.map((t, i) => `${test[i] ? "✓" : "○"} ${esc(t)}`).join("<br>")}</dd>
-        </dl>
-        ${g.modificato_meta_ciclo ? '<p class="nota-grigia">Modificato una volta a metà ciclo.</p>' : ""}
+        ${dettaglioObiettivo(g)}
       </details>
       ${modificabile(g) ? `
         <div class="riga">
@@ -143,74 +140,17 @@ async function azione(e, app, cicli) {
 
 // Modulo con gli 8 campi della scheda
 function modulo(app, cicli, g) {
-  const nuovo = !g.id;
-  const test = Array.isArray(g.test) ? g.test : [];
-  const campo = ([k, t, suggerimento, tipo]) => {
-    const id = "o-" + k;
-    if (tipo === "area") return `<label for="${id}">${t}</label><textarea id="${id}" name="${k}" rows="2" placeholder="${esc(suggerimento)}">${esc(g[k] || "")}</textarea>`;
-    if (tipo === "data") return `<label for="${id}">${t}</label><input id="${id}" name="${k}" type="date" value="${esc(g[k] || "")}">`;
-    if (tipo === "valore") {
-      return `<label for="${id}">${t}</label><select id="${id}" name="${k}"><option value="">Scegli il valore che allena…</option>${VALORI.map((v) =>
-        `<option ${g[k] === v.t ? "selected" : ""}>${v.t}</option>`).join("")}</select>`;
-    }
-    return `<label for="${id}">${t}</label><input id="${id}" name="${k}" placeholder="${esc(suggerimento)}" value="${esc(g[k] || "")}">`;
-  };
-
-  const box = finestra(`
-    <h2>${nuovo ? "Nuovo obiettivo" : "Modifica obiettivo"}</h2>
-    <form id="form-obiettivo" novalidate>
-      <label for="o-categoria">Categoria</label>
-      <select id="o-categoria" name="categoria">
-        ${Object.entries(CATEGORIE).map(([k, c]) => `<option value="${k}" ${g.categoria === k ? "selected" : ""}>${c.lungo}</option>`).join("")}
-      </select>
-      ${CAMPI_OBIETTIVO.map(campo).join("")}
-      <fieldset class="test">
-        <legend>Il test: tra 90 giorni possiamo dire sì o no, senza discutere?</legend>
-        ${TEST.map((t, i) => `<label class="spunta"><input type="checkbox" name="test${i}" ${test[i] ? "checked" : ""}>${esc(t)}</label>`).join("")}
-      </fieldset>
-      <p id="o-errore" class="errore" role="alert" hidden></p>
-      <div class="riga fine">
-        <button type="button" class="pulsante vuoto" data-chiudi>Annulla</button>
-        <button type="submit" class="pulsante giallo">Salva</button>
-      </div>
-    </form>`);
-
-  const form = $("#form-obiettivo", box);
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const errore = $("#o-errore", box);
-    errore.hidden = true;
-    const f = new FormData(form);
-    const dati = {
-      categoria: f.get("categoria"),
-      obiettivo: f.get("obiettivo").trim(),
-      perche: f.get("perche").trim(),
-      indicatore: f.get("indicatore").trim(),
-      prova: f.get("prova").trim(),
-      scadenza: f.get("scadenza") || null,
-      tappe: f.get("tappe").trim(),
-      supporto: f.get("supporto").trim(),
-      valore: f.get("valore"),
-      test: TEST.map((_, i) => f.get("test" + i) === "on"),
-    };
-    if (!dati.obiettivo) {
-      errore.textContent = "Scrivi almeno l'obiettivo. Il resto puoi completarlo dopo.";
-      errore.hidden = false;
-      return;
-    }
-    await mentre(form.querySelector('[type="submit"]'), async () => {
-      const { error } = nuovo
-        ? await sb.from("goals").insert({ ...dati, person_id: stato.profilo.id, ciclo: aData(cicloScelto), stato: "bozza" })
-        : await sb.from("goals").update(dati).eq("id", g.id);
-      if (error) {
-        errore.textContent = messaggioErrore(error);
-        errore.hidden = false;
-        return;
+  moduloObiettivo(g, {
+    titolo: g.id ? "Modifica obiettivo" : "Nuovo obiettivo",
+    salva: async (dati) => {
+      const { error } = g.id
+        ? await sb.from("goals").update(dati).eq("id", g.id)
+        : await sb.from("goals").insert({ ...dati, person_id: stato.profilo.id, ciclo: aData(cicloScelto), stato: "bozza" });
+      if (!error) {
+        await carica();
+        disegna(app, cicli);
       }
-      chiudiFinestra();
-      avviso("Obiettivo salvato");
-      await carica();
-      disegna(app, cicli);
-    });
+      return error;
+    },
   });
 }

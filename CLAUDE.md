@@ -53,7 +53,9 @@ I dettagli sono in `docs/requisiti.md`.
 - Account di Alessandro: `admin.alessandro` (admin, gestione del sito) e `alessandro.fasoli` (personale, manager, vede entrambi i negozi). Esistono account di prova `prova.*`, da cancellare dopo le prove.
 - Regole tra manager e admin multipli: migrazione `20261207000000_manager_e_admin.sql`.
 - Fase 2 (home del team: obiettivi, preparazione del check-in, autovalutazione Hansei) installata e provata. Calendario: Kaizen 90 per trimestri, Hansei a giugno e dicembre, si parte a gennaio 2027 (migrazione `20261207000100_calendario_trimestri.sql`).
-- Prossimo passo: Fase 3, lato manager.
+- Fase 3 (lato manager) installata e provata: pagina "Il mio team" con riepilogo ed elenco, scheda persona (Kaizen 90, check-in, Hansei Review con condivisione), export CSV. Migrazione `20261208000000_fase3_manager.sql`.
+- Pubblicazione: dopo le prove si pubblica direttamente su `main` (ok di Alessandro).
+- Prossimo passo: Fase 4, guida.
 - Le risposte alle decisioni sono in `docs/decisioni-aperte.md`.
 
 ## Regole che non cambiano

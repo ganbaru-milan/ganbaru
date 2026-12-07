@@ -85,3 +85,16 @@ export function preparabile(momento) {
   const o = oggiRoma();
   return stessoMese(o, momento) || stessoMese(sposta(o, 1), momento);
 }
+
+// Elenco dei mesi da AVVIO fino a "fino" (compreso), dal più recente, che rispettano "filtro"
+function mesiFinoA(fino, filtro) {
+  const out = [];
+  for (let m = fino; !prima(m, AVVIO); m = sposta(m, -1)) if (filtro(m)) out.push(m);
+  return out;
+}
+export const cicliFinoA = (fino) => mesiFinoA(fino, (m) => (m.mese - 1) % 3 === 0);
+export const checkinFinoA = (fino) => mesiFinoA(fino, (m) => MESI_CHECKIN.includes(m.mese));
+export const hanseiFinoA = (fino) => mesiFinoA(fino, (m) => MESI_HANSEI.includes(m.mese));
+
+// Oggi come data "2027-02-14", a Roma
+export const oggiData = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());

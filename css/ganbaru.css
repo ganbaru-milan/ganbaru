@@ -202,3 +202,32 @@ label.piccola { font-size: 14px; color: var(--grigio); margin-top: 10px; }
   dl.numeri { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .voto span { width: 44px; height: 44px; }
 }
+
+/* ---- Fase 3: lato manager ---- */
+.filtri { gap: 0 14px; }
+.filtri > div { min-width: 150px; }
+dl.riepilogo { margin: 14px 0 18px; }
+dl.riepilogo div { background: var(--scheda); border: 1px solid var(--linea); padding: 10px 12px; }
+dl.riepilogo dd.nota-grigia { font-size: 13px; font-weight: 600; }
+a.riga-team { display: block; color: var(--testo); text-decoration: none; }
+a.riga-team:hover { border-color: var(--giallo); }
+.riga-team .riga + .nota-grigia { margin: 4px 0 10px; }
+.riga-team .riga:last-child { margin-top: 0; gap: 6px; }
+.affianca { display: grid; gap: 14px; margin-top: 14px; }
+.affianca > * { margin-bottom: 0; }
+.affianca > div { display: grid; gap: 14px; align-content: start; }
+.affianca > div > .scheda { margin-bottom: 0; }
+.persona-scrive { border-left: 4px solid var(--giallo); }
+.sua-voce { background: #101010; border-radius: 10px; padding: 6px 10px; font-size: 15px; margin: 6px 0 0; }
+.griglia-pulsanti { display: grid; gap: 10px; margin-top: 14px; }
+.azioni { margin-top: 8px; }
+.larga-riga { width: 100%; }
+.larga-riga label { margin-top: 0; }
+dl.tre-numeri { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 900px) {
+  .affianca { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+  .affianca > .persona-scrive, .affianca > div { position: sticky; top: 90px; max-height: calc(100vh - 110px); overflow: auto; }
+}
+@media (max-width: 380px) {
+  dl.tre-numeri { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
