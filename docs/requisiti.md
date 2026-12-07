@@ -70,7 +70,7 @@ Pagina separata e breve. Una scheda per argomento, ognuna leggibile in pochi sec
 - chi fa cosa;
 - Coffee Talk.
 
-I contenuti sono in `contenuti.md`. Deve essere più corta e ordinata della guida del prototipo.
+I contenuti sono in `contenuti.md`. Deve essere più corta e ordinata della guida del primo prototipo, senza le durate dei momenti.
 
 ### 6. Profilo
 Cambia password ed esci.

@@ -1,6 +1,6 @@
 # Contenuti di Ganbaru
 
-Fonte: la presentazione Ganbaru mostrata al team il 29 novembre 2026. I testi della guida nel `prototipo/index.html` seguono questo file.
+Fonte: la presentazione Ganbaru mostrata al team il 29 novembre 2026. I testi della guida del sito (`js/viste/guida.js`) seguono questo file.
 
 ## Il nome e lo spirito
 - **Ganbaru (頑張る):** in giapponese, dare il meglio di sé e non mollare.

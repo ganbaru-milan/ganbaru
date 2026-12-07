@@ -12,7 +12,7 @@ export async function vistaCheckin(app) {
   if (!preparabile(mese)) {
     app.innerHTML = `
       <section class="stretto">
-        <p><a href="#/">← Il mio Ganbaru</a></p>
+        <p class="riga"><a href="#/">← Il mio Ganbaru</a><span class="spazio"></span><a href="#/guida/checkin">Come funziona?</a></p>
         <h1>Check-in</h1>
         <p>Il prossimo check-in è a <b>${esc(etichettaMese(mese))}</b>. Potrai prepararlo da ${esc(etichettaMese(sposta(mese, -1)))}.</p>
       </section>`;
@@ -34,7 +34,7 @@ export async function vistaCheckin(app) {
 
   app.innerHTML = `
     <section class="stretto">
-      <p><a href="#/">← Il mio Ganbaru</a></p>
+      <p class="riga"><a href="#/">← Il mio Ganbaru</a><span class="spazio"></span><a href="#/guida/checkin">Come funziona?</a></p>
       <p class="occhiello">Check-in · ${esc(etichettaMese(mese))}</p>
       <h1>Prepara il check-in</h1>
       <p>Parli prima tu: il check-in parte dalla tua visione del mese.</p>

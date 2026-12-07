@@ -20,7 +20,6 @@ Il progetto lo gestisce Alessandro Fasoli (Store Supervisor, People & Developmen
 | `index.html`, `css/`, `js/` | Il sito vero (GitHub Pages). `js/config.js` ha l'URL e la chiave pubblica di Supabase |
 | `supabase/migrations/` | Tabelle e regole di accesso del database |
 | `supabase/functions/` | Funzioni protette: crea-utente, reset-password, gestisci-ruolo, cancella-persona |
-| `prototipo/index.html` | Prototipo funzionante senza account: riferimento per testi, flussi e grafica. Va sostituito dal nuovo sito, non esteso |
 | `assets/` | Logo Ganbaru e font (Gasoek One, Barlow, licenza OFL) |
 
 ## Cosa costruire, in breve
@@ -55,7 +54,8 @@ I dettagli sono in `docs/requisiti.md`.
 - Fase 2 (home del team: obiettivi, preparazione del check-in, autovalutazione Hansei) installata e provata. Calendario: Kaizen 90 per trimestri, Hansei a giugno e dicembre, si parte a gennaio 2027 (migrazione `20261207000100_calendario_trimestri.sql`).
 - Fase 3 (lato manager) installata e provata: pagina "Il mio team" con riepilogo ed elenco, scheda persona (Kaizen 90, check-in, Hansei Review con condivisione), export CSV. Migrazione `20261208000000_fase3_manager.sql`.
 - Pubblicazione: dopo le prove si pubblica direttamente su `main` (ok di Alessandro).
-- Prossimo passo: Fase 4, guida.
+- Fase 4 (guida) pubblicata: pagina "Guida" con una scheda per argomento, testi in `js/viste/guida.js`. Il prototipo è stato tolto (resta nella storia del repository).
+- Prossimo passo: Fase 5, admin (calibrazione entro maggio 2027, export e cancellazione per persona).
 - Le risposte alle decisioni sono in `docs/decisioni-aperte.md`.
 
 ## Regole che non cambiano

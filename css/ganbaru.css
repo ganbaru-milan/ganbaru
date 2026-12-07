@@ -231,3 +231,35 @@ dl.tre-numeri { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 380px) {
   dl.tre-numeri { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* ---- Fase 4: guida ---- */
+.guida details.scheda { scroll-margin-top: 130px; }
+.guida details.scheda summary { min-height: 48px; }
+.guida details.scheda summary h2 { margin: 0; font-size: 20px; }
+.guida details.scheda summary::after { content: "+"; margin-left: auto; color: var(--giallo); font-size: 24px; font-weight: 700; }
+.guida details.scheda[open] summary::after { content: "–"; }
+.guida details.scheda summary::-webkit-details-marker { display: none; }
+.guida details.scheda summary { list-style: none; }
+.guida h3 { color: var(--giallo); }
+.tre-perche { list-style: none; padding: 0; margin: 16px 0 20px; display: grid; gap: 8px; }
+.tre-perche li { background: var(--scheda); border: 1px solid var(--linea); border-radius: 12px; padding: 10px 14px; }
+.tre-perche b { display: block; color: var(--giallo); }
+.tre-perche span { color: #d8d8d8; font-size: 15px; }
+ol.semplice { margin: 0; padding-left: 20px; }
+ol.semplice li { margin-bottom: 6px; }
+dl.scala { grid-template-columns: max-content 1fr; }
+ol.anno { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 4px; }
+ol.anno li { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 8px 10px; border-radius: 10px; background: #101010; }
+ol.anno li span { color: #d8d8d8; }
+ol.anno li.ora { background: var(--giallo); color: #000; }
+ol.anno li.ora span { color: #000; }
+.due-col { gap: 0 16px; }
+.chiusura { margin-top: 24px; color: var(--giallo); font-weight: 600; }
+@media (max-width: 520px) {
+  #menu { gap: 4px; }
+  #menu a, #menu button { padding: 8px 4px; font-size: 14px; }
+}
+@media (max-width: 380px) {
+  dl.scala { grid-template-columns: 1fr; gap: 0; }
+  dl.scala dd { margin-bottom: 8px; }
+}

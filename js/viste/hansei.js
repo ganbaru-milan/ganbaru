@@ -13,7 +13,7 @@ export async function vistaHansei(app) {
   if (!preparabile(periodo)) {
     app.innerHTML = `
       <section class="stretto">
-        <p><a href="#/">← Il mio Ganbaru</a></p>
+        <p class="riga"><a href="#/">← Il mio Ganbaru</a><span class="spazio"></span><a href="#/guida/hansei">Come funziona?</a></p>
         <h1>Hansei Review</h1>
         <p>La prossima Hansei Review è a <b>${esc(etichettaMese(periodo))}</b>.
           L'autovalutazione si apre a ${esc(etichettaMese(sposta(periodo, -1)))}.</p>
@@ -39,7 +39,7 @@ export async function vistaHansei(app) {
 
   app.innerHTML = `
     <section class="stretto">
-      <p><a href="#/">← Il mio Ganbaru</a></p>
+      <p class="riga"><a href="#/">← Il mio Ganbaru</a><span class="spazio"></span><a href="#/guida/hansei">Come funziona?</a></p>
       <p class="occhiello">Hansei Review · ${esc(etichettaMese(periodo))}</p>
       <h1>La mia autovalutazione</h1>
       <p>Parli prima tu: l'autovalutazione è il punto di partenza della review.

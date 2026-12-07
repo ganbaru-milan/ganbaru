@@ -48,7 +48,7 @@ function disegna(app, cicli) {
 
   app.innerHTML = `
     <section>
-      <p><a href="#/">← Il mio Ganbaru</a></p>
+      <p class="riga"><a href="#/">← Il mio Ganbaru</a><span class="spazio"></span><a href="#/guida/kaizen">Come funziona?</a></p>
       <h1>I miei obiettivi</h1>
       ${cicli.length > 1 ? `
         <div class="schede-ciclo" role="tablist">
