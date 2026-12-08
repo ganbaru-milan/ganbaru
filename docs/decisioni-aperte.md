@@ -37,3 +37,4 @@ Date: 6 dicembre 2026.
 19. **Calibrazione:** la vede solo l'admin, che la mostra nella riunione dei manager.
 20. **Secondo admin:** ancora da decidere.
 21. **Permessi dell'admin sui manager (da riprendere):** oggi l'admin vede e compila anche i percorsi dei manager. Alessandro vuole rivederlo più avanti.
+22. **Mail ai manager (in sospeso):** promemoria per scadenze di check-in, kick-off e Hansei. Idea discussa: funzione giornaliera su Supabase e invio con un servizio gratuito (es. Brevo), mail del manager nel Profilo, nessun voto o nota nella mail. Da decidere: quali avvisi, quanto dettaglio, mittente, destinatari.
