@@ -36,3 +36,4 @@ Date: 6 dicembre 2026.
 18. **Guida:** senza le durate dei momenti. Il prototipo è stato tolto dal sito.
 19. **Calibrazione:** la vede solo l'admin, che la mostra nella riunione dei manager.
 20. **Secondo admin:** ancora da decidere.
+21. **Permessi dell'admin sui manager (da riprendere):** oggi l'admin vede e compila anche i percorsi dei manager. Alessandro vuole rivederlo più avanti.
