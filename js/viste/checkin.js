@@ -4,7 +4,7 @@ import { sb, messaggioErrore } from "../supabase.js";
 import { $, esc, avviso, mentre } from "../ui.js";
 import { etichettaMese, prossimoCheckin, oggiGanbaru, preparabile, aData, cicloKaizen, sposta } from "../date.js";
 import { AVANZAMENTO } from "../contenuti.js";
-import { leggiNumero } from "../componenti.js";
+import { leggiNumero, andamento } from "../componenti.js";
 import { stato } from "../app.js";
 
 export async function vistaCheckin(app) {
@@ -20,16 +20,21 @@ export async function vistaCheckin(app) {
   }
 
   const id = stato.profilo.id;
-  const [p, g] = await Promise.all([
+  const ciclo = cicloKaizen(mese);
+  const [p, g, c] = await Promise.all([
     sb.from("checkin_preparazioni").select("*").eq("person_id", id).eq("mese", aData(mese)).maybeSingle(),
-    sb.from("goals").select("id, obiettivo, categoria, stato").eq("person_id", id)
-      .eq("ciclo", aData(cicloKaizen(mese))).eq("stato", "approvato").order("creato_il"),
+    sb.from("goals").select("id, obiettivo, categoria, stato, avanzamento").eq("person_id", id)
+      .eq("ciclo", aData(ciclo)).eq("stato", "approvato").order("creato_il"),
+    // i check-in condivisi dello stesso ciclo, per l'andamento
+    sb.from("checkins").select("mese, stati_obiettivi").eq("person_id", id)
+      .gte("mese", aData(ciclo)).lt("mese", aData(mese)),
   ]);
-  if (p.error) throw p.error;
-  if (g.error) throw g.error;
+  for (const r of [p, g, c]) if (r.error) throw r.error;
+  const precedenti = c.data;
   const prep = p.data || {};
   const obiettivi = g.data;
-  const stati = prep.stati_obiettivi || {};
+  // Se non l'ha ancora preparato, lo stato parte dall'ultimo check-in
+  const stati = p.data ? prep.stati_obiettivi || {} : Object.fromEntries(g.data.filter((o) => o.avanzamento).map((o) => [o.id, o.avanzamento]));
   const val = (n) => (n == null ? "" : String(n).replace(".", ","));
 
   app.innerHTML = `
@@ -62,7 +67,8 @@ export async function vistaCheckin(app) {
           <select id="s-${o.id}" name="stato-${o.id}">
             <option value="">A che punto sei?</option>
             ${Object.entries(AVANZAMENTO).map(([k, t]) => `<option value="${k}" ${stati[o.id] === k ? "selected" : ""}>${t}</option>`).join("")}
-          </select>`).join("")
+          </select>
+          ${andamento(o, precedenti)}`).join("")
           : '<p class="nota-grigia">Nessun obiettivo approvato in questo ciclo.</p>'}
 
         <label for="c-bisogno">Di cosa ho bisogno</label>

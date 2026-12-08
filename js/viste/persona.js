@@ -7,7 +7,7 @@ import {
   cicliFinoA, checkinFinoA, hanseiFinoA, etichettaCiclo, etichettaMese, meseBreve, aData, sposta, oggiData,
 } from "../date.js";
 import { COMPORTAMENTI, VALORI, SCALA, AVANZAMENTO, ESITO, mediaVoti, numero } from "../contenuti.js";
-import { etichettaCategoria, etichettaStato, dataBreve, sceltaVoto, attivaVoti, leggiNumero } from "../componenti.js";
+import { etichettaCategoria, etichettaStato, dataBreve, sceltaVoto, attivaVoti, leggiNumero, andamento } from "../componenti.js";
 import { moduloObiettivo, dettaglioObiettivo } from "../modulo-obiettivo.js";
 import { stato, nomeNegozio } from "../app.js";
 import { esportaPersona } from "../csv.js";
@@ -293,13 +293,16 @@ async function sezioneCheckin(box) {
   if (!sel.mese) sel.mese = mesi[0];
   const chiave = aData(sel.mese);
 
-  const [p, c, g] = await Promise.all([
+  const ciclo = cicloKaizen(sel.mese);
+  const [p, c, g, pr] = await Promise.all([
     sb.from("checkin_preparazioni").select("*").eq("person_id", persona.id).eq("mese", chiave).maybeSingle(),
     sb.from("checkins").select("*").eq("person_id", persona.id).eq("mese", chiave).maybeSingle(),
     sb.from("goals").select("id, obiettivo, avanzamento, esito").eq("person_id", persona.id)
-      .eq("ciclo", aData(cicloKaizen(sel.mese))).eq("stato", "approvato").order("creato_il"),
+      .eq("ciclo", aData(ciclo)).eq("stato", "approvato").order("creato_il"),
+    // i check-in precedenti dello stesso ciclo, per l'andamento
+    sb.from("checkins").select("mese, stati_obiettivi").eq("person_id", persona.id).gte("mese", aData(ciclo)).lt("mese", chiave),
   ]);
-  for (const r of [p, c, g]) if (r.error) throw r.error;
+  for (const r of [p, c, g, pr]) if (r.error) throw r.error;
   const prep = p.data;
   const ck = c.data || {};
   const nuovo = !c.data;
@@ -337,7 +340,8 @@ async function sezioneCheckin(box) {
           <select id="ms-${o.id}" name="stato-${o.id}" ${o.esito ? "disabled" : ""}>
             <option value="">A che punto è?</option>
             ${Object.entries(AVANZAMENTO).map(([k, t]) => `<option value="${k}" ${statoDi(o) === k ? "selected" : ""}>${t}</option>`).join("")}
-          </select>`).join("") : '<p class="nota-grigia">Nessun obiettivo approvato in questo ciclo.</p>'}
+          </select>
+          ${andamento(o, pr.data)}`).join("") : '<p class="nota-grigia">Nessun obiettivo approvato in questo ciclo.</p>'}
         <label for="m-note">Note</label>
         <textarea id="m-note" name="note" rows="3" placeholder="Punti di forza e aree di opportunità del mese">${esc(ck.note || "")}</textarea>
         <label for="m-passi">Prossimi passi</label>

@@ -32,7 +32,7 @@ Gli admin sono Alessandro e un altro manager. Un account admin serve solo a gest
 ### 1. Il mio Ganbaru (home)
 Tutto deve stare in poche schermate su telefono.
 - **Benvenuto:** saluto con il nome e il ciclo Kaizen 90 in corso (es. "Kaizen 90 · gen – mar 2027").
-- **I miei obiettivi:** una card per obiettivo con categoria, titolo, indicatore, scadenza e stato (bozza / approvato / in linea / a rischio / raggiunto). Avviso se manca un obiettivo personal o business.
+- **I miei obiettivi:** una card per obiettivo con categoria, titolo, indicatore, scadenza e stato (bozza / approvato / in linea / a rischio / raggiunto), più l'andamento mese per mese nei check-in condivisi (es. feb · In linea → mar · A rischio). Avviso se manca un obiettivo personal o business.
 - **Prossimo check-in:** mese, stato ("da preparare" / "preparato" / "fatto") e pulsante "Prepara".
 - **Ultimo check-in:** sintesi condivisa dal manager (numeri e prossimi passi).
 - **Prossima Hansei Review:** mese, stato dell'autovalutazione e pulsante "Compila".
@@ -50,7 +50,7 @@ Nei mesi di check-in (febbraio, marzo, maggio, agosto, settembre, novembre) la p
 - la visione del mese;
 - budget personale (%), UPT, ATV;
 - l'attitude;
-- lo stato di ogni obiettivo;
+- lo stato di ogni obiettivo, che parte da quello dell'ultimo check-in, con l'andamento dei mesi prima;
 - di cosa ha bisogno.
 
 ### 4. Autovalutazione Hansei

@@ -1,6 +1,7 @@
 // Pezzi di interfaccia usati in più pagine
 import { esc } from "./ui.js";
-import { SCALA, COMPORTAMENTI, VALORI, CATEGORIE, statoObiettivo, mediaVoti, numero } from "./contenuti.js";
+import { SCALA, COMPORTAMENTI, VALORI, CATEGORIE, AVANZAMENTO, statoObiettivo, mediaVoti, numero } from "./contenuti.js";
+import { meseBreve, daData } from "./date.js";
 
 export const etichetta = (testo, classe = "") => `<span class="etichetta ${classe}">${esc(testo)}</span>`;
 
@@ -40,13 +41,28 @@ export function attivaVoti(radice) {
   });
 }
 
+// Andamento di un obiettivo nei check-in del manager: "feb · In linea → mar · A rischio".
+// checkin: check-in della persona (la persona vede solo quelli condivisi). prima: solo i mesi precedenti a questo.
+export function andamento(g, checkin, prima = null) {
+  const passi = checkin
+    .filter((c) => c.stati_obiettivi?.[g.id] && (!prima || c.mese < prima))
+    .sort((a, b) => (a.mese < b.mese ? -1 : 1))
+    .map((c) => {
+      const s = c.stati_obiettivi[g.id];
+      const classe = s === "a_rischio" ? "attenzione" : "ok";
+      return `<span class="passo"><span class="nota-grigia">${esc(meseBreve(daData(c.mese)).split(" ")[0])}</span> <span class="etichetta ${classe}">${esc(AVANZAMENTO[s] || s)}</span></span>`;
+    });
+  return passi.length ? `<p class="andamento" aria-label="Andamento nei check-in">${passi.join('<span aria-hidden="true" class="freccia">→</span>')}</p>` : "";
+}
+
 // Mini scheda di un obiettivo (home e storico)
-export function obiettivoBreve(g) {
+export function obiettivoBreve(g, checkin = []) {
   return `
     <div class="obiettivo">
       <div class="riga">${etichettaCategoria(g.categoria)}${etichettaStato(g)}</div>
       <p class="titolo-obiettivo">${esc(g.obiettivo || "Obiettivo senza titolo")}</p>
       <p class="nota-grigia">${g.indicatore ? esc(g.indicatore) + " · " : ""}entro ${esc(dataBreve(g.scadenza))}</p>
+      ${andamento(g, checkin)}
       ${g.nota_esito ? `<p class="nota-grigia">${esc(g.nota_esito)}</p>` : ""}
     </div>`;
 }

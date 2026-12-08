@@ -279,3 +279,8 @@ table.calibra td.scosta { font-weight: 700; color: #ffc27a; }
 table.calibra td.scosta.su::after { content: " ↑"; }
 table.calibra td.scosta.giu::after { content: " ↓"; }
 table.calibra tr.totale th, table.calibra tr.totale td { border-bottom: 0; background: #101010; font-weight: 700; }
+
+/* Andamento degli obiettivi nei check-in */
+.andamento { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 6px 0 4px; font-size: 14px; }
+.andamento .passo { display: inline-flex; align-items: center; gap: 4px; }
+.andamento .freccia { color: var(--grigio); }

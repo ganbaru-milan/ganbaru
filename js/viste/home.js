@@ -66,7 +66,7 @@ function schedaObiettivi(d, ciclo) {
   return `
     <article class="scheda larga">
       <div class="riga"><h2>I miei obiettivi</h2><span class="spazio"></span><span class="nota-grigia">${miei.length}/5</span></div>
-      ${miei.length ? `<div class="obiettivi">${miei.map(obiettivoBreve).join("")}</div>`
+      ${miei.length ? `<div class="obiettivi">${miei.map((g) => obiettivoBreve(g, d.checkin)).join("")}</div>`
         : '<p class="vuoto">Nessun obiettivo ancora. Inizia da quello che ti sta più a cuore.</p>'}
       ${miei.length && manca.length ? `<div class="riquadro-avviso">Manca almeno un obiettivo ${manca.join(" e ")}.</div>` : ""}
       ${prossimo ? `<p class="nota-grigia">Puoi già preparare la bozza per ${esc(etichettaCiclo(prossimo))}.</p>` : ""}
@@ -137,7 +137,7 @@ function storico(d, ciclo) {
       return `
         <details class="scheda">
           <summary><b>${esc(etichettaCiclo(daData(k)))}</b> · ${gs.filter((g) => g.esito === "raggiunto").length}/${gs.length} raggiunti</summary>
-          <div class="obiettivi">${gs.map(obiettivoBreve).join("")}</div>
+          <div class="obiettivi">${gs.map((g) => obiettivoBreve(g, d.checkin)).join("")}</div>
         </details>`;
     }).join("")}
     ${altriCheckin.map((c) => `
