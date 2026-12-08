@@ -163,9 +163,15 @@ function nuovoAccount(app) {
     if (!toccato) form.username.value = suggerisci(form.nome.value, form.cognome.value);
   };
   form.nome.addEventListener("input", aggiorna);
-  // Un account admin non ha line manager
+  // Un account admin non ha line manager.
+  // Un nuovo manager risponde di solito al senior store manager:
+  // il manager che vede entrambi i negozi e non ha a sua volta un line manager.
+  const senior = persone.find((x) => x.ruolo === "manager" && x.attivo && x.vede_tutti_i_negozi && !x.line_manager_id);
+  let lmToccato = false;
+  form.line_manager_id.addEventListener("change", () => { lmToccato = true; });
   form.ruolo?.addEventListener("change", () => {
     $("#n-blocco-lm", box).hidden = form.ruolo.value === "admin";
+    if (!lmToccato && senior) form.line_manager_id.value = form.ruolo.value === "manager" ? senior.id : "";
   });
   form.cognome.addEventListener("input", aggiorna);
 
