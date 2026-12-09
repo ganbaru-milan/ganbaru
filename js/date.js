@@ -11,8 +11,17 @@ const MESI_LUNGHI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno
 export const MESI_CHECKIN = [2, 3, 5, 8, 9, 11];
 export const MESI_HANSEI = [6, 12];
 
+// Modalità dimostrazione: solo per gli account che iniziano con "demo."
+// il sito fa finta di essere in un mese diverso, per mostrare Ganbaru già in corso.
+// Non cambia niente per gli account veri.
+export const MESE_DEMO = { anno: 2027, mese: 11, giorno: 10 };
+let demo = false;
+export const impostaDemo = (attiva) => { demo = !!attiva; };
+export const inDemo = () => demo;
+
 // Anno e mese di oggi a Roma: { anno: 2027, mese: 1 }
 export function oggiRoma() {
+  if (demo) return { anno: MESE_DEMO.anno, mese: MESE_DEMO.mese };
   const parti = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "numeric" })
     .formatToParts(new Date());
   return {
@@ -97,4 +106,6 @@ export const checkinFinoA = (fino) => mesiFinoA(fino, (m) => MESI_CHECKIN.includ
 export const hanseiFinoA = (fino) => mesiFinoA(fino, (m) => MESI_HANSEI.includes(m.mese));
 
 // Oggi come data "2027-02-14", a Roma
-export const oggiData = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
+export const oggiData = () => demo
+  ? `${MESE_DEMO.anno}-${String(MESE_DEMO.mese).padStart(2, "0")}-${String(MESE_DEMO.giorno).padStart(2, "0")}`
+  : new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());

@@ -58,6 +58,7 @@ I dettagli sono in `docs/requisiti.md`.
 - Fase 5 (admin) pubblicata: calibrazione delle Hansei (solo admin), export completo di una persona con la funzione `esporta_persona` (migrazione `20261209000000_fase5_admin.sql`), account disattivati visibili all'admin.
 - Da fare: creare il secondo admin quando Alessandro lo indica; cancellare gli account `prova.*` dopo le sue prove.
 - **Da ricordare ad Alessandro:** rivedere cosa può fare l'admin. Oggi vede e compila anche i percorsi dei manager (compreso quello personale di Alessandro); valutare se limitarlo. Rimandato su sua richiesta.
+- **Account dimostrativi:** negozio `demo` con account `demo.*` e persone inventate. Gli account che iniziano con `demo.` vedono il sito come se fosse novembre 2027 (`MESE_DEMO` in `js/date.js`), con una striscia gialla. Da cancellare dopo la demo, insieme al negozio `demo`.
 - **In sospeso:** mail di promemoria ai manager (vedi `docs/decisioni-aperte.md`, punto 22).
 - Le risposte alle decisioni sono in `docs/decisioni-aperte.md`.
 

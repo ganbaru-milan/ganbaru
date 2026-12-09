@@ -12,6 +12,7 @@ import { vistaTeam } from "./viste/team.js";
 import { vistaPersona } from "./viste/persona.js";
 import { vistaGuida } from "./viste/guida.js";
 import { vistaCalibrazione } from "./viste/calibrazione.js";
+import { impostaDemo, etichettaMese, MESE_DEMO } from "./date.js";
 
 // Quello che sappiamo dell'utente collegato
 export const stato = { profilo: null, negozi: [] };
@@ -72,7 +73,23 @@ export async function caricaProfilo() {
   if (error) throw error;
   stato.profilo = p;
   stato.negozi = negozi || [];
+  segnaDemo(p);
   return p;
+}
+
+// Account dimostrativi: striscia gialla in alto e mese simulato
+function segnaDemo(p) {
+  const attiva = !!p?.username?.startsWith("demo.");
+  impostaDemo(attiva);
+  let striscia = document.getElementById("striscia-demo");
+  if (attiva && !striscia) {
+    striscia = document.createElement("div");
+    striscia.id = "striscia-demo";
+    striscia.className = "striscia-demo";
+    striscia.textContent = `Account dimostrativo · il sito simula ${etichettaMese(MESE_DEMO)}`;
+    document.body.prepend(striscia);
+  }
+  if (!attiva) striscia?.remove();
 }
 
 export const nomeNegozio = (id) => stato.negozi.find((n) => n.id === id)?.nome || "";
@@ -107,6 +124,7 @@ export async function avvia() {
   const { data } = await sb.auth.getSession();
   if (!data.session) {
     stato.profilo = null;
+    segnaDemo(null);
     disegnaMenu();
     $("#negozio").textContent = "";
     return vistaAccesso(app);
