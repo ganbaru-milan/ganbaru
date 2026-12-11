@@ -14,9 +14,14 @@ export const MESI_HANSEI = [6, 12];
 // Modalità dimostrazione: solo per gli account che iniziano con "demo."
 // il sito fa finta di essere in un mese diverso, per mostrare Ganbaru già in corso.
 // Non cambia niente per gli account veri.
+// Il mese cambia con i passi della demo (ottobre, novembre o dicembre 2027).
 export const MESE_DEMO = { anno: 2027, mese: 11, giorno: 10 };
 let demo = false;
-export const impostaDemo = (attiva) => { demo = !!attiva; };
+// mese: il mese da simulare, oppure null per tornare alla data vera
+export const impostaMeseDemo = (mese) => {
+  demo = mese != null;
+  if (demo) MESE_DEMO.mese = mese;
+};
 export const inDemo = () => demo;
 
 // Anno e mese di oggi a Roma: { anno: 2027, mese: 1 }

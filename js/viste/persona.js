@@ -20,6 +20,11 @@ const MAX = 5;
 const sel = { id: null, sezione: "kaizen", ciclo: null, mese: null, periodo: null };
 let persona = null;
 
+// Per la demo guidata: la prossima apertura della scheda parte da questa sezione e dal mese di oggi
+export function apriPersona(id, sezione = "kaizen") {
+  Object.assign(sel, { id, sezione, ciclo: null, mese: null, periodo: null });
+}
+
 export async function vistaPersona(app, id) {
   if (sel.id !== id) Object.assign(sel, { id, sezione: "kaizen", ciclo: null, mese: null, periodo: null });
   const { data, error } = await sb.from("profiles").select("*").eq("id", id).maybeSingle();

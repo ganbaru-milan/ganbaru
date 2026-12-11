@@ -286,7 +286,37 @@ table.calibra tr.totale th, table.calibra tr.totale td { border-bottom: 0; backg
 .andamento .freccia { color: var(--grigio); }
 
 /* Account dimostrativi */
-.striscia-demo { background: var(--giallo); color: #000; font-weight: 700; font-size: 14px; text-align: center; padding: 6px 12px; }
+.barra-demo { background: var(--giallo); color: #000; font-size: 15px; padding: 8px 12px 6px; }
+.barra-demo .dentro { max-width: 960px; margin: auto; }
+.barra-demo p { margin: 0; }
+.barra-demo.occupata, .mini-demo.occupata { opacity: .6; cursor: progress; }
+body.con-demo { padding-bottom: 64px; }
+body.con-demo .avviso { bottom: 76px; }
+.mini-demo { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--giallo); color: #000;
+  padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -2px 10px rgba(0,0,0,.5); }
+.mini-demo .dentro { max-width: 960px; margin: auto; display: flex; align-items: center; gap: 6px; }
+.mini-demo p { flex: 1; margin: 0; font-size: 14px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini-demo button { font: inherit; color: #000; cursor: pointer; }
+.riga-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.dove-demo { font-size: 14px; }
+.dove-demo b { text-transform: uppercase; letter-spacing: .04em; }
+.titolo-demo { font-weight: 800; font-size: 17px; line-height: 1.25; margin-top: 2px !important; }
+.fare-demo { font-size: 14px; line-height: 1.35; margin: 2px 0 6px !important; }
+.barra-demo button { font: inherit; color: #000; cursor: pointer; }
+.freccia-demo { width: 44px; height: 40px; border: 2px solid #000; border-radius: 10px; background: transparent; font-size: 24px !important; font-weight: 700; line-height: 1; }
+.freccia-demo[data-demo="avanti"] { background: #000; color: var(--giallo) !important; }
+.freccia-demo:disabled { opacity: .3; cursor: default; }
+.chi-demo { font-size: 14px; font-weight: 700; }
+.chi-demo button { min-height: 36px; padding: 4px 12px; border: 2px solid #000; border-radius: 999px; background: transparent; font-weight: 700; font-size: 14px; }
+.chi-demo button small { font-weight: 500; }
+.chi-demo button[aria-pressed="true"] { background: #000; color: var(--giallo); }
+.passi-demo { margin-top: 4px; font-size: 14px; }
+.passi-demo summary { cursor: pointer; font-weight: 700; padding: 4px 0; color: #000; min-height: 36px; text-decoration: underline; }
+.passi-demo ol { margin: 4px 0 8px; padding-left: 22px; }
+.passi-demo li button { background: none; border: 0; padding: 4px 0; text-align: left; font-size: 14px; }
+.passi-demo li button small { display: block; font-size: 12px; opacity: .75; }
+.passi-demo li button[aria-current="step"] { font-weight: 800; text-decoration: underline; }
+.passi-demo .pulsante { background: #000; color: var(--giallo); border-color: #000; }
 @media (max-width: 520px) {
   dl.riepilogo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
