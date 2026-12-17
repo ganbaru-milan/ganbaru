@@ -175,6 +175,8 @@ create policy numeri_modifica on public.numeri_negozio
   for update to authenticated
   using (private.scrivo_numeri(negozio_id)) with check (private.scrivo_numeri(negozio_id));
 grant select, insert, update on public.numeri_negozio to authenticated;
+-- Le funzioni protette (ruolo di servizio) servono per la demo, l'export e la cancellazione
+grant all on public.numeri_negozio to service_role;
 
 -- Chi ha scritto i numeri e quando: li mette il database, non il sito
 create or replace function private.firma_numeri()

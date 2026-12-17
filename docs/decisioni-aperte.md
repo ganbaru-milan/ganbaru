@@ -47,5 +47,5 @@ Date: 6 dicembre 2026.
 24. **Comportamenti, non numeri** (17 dicembre 2026). Si valutano attitude, comportamenti e quanto ognuno incarna i valori: il risultato è una conseguenza dei comportamenti.
     - Un obiettivo Kaizen 90 è un comportamento che si vede (es. «Propongo sempre un complemento quando chiudo una vendita»), mai un numero personale.
     - I KPI (budget, UPT, ATV) sono **del negozio**: sono l'obiettivo di tutti e servono come verifica. Il manager li scrive una volta al mese nel check-in, sotto "Verifica", e valgono per tutto il negozio (tabella `numeri_negozio`).
-    - La persona non scrive più numeri nella preparazione del check-in. I numeri personali già salvati restano nel database ma il sito non li mostra.
+    - La persona non scrive più numeri nella preparazione del check-in. I numeri personali già salvati restano nel database ma il sito non li mostra. Non compaiono neanche nei CSV.
     - Check-in e Hansei mettono al centro comportamenti, i sei valori, la job description e la checklist dell'ascolto. Anche l'autovalutazione ha il voto sul proprio ruolo (job description).

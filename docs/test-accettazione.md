@@ -33,14 +33,14 @@ Prima di dire che il lavoro è finito, verifica tutto con tre account di prova: 
 - [x] L'admin vede tutte le persone e può cancellare i dati di una persona dopo una conferma.
 
 ## Manager coach e comportamenti (dicembre 2026)
-- [ ] Il manager entra e va direttamente su "Il mio team": nel menu non c'è Home, e le pagine del proprio percorso lo riportano al team.
-- [ ] Nell'elenco del team, nella calibrazione e nella pagina Persone del manager non compaiono altri manager.
-- [ ] Il database rifiuta obiettivi, preparazioni, autovalutazioni, check-in e Hansei per un manager, anche chiamando l'API direttamente.
-- [ ] Il line manager si assegna solo a persone del team.
-- [ ] Il manager scrive i numeri del negozio nel check-in ("Verifica"); la persona li vede in fondo al check-in condiviso, solo per il suo negozio.
-- [ ] La preparazione del check-in non chiede numeri; l'autovalutazione ha anche il voto sul ruolo.
-- [ ] Nessun testo di guida, esempi o aiuti propone un KPI personale come obiettivo.
-- [ ] La demo a 7 passi funziona, con Laura come coach.
+- [x] Il manager entra e va direttamente su "Il mio team": nel menu non c'è Home, e le pagine del proprio percorso lo riportano al team.
+- [x] Nell'elenco del team, nella calibrazione e nella pagina Persone del manager non compaiono altri manager.
+- [x] Il database rifiuta obiettivi, preparazioni, autovalutazioni, check-in e Hansei per un manager, anche chiamando l'API direttamente.
+- [x] Il line manager si assegna solo a persone del team.
+- [x] Il manager scrive i numeri del negozio nel check-in ("Verifica"); la persona li vede in fondo al check-in condiviso, solo per il suo negozio.
+- [x] La preparazione del check-in non chiede numeri; l'autovalutazione ha anche il voto sul ruolo.
+- [x] Nessun testo di guida, esempi o aiuti propone un KPI personale come obiettivo.
+- [x] La demo a 7 passi funziona, con Laura come coach.
 
 ## Qualità
 - [x] Il sito funziona su un telefono di 360-390 px di larghezza, senza scroll orizzontale.
@@ -51,6 +51,7 @@ Prima di dire che il lavoro è finito, verifica tutto con tre account di prova: 
 
 ## Esito (dicembre 2026)
 - Le voci con [x] sono state verificate con gli account di prova: prove automatiche sulle regole del database (55), prove sulle funzioni protette e sul database vero, prove nel browser a 360-375 px per ogni fase.
+- Manager coach e comportamenti (17 dicembre 2026): 20 prove sulle regole nuove e 55 sulla privacy, prove nel browser con manager, team e admin, e la demo completa a 7 passi a 390 e 1280 px.
 - Restano da fare a mano, da Alessandro:
   - aprire i CSV con Excel e controllare le lettere accentate;
   - provare il sito su un iPhone (Safari) e su un Android (Chrome);
