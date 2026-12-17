@@ -1,10 +1,10 @@
-// Autovalutazione Hansei: la persona si dà un voto da 1 a 5 su comportamenti e valori,
+// Autovalutazione Hansei: la persona si dà un voto da 1 a 5 su comportamenti, valori e ruolo,
 // con un esempio, e risponde a tre domande. Si apre il mese prima della review
 // e si può correggere finché la review non è fatta.
 import { sb, messaggioErrore } from "../supabase.js";
 import { $, esc, avviso, mentre } from "../ui.js";
 import { etichettaMese, prossimaHansei, oggiGanbaru, preparabile, aData, sposta } from "../date.js";
-import { COMPORTAMENTI, VALORI } from "../contenuti.js";
+import { COMPORTAMENTI, VALORI, JD_MIA } from "../contenuti.js";
 import { sceltaVoto, attivaVoti } from "../componenti.js";
 import { stato } from "../app.js";
 
@@ -28,13 +28,15 @@ export async function vistaHansei(app) {
   const auto = data || {};
   const voti = auto.voti || {};
 
+  // "ruolo" è il voto sulla job description: si salva in voti.job_description
+  const dato = (gruppo, x) => (gruppo === "ruolo" ? voti.job_description : voti[gruppo]?.[x.k]);
   const blocco = (gruppo, elenco) => elenco.map((x) => `
     <div class="voce">
       <h3>${esc(x.t)}</h3>
       <p class="nota-grigia">${esc(x.f)}</p>
-      ${sceltaVoto(`${gruppo}.${x.k}`, voti[gruppo]?.[x.k]?.v, x.t)}
+      ${sceltaVoto(`${gruppo}.${x.k}`, dato(gruppo, x)?.v, x.t)}
       <label for="es-${gruppo}-${x.k}" class="piccola">Un esempio concreto</label>
-      <input id="es-${gruppo}-${x.k}" name="es.${gruppo}.${x.k}" value="${esc(voti[gruppo]?.[x.k]?.es || "")}">
+      <input id="es-${gruppo}-${x.k}" name="es.${gruppo}.${x.k}" value="${esc(dato(gruppo, x)?.es || "")}">
     </div>`).join("");
 
   app.innerHTML = `
@@ -50,6 +52,8 @@ export async function vistaHansei(app) {
         ${blocco("comportamenti", COMPORTAMENTI)}
         <h2 class="sezione">I sei valori</h2>
         ${blocco("valori", VALORI)}
+        <h2 class="sezione">Il mio ruolo</h2>
+        ${blocco("ruolo", [JD_MIA])}
         <h2 class="sezione">Tre domande</h2>
         <label for="h-orgoglio">Di cosa sono orgoglioso</label>
         <textarea id="h-orgoglio" name="orgoglio" rows="3">${esc(auto.orgoglio || "")}</textarea>
@@ -76,12 +80,14 @@ export async function vistaHansei(app) {
     const f = new FormData(form);
     const nuoviVoti = { comportamenti: {}, valori: {} };
     let mancanti = 0;
-    for (const [gruppo, elenco] of [["comportamenti", COMPORTAMENTI], ["valori", VALORI]]) {
+    for (const [gruppo, elenco] of [["comportamenti", COMPORTAMENTI], ["valori", VALORI], ["ruolo", [JD_MIA]]]) {
       for (const x of elenco) {
         const v = Number(f.get(`${gruppo}.${x.k}`)) || null;
         const es = (f.get(`es.${gruppo}.${x.k}`) || "").trim();
         if (!v) mancanti++;
-        if (v || es) nuoviVoti[gruppo][x.k] = { v, es };
+        if (!v && !es) continue;
+        if (gruppo === "ruolo") nuoviVoti.job_description = { v, es };
+        else nuoviVoti[gruppo][x.k] = { v, es };
       }
     }
     if (invia && mancanti) {

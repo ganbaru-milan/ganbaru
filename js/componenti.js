@@ -67,24 +67,34 @@ export function obiettivoBreve(g, checkin = []) {
     </div>`;
 }
 
-// Check-in condiviso dal manager
-export function checkinCondiviso(c, obiettivi = []) {
+// I numeri del negozio in un mese: solo come verifica, mai come obiettivo personale
+export function numeriNegozio(n) {
+  if (!n || (n.budget_pct == null && n.upt == null && n.atv == null)) return "";
+  return `
+    <dl class="numeri tre-numeri">
+      <div><dt>Budget</dt><dd>${n.budget_pct != null ? numero(n.budget_pct) + "%" : "–"}</dd></div>
+      <div><dt>UPT</dt><dd>${numero(n.upt, 2)}</dd></div>
+      <div><dt>ATV</dt><dd>${n.atv != null ? numero(n.atv, 0) + " €" : "–"}</dd></div>
+    </dl>`;
+}
+
+// Check-in condiviso dal manager. numeri: i numeri del negozio di quel mese, se ci sono
+export function checkinCondiviso(c, obiettivi = [], numeri = null) {
   const stati = Object.entries(c.stati_obiettivi || {})
     .map(([id, s]) => [obiettivi.find((g) => g.id === id), s]).filter(([g]) => g);
+  const delNegozio = numeriNegozio(numeri);
   return `
     <dl class="numeri">
-      <div><dt>Budget</dt><dd>${c.budget_pct != null ? numero(c.budget_pct) + "%" : "–"}</dd></div>
-      <div><dt>UPT</dt><dd>${numero(c.upt, 2)}</dd></div>
-      <div><dt>ATV</dt><dd>${c.atv != null ? numero(c.atv, 0) + " €" : "–"}</dd></div>
-      <div><dt>Ascolto</dt><dd>${numero(c.ascolto_media)}</dd></div>
+      <div><dt>Checklist dell'ascolto</dt><dd>${numero(c.ascolto_media)}</dd></div>
     </dl>
+    ${c.attitude ? `<h3>Comportamenti e valori</h3><p class="a-capo">${esc(c.attitude)}</p>` : ""}
     ${c.prossimi_passi ? `<h3>Prossimi passi</h3><p class="a-capo">${esc(c.prossimi_passi)}</p>` : ""}
-    ${c.attitude || c.note || stati.length ? `
+    ${c.note || stati.length || delNegozio ? `
       <details><summary>Tutto il check-in</summary>
-        ${c.attitude ? `<h3>Attitude</h3><p class="a-capo">${esc(c.attitude)}</p>` : ""}
         ${stati.length ? `<h3>Kaizen 90</h3><ul class="semplice">${stati.map(([g, s]) =>
-          `<li>${esc(g.obiettivo)}: <b>${esc({ in_linea: "In linea", a_rischio: "A rischio", raggiunto: "Raggiunto" }[s] || s)}</b></li>`).join("")}</ul>` : ""}
+          `<li>${esc(g.obiettivo)}: <b>${esc(AVANZAMENTO[s] || s)}</b></li>`).join("")}</ul>` : ""}
         ${c.note ? `<h3>Note</h3><p class="a-capo">${esc(c.note)}</p>` : ""}
+        ${delNegozio ? `<h3>I numeri del negozio</h3><p class="nota-grigia">Sono una verifica: dicono se i comportamenti stanno funzionando.</p>${delNegozio}` : ""}
       </details>` : ""}`;
 }
 

@@ -24,8 +24,8 @@ Il progetto lo gestisce Alessandro Fasoli (Store Supervisor, People & Developmen
 
 ## Cosa costruire, in breve
 Un sito con account dove ognuno vede solo quello che lo riguarda:
-- **Team:** home "Il mio Ganbaru" con la panoramica del proprio percorso, più una guida breve in una pagina separata.
-- **Manager:** gestisce il team del suo negozio e chi segue come line manager, crea gli account del team e resetta le password. Ha anche il suo Ganbaru, dal suo line manager.
+- **Team:** home "Il mio Ganbaru" con la panoramica del proprio percorso, più una guida breve in una pagina separata. Ganbaru è solo per il team.
+- **Manager:** è il coach. Gestisce il team del suo negozio e chi segue come line manager, crea gli account del team e resetta le password. Non ha un Ganbaru proprio (i manager sono valutati su un'altra piattaforma): entra direttamente su "Il mio team".
 - **Admin (Alessandro e un altro manager):** gestione completa, con un account separato da quello personale.
 
 I dettagli sono in `docs/requisiti.md`.
@@ -49,7 +49,7 @@ I dettagli sono in `docs/requisiti.md`.
 - Repository: `ganbaru-milan/ganbaru` (pubblico; prima si chiamava `Alessandro-Fasoli/ganbaru`). Sito: `https://ganbaru-milan.github.io/ganbaru/`.
 - Fase 1 (account e permessi) installata su Supabase e provata: tabelle, regole di accesso, funzioni protette, accesso, cambio password e pagina Persone.
 - Registrazione libera chiusa in Supabase Auth, password minima 8 caratteri.
-- Account di Alessandro: `admin.alessandro` (admin, gestione del sito) e `alessandro.fasoli` (personale, manager, vede entrambi i negozi). Esistono account di prova `prova.*`, da cancellare dopo le prove.
+- Account di Alessandro: `admin.alessandro` (admin, gestione del sito) e `alessandro.fasoli` (personale, manager e coach, vede entrambi i negozi). Esistono account di prova `prova.*`, da cancellare dopo le prove.
 - Regole tra manager e admin multipli: migrazione `20261207000000_manager_e_admin.sql`.
 - Fase 2 (home del team: obiettivi, preparazione del check-in, autovalutazione Hansei) installata e provata. Calendario: Kaizen 90 per trimestri, Hansei a giugno e dicembre, si parte a gennaio 2027 (migrazione `20261207000100_calendario_trimestri.sql`).
 - Fase 3 (lato manager) installata e provata: pagina "Il mio team" con riepilogo ed elenco, scheda persona (Kaizen 90, check-in, Hansei Review con condivisione), export CSV. Migrazione `20261208000000_fase3_manager.sql`.
@@ -57,8 +57,13 @@ I dettagli sono in `docs/requisiti.md`.
 - Fase 4 (guida) pubblicata: pagina "Guida" con una scheda per argomento, testi in `js/viste/guida.js`. Il prototipo è stato tolto (resta nella storia del repository).
 - Fase 5 (admin) pubblicata: calibrazione delle Hansei (solo admin), export completo di una persona con la funzione `esporta_persona` (migrazione `20261209000000_fase5_admin.sql`), account disattivati visibili all'admin.
 - Da fare: creare il secondo admin quando Alessandro lo indica; cancellare gli account `prova.*` dopo le sue prove.
-- **Da ricordare ad Alessandro:** rivedere cosa può fare l'admin. Oggi vede e compila anche i percorsi dei manager (compreso quello personale di Alessandro); valutare se limitarlo. Rimandato su sua richiesta.
-- **Account dimostrativi:** negozio `demo` con account `demo.*` e persone inventate. Gli account che iniziano con `demo.` vedono il sito in un mese simulato tra ottobre e dicembre 2027 (`MESE_DEMO` in `js/date.js`) e una barra gialla (`js/demo.js`).
+- **Manager coach e comportamenti, non numeri** (dicembre 2026, migrazione `20261217000000_manager_coach.sql`):
+  - i manager non hanno più un percorso Ganbaru e il line manager vale solo tra manager e team;
+  - il database rifiuta percorsi per chi non è nel team;
+  - gli obiettivi sono comportamenti che si vedono;
+  - i KPI (budget, UPT, ATV) sono del negozio, nella tabella `numeri_negozio`, e il manager li scrive nel check-in sotto "Verifica";
+  - dettagli in `docs/decisioni-aperte.md`, punti 23 e 24. La vecchia nota sull'admin che compila i percorsi dei manager è chiusa.
+- **Account dimostrativi:** negozio `demo` con account `demo.*` e persone inventate. Laura (`demo.manager`) è la coach del team e non ha un percorso suo. Gli account che iniziano con `demo.` vedono il sito in un mese simulato tra ottobre e dicembre 2027 (`MESE_DEMO` in `js/date.js`) e una barra gialla (`js/demo.js`).
   - La barra permette di passare tra Laura (`demo.manager`), Luca (`demo.luca`) e Giulia (`demo.giulia`) senza password, tramite la funzione protetta `demo`, che accetta solo account `demo.*` del negozio `demo`.
   - Barra su una riga in basso, richiudibile. Percorso guidato di 7 passi da ottobre a dicembre 2027 (la visita libera è a ottobre). "Ricomincia la demo" riporta Luca alle bozze già compilate; le bozze del manager (check-in, Hansei ed esiti) si preparano quando si arriva a quel passo.
   - Dopo la demo vanno cancellati: account `demo.*`, negozio `demo`, funzione `demo` su Supabase e in `supabase/functions/demo`, `js/demo.js` e il suo collegamento in `js/app.js`.
@@ -69,6 +74,8 @@ I dettagli sono in `docs/requisiti.md`.
 - **Linguaggio:** mai "errori". Si parla di "punti di forza" e "aree di opportunità".
 - **Coffee Talk:** non si registra nel sito.
 - **Hansei Review:** il team vede note e voti del manager solo quando il manager li segna come condivisi.
+- **Ganbaru è per il team, il manager è il coach.** I manager non hanno un percorso proprio.
+- **Comportamenti, non numeri.** Gli obiettivi sono comportamenti che si vedono. I KPI sono del negozio e compaiono solo come verifica, mai come obiettivo personale.
 
 ## Stile grafico
 - **Colori:** sfondo nero, giallo Onitsuka `#FCCD0C`, bianco. Niente sfondi bianchi a schermo.

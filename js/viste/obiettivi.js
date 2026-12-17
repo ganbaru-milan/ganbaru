@@ -3,7 +3,7 @@
 import { sb, messaggioErrore } from "../supabase.js";
 import { esc, avviso, mentre } from "../ui.js";
 import { etichettaCiclo, cicliScrivibili, aData, stessoMese } from "../date.js";
-import { CATEGORIE } from "../contenuti.js";
+import { CATEGORIE, REGOLA_OBIETTIVO } from "../contenuti.js";
 import { etichettaCategoria, etichettaStato, dataBreve } from "../componenti.js";
 import { moduloObiettivo, dettaglioObiettivo } from "../modulo-obiettivo.js";
 import { stato } from "../app.js";
@@ -61,8 +61,10 @@ function disegna(app, cicli) {
         <p>Fino a ${MAX} obiettivi, almeno uno per categoria.</p>
         <p><b>${CATEGORIE.personal.lungo}</b> · ${esc(CATEGORIE.personal.f)}</p>
         <p><b>${CATEGORIE.business.lungo}</b> · ${esc(CATEGORIE.business.f)}</p>
+        <p>${esc(REGOLA_OBIETTIVO)}</p>
+        <p class="nota-grigia">Esempio: il negozio vuole portare l'UPT a 1,40 → «Propongo sempre un complemento quando chiudo una vendita: il manager lo vede in 8 vendite su 10 osservate».</p>
         <p><b>Il test:</b> «Tra 90 giorni possiamo dire sì o no, senza discutere?»</p>
-        <p class="nota-grigia">Porta la bozza al kick-off: lì con il manager la rendete misurabile e la approvate.</p>
+        <p class="nota-grigia">Porta la bozza al kick-off: lì con il manager la rendete verificabile e la approvate.</p>
       </details>
 
       ${obiettivi.length ? obiettivi.map(schedaObiettivo).join("")

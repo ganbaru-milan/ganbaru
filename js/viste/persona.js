@@ -6,14 +6,13 @@ import {
   oggiGanbaru, cicloKaizen, cicliScrivibili, prossimoCheckin, prossimaHansei, cicliDellaHansei,
   cicliFinoA, checkinFinoA, hanseiFinoA, etichettaCiclo, etichettaMese, meseBreve, aData, sposta, oggiData,
 } from "../date.js";
-import { COMPORTAMENTI, VALORI, SCALA, AVANZAMENTO, ESITO, mediaVoti, numero } from "../contenuti.js";
+import { COMPORTAMENTI, VALORI, SCALA, AVANZAMENTO, ESITO, JD, mediaVoti, numero } from "../contenuti.js";
 import { etichettaCategoria, etichettaStato, dataBreve, sceltaVoto, attivaVoti, leggiNumero, andamento } from "../componenti.js";
 import { moduloObiettivo, dettaglioObiettivo } from "../modulo-obiettivo.js";
 import { stato, nomeNegozio } from "../app.js";
 import { esportaPersona } from "../csv.js";
 
 const SEZIONI = { kaizen: "Kaizen 90", checkin: "Check-in", hansei: "Hansei Review" };
-const JD = { k: "job_description", t: "Job description", f: "Quanto interpreta il suo ruolo, ogni giorno." };
 const MAX = 5;
 
 // Dove eravamo rimasti (si azzera quando si apre un'altra persona)
@@ -29,8 +28,10 @@ export async function vistaPersona(app, id) {
   if (sel.id !== id) Object.assign(sel, { id, sezione: "kaizen", ciclo: null, mese: null, periodo: null });
   const { data, error } = await sb.from("profiles").select("*").eq("id", id).maybeSingle();
   if (error) throw error;
-  if (!data || data.id === stato.profilo.id || data.ruolo === "admin") {
-    app.innerHTML = `<section><p><a href="#/team">← Il mio team</a></p><div class="vuoto">Persona non trovata.</div></section>`;
+  if (!data || data.id === stato.profilo.id || data.ruolo !== "team") {
+    // Solo le persone del team hanno un percorso Ganbaru: i manager fanno da coach
+    app.innerHTML = `<section><p><a href="#/team">← Il mio team</a></p><div class="vuoto">${data && data.ruolo === "manager"
+      ? "I manager non hanno un percorso Ganbaru: sono i coach del team." : "Persona non trovata."}</div></section>`;
     return;
   }
   persona = data;
@@ -234,7 +235,7 @@ function rimanda(g, ricarica) {
     <p>${nome()} vedrà la tua nota e potrà correggere l'obiettivo.</p>
     <form id="form-rimanda" novalidate>
       <label for="r-nota">Cosa cambiare</label>
-      <textarea id="r-nota" name="nota" rows="3" maxlength="1000" placeholder="Es. rendi l'indicatore misurabile: da quanto a quanto?"></textarea>
+      <textarea id="r-nota" name="nota" rows="3" maxlength="1000" placeholder="Es. scrivi un comportamento che si vede: cosa fai, quante volte, entro quando?"></textarea>
       <div class="riga fine">
         <button type="button" class="pulsante vuoto" data-chiudi>Annulla</button>
         <button type="submit" class="pulsante giallo">Rimanda</button>
@@ -299,21 +300,22 @@ async function sezioneCheckin(box) {
   const chiave = aData(sel.mese);
 
   const ciclo = cicloKaizen(sel.mese);
-  const [p, c, g, pr] = await Promise.all([
+  const [p, c, g, pr, nn] = await Promise.all([
     sb.from("checkin_preparazioni").select("*").eq("person_id", persona.id).eq("mese", chiave).maybeSingle(),
     sb.from("checkins").select("*").eq("person_id", persona.id).eq("mese", chiave).maybeSingle(),
     sb.from("goals").select("id, obiettivo, avanzamento, esito").eq("person_id", persona.id)
       .eq("ciclo", aData(ciclo)).eq("stato", "approvato").order("creato_il"),
     // i check-in precedenti dello stesso ciclo, per l'andamento
     sb.from("checkins").select("mese, stati_obiettivi").eq("person_id", persona.id).gte("mese", aData(ciclo)).lt("mese", chiave),
+    // i numeri del negozio di quel mese: valgono per tutto il negozio
+    sb.from("numeri_negozio").select("*").eq("negozio_id", persona.negozio_id).eq("mese", chiave).maybeSingle(),
   ]);
   for (const r of [p, c, g, pr]) if (r.error) throw r.error;
+  const negozio = nn.error ? null : nn.data || {};
   const prep = p.data;
   const ck = c.data || {};
   const nuovo = !c.data;
   const obiettivi = g.data;
-  // Se il check-in è nuovo, i numeri partono da quelli della persona
-  const base = nuovo && prep ? prep : ck;
   const val = (n) => (n == null ? "" : String(n).replace(".", ","));
   const statoDi = (o) => ck.stati_obiettivi?.[o.id] || (nuovo ? prep?.stati_obiettivi?.[o.id] : "") || o.avanzamento || "";
 
@@ -326,19 +328,10 @@ async function sezioneCheckin(box) {
       </article>
       <form id="form-mio-checkin" class="scheda" novalidate>
         <h2>Il check-in</h2>
-        ${nuovo && prep ? '<p class="nota-grigia">I numeri partono da quelli della persona: correggili se serve.</p>' : ""}
-        <div class="griglia due">
-          <div><label for="m-budget">Budget personale (%)</label>
-            <input id="m-budget" name="budget_pct" inputmode="decimal" value="${esc(val(base.budget_pct))}"></div>
-          <div><label for="m-upt">UPT</label>
-            <input id="m-upt" name="upt" inputmode="decimal" value="${esc(val(base.upt))}"></div>
-          <div><label for="m-atv">ATV (€)</label>
-            <input id="m-atv" name="atv" inputmode="decimal" value="${esc(val(base.atv))}"></div>
-          <div><label for="m-ascolto">Checklist dell'ascolto (media)</label>
-            <input id="m-ascolto" name="ascolto_media" inputmode="decimal" placeholder="es. 4,2" value="${esc(val(ck.ascolto_media))}"></div>
-        </div>
-        <label for="m-attitude">Attitude</label>
-        <textarea id="m-attitude" name="attitude" rows="3" placeholder="Come ha lavorato sul piano vendita e con il team">${esc(ck.attitude || "")}</textarea>
+        <label for="m-ascolto">Checklist dell'ascolto (media)</label>
+        <input id="m-ascolto" class="corto" name="ascolto_media" inputmode="decimal" placeholder="es. 4,2" value="${esc(val(ck.ascolto_media))}">
+        <label for="m-attitude">Comportamenti e valori</label>
+        <textarea id="m-attitude" name="attitude" rows="3" placeholder="Cosa hai visto sul piano: comportamenti, valori e job description, con un esempio">${esc(ck.attitude || "")}</textarea>
         <h3>${esc(etichettaCiclo(cicloKaizen(sel.mese)))}</h3>
         ${obiettivi.length ? obiettivi.map((o) => `
           <label for="ms-${o.id}">${esc(o.obiettivo)}</label>
@@ -351,6 +344,20 @@ async function sezioneCheckin(box) {
         <textarea id="m-note" name="note" rows="3" placeholder="Punti di forza e aree di opportunità del mese">${esc(ck.note || "")}</textarea>
         <label for="m-passi">Prossimi passi</label>
         <textarea id="m-passi" name="prossimi_passi" rows="3" placeholder="Cosa fa la persona, entro quando, con quale supporto">${esc(ck.prossimi_passi || "")}</textarea>
+        ${negozio ? `
+          <details class="verifica">
+            <summary>Verifica: i numeri del negozio a ${esc(etichettaMese(sel.mese))}</summary>
+            <p class="nota-grigia">I KPI sono del negozio, non della persona: dicono se i comportamenti stanno funzionando.
+              Valgono per tutto ${esc(nomeNegozio(persona.negozio_id))}: se li cambi qui, cambiano per tutti. Facoltativi.</p>
+            <div class="griglia tre">
+              <div><label for="m-budget">Budget del negozio (%)</label>
+                <input id="m-budget" name="budget_pct" inputmode="decimal" placeholder="es. 102" value="${esc(val(negozio.budget_pct))}"></div>
+              <div><label for="m-upt">UPT del negozio</label>
+                <input id="m-upt" name="upt" inputmode="decimal" placeholder="es. 1,32" value="${esc(val(negozio.upt))}"></div>
+              <div><label for="m-atv">ATV del negozio (€)</label>
+                <input id="m-atv" name="atv" inputmode="decimal" placeholder="es. 225" value="${esc(val(negozio.atv))}"></div>
+            </div>
+          </details>` : ""}
         <fieldset class="test">
           <legend>Stato</legend>
           <label class="spunta"><input type="checkbox" name="fatto" ${ck.fatto ? "checked" : ""}>Check-in fatto${ck.data ? ` il ${esc(dataBreve(ck.data))}` : ""}</label>
@@ -377,20 +384,28 @@ async function sezioneCheckin(box) {
     const errore = $("#m-errore", box);
     errore.hidden = true;
     const f = new FormData(form);
-    const numeri = {
-      budget_pct: leggiNumero(f.get("budget_pct")), upt: leggiNumero(f.get("upt")),
-      atv: leggiNumero(f.get("atv")), ascolto_media: leggiNumero(f.get("ascolto_media")),
-    };
-    if (Object.values(numeri).some((n) => Number.isNaN(n) || (n != null && (n < 0 || n > 99999)))) {
-      errore.textContent = "Nei numeri scrivi solo cifre, con la virgola se serve (es. 1,35).";
+    const ascolto = leggiNumero(f.get("ascolto_media"));
+    const numeri = negozio ? {
+      budget_pct: leggiNumero(f.get("budget_pct")), upt: leggiNumero(f.get("upt")), atv: leggiNumero(f.get("atv")),
+    } : {};
+    if ([ascolto, ...Object.values(numeri)].some((n) => Number.isNaN(n) || (n != null && n < 0))) {
+      errore.textContent = "Nei numeri scrivi solo cifre, con la virgola se serve (es. 4,2).";
       errore.hidden = false;
       return;
     }
-    if (numeri.ascolto_media != null && numeri.ascolto_media > 99) {
+    if (ascolto != null && ascolto > 99) {
       errore.textContent = "La media della checklist dell'ascolto deve essere un numero piccolo, es. 4,2.";
       errore.hidden = false;
       return;
     }
+    if ((numeri.budget_pct ?? 0) > 999 || (numeri.upt ?? 0) > 99 || (numeri.atv ?? 0) > 99999) {
+      errore.textContent = "Controlla i numeri del negozio: uno è troppo grande.";
+      errore.hidden = false;
+      return;
+    }
+    // I numeri del negozio si salvano solo se sono cambiati
+    const cambiaNegozio = negozio && ["budget_pct", "upt", "atv"]
+      .some((k) => (numeri[k] ?? null) !== (negozio[k] == null ? null : Number(negozio[k])));
     const stati = {};
     for (const o of obiettivi) if (!o.esito && f.get("stato-" + o.id)) stati[o.id] = f.get("stato-" + o.id);
     const condiviso = f.get("condiviso") === "on";
@@ -398,7 +413,7 @@ async function sezioneCheckin(box) {
     const riga = {
       person_id: persona.id,
       mese: chiave,
-      ...numeri,
+      ascolto_media: ascolto,
       attitude: f.get("attitude").trim(),
       note: f.get("note").trim(),
       prossimi_passi: f.get("prossimi_passi").trim(),
@@ -413,6 +428,11 @@ async function sezioneCheckin(box) {
         errore.textContent = messaggioErrore(error);
         errore.hidden = false;
         return;
+      }
+      if (cambiaNegozio) {
+        const { error: e2 } = await sb.from("numeri_negozio")
+          .upsert({ negozio_id: persona.negozio_id, mese: chiave, ...numeri }, { onConflict: "negozio_id,mese" });
+        if (e2) avviso("Check-in salvato, ma i numeri del negozio no: " + messaggioErrore(e2), "errore");
       }
       // Lo stato degli obiettivi si aggiorna anche nella loro scheda
       const cambiati = obiettivi.filter((o) => stati[o.id] && stati[o.id] !== o.avanzamento);
@@ -429,12 +449,7 @@ function preparazione(p, obiettivi) {
     .map(([id, s]) => [obiettivi.find((o) => o.id === id), s]).filter(([o]) => o);
   return `
     ${p.visione ? `<h3>La sua visione del mese</h3><p class="a-capo">${esc(p.visione)}</p>` : ""}
-    <dl class="numeri tre-numeri">
-      <div><dt>Budget</dt><dd>${p.budget_pct != null ? numero(p.budget_pct) + "%" : "–"}</dd></div>
-      <div><dt>UPT</dt><dd>${numero(p.upt, 2)}</dd></div>
-      <div><dt>ATV</dt><dd>${p.atv != null ? numero(p.atv, 0) + " €" : "–"}</dd></div>
-    </dl>
-    ${p.attitude ? `<h3>Attitude</h3><p class="a-capo">${esc(p.attitude)}</p>` : ""}
+    ${p.attitude ? `<h3>Comportamenti e valori</h3><p class="a-capo">${esc(p.attitude)}</p>` : ""}
     ${stati.length ? `<h3>Kaizen 90</h3><ul class="semplice">${stati.map(([o, s]) => `<li>${esc(o.obiettivo)}: <b>${esc(AVANZAMENTO[s] || s)}</b></li>`).join("")}</ul>` : ""}
     ${p.bisogno ? `<h3>Di cosa ha bisogno</h3><p class="a-capo">${esc(p.bisogno)}</p>` : ""}`;
 }
@@ -473,14 +488,14 @@ async function sezioneHansei(box) {
   };
 
   const voce = (gruppo, x) => {
-    const lei = gruppo === "jd" ? null : auto?.voti?.[gruppo]?.[x.k];
+    const lei = gruppo === "jd" ? auto?.voti?.job_description : auto?.voti?.[gruppo]?.[x.k];
     const mio = gruppo === "jd" ? voti.job_description : voti[gruppo]?.[x.k];
     const nomeCampo = gruppo === "jd" ? "jd" : `${gruppo}.${x.k}`;
     return `
       <div class="voce">
         <h3>${esc(x.t)}</h3>
         <p class="nota-grigia">${esc(x.f)}</p>
-        ${auto?.inviata && gruppo !== "jd" ? `<p class="sua-voce">${nome()}: ${lei?.v ? `<b>${lei.v}</b> · ${esc(SCALA[lei.v - 1][0])}` : "–"}${lei?.es ? ` · «${esc(lei.es)}»` : ""}</p>` : ""}
+        ${auto?.inviata && (gruppo !== "jd" || lei) ? `<p class="sua-voce">${nome()}: ${lei?.v ? `<b>${lei.v}</b> · ${esc(SCALA[lei.v - 1][0])}` : "–"}${lei?.es ? ` · «${esc(lei.es)}»` : ""}</p>` : ""}
         ${sceltaVoto(nomeCampo, mio?.v, x.t)}
         <label for="es-${nomeCampo}" class="piccola">Un esempio concreto</label>
         <input id="es-${nomeCampo}" name="es.${nomeCampo}" value="${esc(mio?.es || "")}">
@@ -516,7 +531,7 @@ async function sezioneHansei(box) {
         ${VALORI.map((x) => voce("valori", x)).join("")}
         <h3 class="sezione">Il ruolo</h3>
         ${voce("jd", JD)}
-        <label for="h-bilancio">Commento sul bilancio dei Kaizen 90</label>
+        <label for="h-bilancio">Bilancio dei Kaizen 90: quali comportamenti li hanno resi possibili</label>
         <textarea id="h-bilancio" name="bilancio" rows="3">${esc(hr.bilancio || "")}</textarea>
         <h3 class="sezione">Sviluppo</h3>
         <label for="h-forza1">Punto di forza 1</label>

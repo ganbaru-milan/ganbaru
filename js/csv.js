@@ -26,19 +26,19 @@ const COLONNE = {
     ["Modificato a metà ciclo", (g) => sn(g.modificato_meta_ciclo)],
   ],
   preparazioni: [
-    ["Mese", (p) => p.mese], ["Visione del mese", (p) => p.visione], ["Budget %", (p) => p.budget_pct], ["UPT", (p) => p.upt],
-    ["ATV", (p) => p.atv], ["Attitude", (p) => p.attitude],
+    ["Mese", (p) => p.mese], ["Visione del mese", (p) => p.visione], ["Comportamenti e valori", (p) => p.attitude],
     ["Stato degli obiettivi", (p) => Object.values(p.stati_obiettivi || {}).map((s) => AVANZAMENTO[s] || s).join(", ")],
     ["Di cosa ha bisogno", (p) => p.bisogno], ["Inviata", (p) => sn(p.inviata)],
   ],
   checkin: [
-    ["Mese", (c) => c.mese], ["Data", (c) => c.data], ["Budget %", (c) => c.budget_pct], ["UPT", (c) => c.upt], ["ATV", (c) => c.atv],
-    ["Checklist ascolto", (c) => c.ascolto_media], ["Attitude", (c) => c.attitude], ["Note", (c) => c.note],
+    ["Mese", (c) => c.mese], ["Data", (c) => c.data],
+    ["Checklist ascolto", (c) => c.ascolto_media], ["Comportamenti e valori", (c) => c.attitude], ["Note", (c) => c.note],
     ["Prossimi passi", (c) => c.prossimi_passi], ["Fatto", (c) => sn(c.fatto)], ["Condiviso", (c) => sn(c.condiviso)],
   ],
   autovalutazioni: [
     ["Periodo", (a) => a.periodo], ["Media", (a) => arrotonda(mediaVoti(a.voti))],
     ...VOCI.map(([g, x]) => [x.t, (a) => voto(a.voti, g, x.k)]),
+    ["Job description", (a) => a.voti?.job_description?.v ?? ""],
     ["Di cosa è orgoglioso", (a) => a.orgoglio], ["Dove vuole crescere", (a) => a.crescita], ["Cosa gli serve", (a) => a.bisogno],
     ["Inviata", (a) => sn(a.inviata)],
   ],

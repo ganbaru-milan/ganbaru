@@ -1,6 +1,7 @@
 // Home.
-//  - Team e manager: "Il mio Ganbaru", la panoramica del proprio percorso.
-//  - Admin: pagina di gestione del sito (l'account admin non ha un percorso personale).
+//  - Team: "Il mio Ganbaru", la panoramica del proprio percorso.
+//  - Admin: pagina di gestione del sito.
+//  - Il manager non ha un percorso suo (fa da coach): app.js lo porta direttamente su "Il mio team".
 import { sb } from "../supabase.js";
 import { esc, nomeCompleto } from "../ui.js";
 import {
@@ -19,18 +20,21 @@ export async function vistaHome(app) {
 // Tutti i dati della persona collegata: le regole del database mostrano solo i suoi
 export async function caricaMieiDati() {
   const id = stato.profilo.id;
-  const [g, p, c, a, h, m] = await Promise.all([
+  const [g, p, c, a, h, m, n] = await Promise.all([
     sb.from("goals").select("*").eq("person_id", id).order("ciclo").order("creato_il"),
     sb.from("checkin_preparazioni").select("*").eq("person_id", id),
     sb.from("checkins").select("*").eq("person_id", id).order("mese", { ascending: false }),
     sb.from("hansei_autovalutazioni").select("*").eq("person_id", id),
     sb.from("hansei").select("*").eq("person_id", id).order("periodo", { ascending: false }),
     sb.rpc("elenco_manager"),
+    sb.from("numeri_negozio").select("*").eq("negozio_id", stato.profilo.negozio_id),
   ]);
   for (const r of [g, p, c, a, h]) if (r.error) throw r.error;
   return {
     obiettivi: g.data, preparazioni: p.data, checkin: c.data,
     autovalutazioni: a.data, hansei: h.data, manager: m.data || [],
+    // se la tabella non c'è ancora (o non si legge), il check-in si vede lo stesso, senza numeri
+    numeri: n.error ? [] : n.data || [],
   };
 }
 
@@ -115,7 +119,7 @@ function schedaUltimoCheckin(d) {
   return `
     <article class="scheda larga">
       <h2>Ultimo check-in · ${esc(etichettaMese(daData(c.mese)))}</h2>
-      ${checkinCondiviso(c, d.obiettivi)}
+      ${checkinCondiviso(c, d.obiettivi, d.numeri.find((x) => x.mese === c.mese))}
     </article>`;
 }
 
@@ -143,7 +147,7 @@ function storico(d, ciclo) {
     ${altriCheckin.map((c) => `
       <details class="scheda">
         <summary><b>Check-in · ${esc(meseBreve(daData(c.mese)))}</b></summary>
-        ${checkinCondiviso(c, d.obiettivi)}
+        ${checkinCondiviso(c, d.obiettivi, d.numeri.find((x) => x.mese === c.mese))}
       </details>`).join("")}`;
 }
 
@@ -152,7 +156,7 @@ async function homeAdmin(app) {
   if (error) throw error;
   const attivi = data.filter((p) => p.attivo);
   const conta = (f) => attivi.filter(f).length;
-  const senzaLm = conta((p) => p.ruolo !== "admin" && !p.line_manager_id);
+  const senzaLm = conta((p) => p.ruolo === "team" && !p.line_manager_id);
 
   app.innerHTML = `
     <section>
@@ -172,6 +176,6 @@ async function homeAdmin(app) {
       <p class="riga" style="margin-top:16px"><a class="pulsante giallo" href="#/persone">Vai alle persone</a>
         <a class="pulsante" href="#/team">Percorsi del team</a>
         <a class="pulsante" href="#/calibrazione">Calibrazione</a></p>
-      <p class="nota-grigia">Questo account serve solo a gestire il sito. Il tuo percorso Ganbaru è nel tuo account personale.</p>
+      <p class="nota-grigia">Questo account serve solo a gestire il sito. Ganbaru è il percorso delle persone del team: i manager sono i loro coach.</p>
     </section>`;
 }

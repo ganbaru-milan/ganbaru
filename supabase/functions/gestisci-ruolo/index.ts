@@ -39,6 +39,8 @@ servi(async (req) => {
     }
     modifiche.ruolo = corpo.ruolo;
     if (corpo.ruolo === "team") modifiche.vede_tutti_i_negozi = false;
+    // Il line manager ce l'hanno solo le persone del team
+    if (corpo.ruolo === "manager") modifiche.line_manager_id = null;
   }
   if (corpo.negozio_id !== undefined) {
     const { data: neg } = await admin.from("negozi").select("id").eq("id", testo(corpo.negozio_id, 40)).maybeSingle();

@@ -1,5 +1,6 @@
-// Il mio team: riepilogo del mese ed elenco delle persone che il manager segue.
-// L'admin vede tutte le persone. Da qui si apre la scheda di ognuno.
+// Il mio team: riepilogo del mese ed elenco delle persone che il manager segue come coach.
+// L'admin vede tutte le persone del team. Da qui si apre la scheda di ognuno.
+// I manager non sono in elenco: non hanno un percorso Ganbaru.
 import { sb, messaggioErrore } from "../supabase.js";
 import { esc, avviso, finestra, mentre, nomeCompleto } from "../ui.js";
 import {
@@ -23,7 +24,7 @@ export async function vistaTeam(app) {
 
   const [pr, g, c, pp, h, a] = await Promise.all([
     sb.from("profiles").select("id, nome, cognome, reparto, negozio_id, ruolo, line_manager_id, attivo")
-      .neq("id", io.id).neq("ruolo", "admin").order("nome").order("cognome"),
+      .neq("id", io.id).eq("ruolo", "team").order("nome").order("cognome"),
     sb.from("goals").select("person_id, ciclo, stato").in("ciclo", cicli),
     sb.from("checkins").select("person_id, fatto, condiviso").eq("mese", aData(mese)),
     sb.from("checkin_preparazioni").select("person_id").eq("mese", aData(mese)),
@@ -116,7 +117,6 @@ export async function vistaTeam(app) {
     <a class="scheda persona riga-team" href="#/team/${r.p.id}">
       <div class="riga">
         <h2>${esc(nomeCompleto(r.p))}</h2>
-        ${r.p.ruolo === "manager" ? etichetta("Manager") : ""}
         ${r.p.attivo ? "" : etichetta("Disattivato")}
         ${r.aspetta ? etichetta("Ti aspetta", "gialla") : ""}
       </div>

@@ -37,7 +37,7 @@ export async function vistaCalibrazione(app) {
 
   // Le persone del periodo: chi ha una review, più le persone attive che non l'hanno ancora
   const conReview = new Set(h.data.map((x) => x.person_id));
-  const persone = pr.data.filter((p) => p.ruolo !== "admin" && (conReview.has(p.id) || p.attivo))
+  const persone = pr.data.filter((p) => p.ruolo === "team" && (conReview.has(p.id) || p.attivo))
     .filter((p) => !sel.negozio || p.negozio_id === sel.negozio);
   const righe = persone.filter((p) => conReview.has(p.id)).map((p) => {
     const r = h.data.find((x) => x.person_id === p.id);

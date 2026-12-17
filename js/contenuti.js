@@ -17,6 +17,10 @@ export const VALORI = [
   { k: "innovation", t: "Innovation", f: "Propone idee su vendita, visual o processi. Prova modi nuovi di raccontare il prodotto." },
 ];
 
+// Il ruolo: quanto la persona interpreta la sua job description (voto a parte, fuori dalla media)
+export const JD = { k: "job_description", t: "Job description", f: "Quanto interpreta il suo ruolo, ogni giorno." };
+export const JD_MIA = { k: "job_description", t: "Il mio ruolo", f: "Quanto interpreto la mia job description, ogni giorno." };
+
 // La scala da 1 a 5
 export const SCALA = [
   ["In avvio", "Sta iniziando a svilupparlo."],
@@ -26,14 +30,17 @@ export const SCALA = [
   ["Di riferimento", "È un esempio per tutto il team."],
 ];
 
+// Un obiettivo è un comportamento: i KPI sono del negozio e servono come verifica
+export const REGOLA_OBIETTIVO = "Un obiettivo è un comportamento che si vede. I KPI sono del negozio: il tuo obiettivo è il comportamento che li fa crescere, mai un numero personale.";
+
 // Il test prima di approvare un obiettivo
-export const TEST = ["Si capisce?", "Si misura?", "Ha una data?", "Dipende da me?", "Mi chiede uno sforzo vero?"];
+export const TEST = ["Si capisce?", "Si può verificare?", "Ha una data?", "Dipende da me?", "Mi chiede uno sforzo vero?"];
 
 // La scheda Kaizen 90: [campo, etichetta, suggerimento, tipo]
 export const CAMPI_OBIETTIVO = [
   ["obiettivo", "1 · Obiettivo", "Cosa vuoi ottenere, in una frase", "area"],
   ["perche", "2 · Perché", "Perché è importante per te e per il negozio", "area"],
-  ["indicatore", "3 · Indicatore", "Da quanto a quanto: es. da 0 a 3 formazioni", "testo"],
+  ["indicatore", "3 · Indicatore", "Come si vede che lo fai: es. da 0 a 3 formazioni, 8 vendite su 10 osservate", "testo"],
   ["prova", "4 · Prova", "Come si dimostra che è fatto", "testo"],
   ["scadenza", "5 · Scadenza", "", "data"],
   ["tappe", "6 · Tappe", "I passi intermedi", "area"],
@@ -42,8 +49,8 @@ export const CAMPI_OBIETTIVO = [
 ];
 
 export const CATEGORIE = {
-  personal: { t: "Personal", lungo: "Personal development", f: "Chi vuoi diventare: prodotto, vendita, lingue, nuove responsabilità." },
-  business: { t: "Business", lungo: "Business development", f: "Cosa porti al negozio: KPI, progetti, processi. Almeno uno legato alle priorità del trimestre." },
+  personal: { t: "Personal", lungo: "Personal development", f: "Chi vuoi diventare: prodotto, relazione con il cliente, lingue, nuove responsabilità." },
+  business: { t: "Business", lungo: "Business development", f: "Cosa porti al negozio con i tuoi comportamenti: cliente, team, progetti, processi. Almeno uno legato alle priorità o ai KPI del negozio del trimestre." },
 };
 
 export const AVANZAMENTO = { in_linea: "In linea", a_rischio: "A rischio", raggiunto: "Raggiunto" };

@@ -32,6 +32,16 @@ Prima di dire che il lavoro è finito, verifica tutto con tre account di prova: 
 - [ ] **Da provare con Excel:** I CSV si aprono in Excel con le colonne giuste e le lettere accentate corrette.
 - [x] L'admin vede tutte le persone e può cancellare i dati di una persona dopo una conferma.
 
+## Manager coach e comportamenti (dicembre 2026)
+- [ ] Il manager entra e va direttamente su "Il mio team": nel menu non c'è Home, e le pagine del proprio percorso lo riportano al team.
+- [ ] Nell'elenco del team, nella calibrazione e nella pagina Persone del manager non compaiono altri manager.
+- [ ] Il database rifiuta obiettivi, preparazioni, autovalutazioni, check-in e Hansei per un manager, anche chiamando l'API direttamente.
+- [ ] Il line manager si assegna solo a persone del team.
+- [ ] Il manager scrive i numeri del negozio nel check-in ("Verifica"); la persona li vede in fondo al check-in condiviso, solo per il suo negozio.
+- [ ] La preparazione del check-in non chiede numeri; l'autovalutazione ha anche il voto sul ruolo.
+- [ ] Nessun testo di guida, esempi o aiuti propone un KPI personale come obiettivo.
+- [ ] La demo a 7 passi funziona, con Laura come coach.
+
 ## Qualità
 - [x] Il sito funziona su un telefono di 360-390 px di larghezza, senza scroll orizzontale.
 - [ ] **Da provare sui telefoni veri:** Funziona su Safari iOS e Chrome Android.

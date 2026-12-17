@@ -53,10 +53,10 @@ async function ricomincia(admin: SupabaseClient) {
       perche: "Tanti clienti sono turisti e voglio seguirli da solo, senza chiedere aiuto.",
       indicatore: "Da 2 a 6 modelli presentati in inglese", prova: "Prova con la manager al brief del venerdì.",
       tappe: "Ottobre: 2 modelli. Novembre: 4. Dicembre: 6.", supporto: "Dieci minuti di prova a settimana con la manager.", valore: "Courage" },
-    { ...comune, categoria: "business", obiettivo: "Porto il mio UPT da 1,20 a 1,35",
-      perche: "Abbinare calze e accessori aiuta il cliente e il budget del negozio.",
-      indicatore: "UPT da 1,20 a 1,35", prova: "Report mensile del negozio.",
-      tappe: "Propongo un abbinamento a ogni vendita, poi controllo il dato ogni settimana.", supporto: "Un role play al brief del lunedì.", valore: "Ownership" },
+    { ...comune, categoria: "business", obiettivo: "Propongo sempre un complemento quando chiudo una vendita",
+      perche: "Il cliente esce con tutto quello che gli serve. Il negozio vuole portare l'UPT a 1,40 e io faccio la mia parte.",
+      indicatore: "8 vendite su 10 osservate", prova: "Osservazione della manager sul piano, una volta a settimana.",
+      tappe: "Ottobre: calze con ogni scarpa. Novembre: anche cura della scarpa. Dicembre: borse e accessori.", supporto: "Un role play al brief del lunedì.", valore: "Ownership" },
   ]).select("id");
   if (error || !obiettivi) {
     console.error(error);
@@ -64,15 +64,16 @@ async function ricomincia(admin: SupabaseClient) {
   }
   const stati = Object.fromEntries(obiettivi.map((g: { id: string }) => [g.id, "in_linea"]));
   await controlla(admin.from("checkin_preparazioni").insert({
-    person_id: l.id, mese: MESE_CHECKIN, inviata: false, budget_pct: 101, upt: 1.26, atv: 215,
-    visione: "Ottobre buono, tanti turisti. Voglio migliorare gli abbinamenti con calze e accessori.",
-    attitude: "Ho aiutato i colleghi nei sabati più pieni.", bisogno: "Un po' di pratica in inglese prima dei weekend.",
+    person_id: l.id, mese: MESE_CHECKIN, inviata: false,
+    visione: "Ottobre buono, tanti turisti. Voglio proporre il complemento anche quando c'è fila alla cassa.",
+    attitude: "Teamwork: nei sabati più pieni ho preso i clienti in attesa per lasciare i colleghi liberi di chiudere.",
+    bisogno: "Un po' di pratica in inglese prima dei weekend.",
     stati_obiettivi: stati,
   }));
   await controlla(admin.from("hansei_autovalutazioni").insert({
     person_id: l.id, periodo: PERIODO_HANSEI, inviata: false,
-    voti: voti([3, 4, 4, 4, 3, 4, 4, 4, 4, 3, 3], { cliente: "Seguo da solo i clienti stranieri", team: "Aiuto i colleghi nei sabati pieni" }),
-    orgoglio: "I clienti stranieri che seguo da solo.", crescita: "Nel proporre gli abbinamenti a ogni vendita.",
+    voti: voti([3, 4, 4, 4, 3, 4, 4, 4, 4, 3, 3, 3], { cliente: "Seguo da solo i clienti stranieri", team: "Aiuto i colleghi nei sabati pieni" }),
+    orgoglio: "I clienti stranieri che seguo da solo.", crescita: "Nel proporre il complemento a ogni vendita, anche nei momenti di picco.",
     bisogno: "Più momenti di prova con la manager.",
   }));
 }
@@ -86,12 +87,16 @@ async function prepara(admin: SupabaseClient, cosa: string) {
     const { data: p } = await admin.from("checkin_preparazioni").select("*").eq("person_id", l.id).eq("mese", MESE_CHECKIN).maybeSingle();
     await controlla(admin.from("checkins").insert({
       person_id: l.id, mese: MESE_CHECKIN, manager_id: l.line_manager_id, fatto: false, condiviso: false,
-      budget_pct: p?.budget_pct ?? 101, upt: p?.upt ?? 1.26, atv: p?.atv ?? 215, ascolto_media: 4.1,
-      stati_obiettivi: p?.stati_obiettivi ?? {},
-      attitude: "Positivo e curioso, si propone con i clienti stranieri.",
-      note: "Punto di forza: accoglienza del cliente. Area di opportunità: proporre l'abbinamento a ogni vendita.",
-      prossimi_passi: "Abbinamento calze a ogni vendita; due modelli nuovi in inglese entro fine mese.",
+      ascolto_media: 4.1, stati_obiettivi: p?.stati_obiettivi ?? {},
+      attitude: "Courage: si propone da solo con i clienti stranieri. Teamwork: nei picchi prende i clienti in attesa.",
+      note: "Punto di forza: accoglienza del cliente. Area di opportunità: il complemento quando c'è fila alla cassa.",
+      prossimi_passi: "Complemento in ogni vendita anche nei picchi; due modelli nuovi in inglese entro fine mese.",
     }));
+    // I numeri del negozio di novembre, se non ci sono: servono solo come verifica
+    const { data: n } = await admin.from("numeri_negozio").select("mese").eq("negozio_id", NEGOZIO_DEMO).eq("mese", MESE_CHECKIN).maybeSingle();
+    if (!n) {
+      await controlla(admin.from("numeri_negozio").insert({ negozio_id: NEGOZIO_DEMO, mese: MESE_CHECKIN, budget_pct: 102, upt: 1.32, atv: 224 }));
+    }
     return;
   }
   if (cosa === "hansei") {
@@ -103,7 +108,7 @@ async function prepara(admin: SupabaseClient, cosa: string) {
       const raggiunto = g.categoria === "personal";
       await controlla(admin.from("goals").update({
         esito: raggiunto ? "raggiunto" : "parziale", avanzamento: null,
-        nota_esito: raggiunto ? "Sei modelli presentati in inglese, con sicurezza." : "UPT a 1,30: buoni progressi, da riprendere nel prossimo ciclo.",
+        nota_esito: raggiunto ? "Sei modelli presentati in inglese, con sicurezza." : "Complemento proposto in 6 vendite su 10 osservate: buoni progressi, da consolidare nei momenti di picco.",
       }).eq("id", g.id));
     }
     const { data: h } = await admin.from("hansei").select("id").eq("person_id", l.id).eq("periodo", PERIODO_HANSEI).maybeSingle();
@@ -111,11 +116,11 @@ async function prepara(admin: SupabaseClient, cosa: string) {
     await controlla(admin.from("hansei").insert({
       person_id: l.id, periodo: PERIODO_HANSEI, manager_id: l.line_manager_id, fatta: false, condivisa: false,
       voti: voti([4, 4, 4, 4, 3, 4, 4, 4, 4, 4, 3, 4], { cliente: "Segue i clienti stranieri dall'accoglienza alla cassa" }),
-      bilancio: "Primo trimestre solido: un obiettivo raggiunto e uno parziale, con un buon andamento.",
+      bilancio: "Primo trimestre solido: un obiettivo raggiunto e uno parziale. Il coraggio con i clienti stranieri ha reso possibile il primo.",
       forza_1: "Accoglienza del cliente", forza_2: "Disponibilità con i colleghi",
-      opportunita: [{ area: "Vendita", azione: "Proporre l'abbinamento a ogni vendita", supporto: "Role play di 10 minuti al brief" }],
-      direzione: "Crescere nella vendita e nella conoscenza del prodotto.",
-      spunti: "UPT di nuovo come obiettivo business del prossimo ciclo.",
+      opportunita: [{ area: "Proattività", azione: "Proporre il complemento anche nei momenti di picco", supporto: "Role play di 10 minuti al brief" }],
+      direzione: "Crescere nella relazione con il cliente e nella conoscenza del prodotto.",
+      spunti: "Aprire ogni vendita con il P.I.C., come obiettivo business del prossimo ciclo.",
     }));
     return;
   }

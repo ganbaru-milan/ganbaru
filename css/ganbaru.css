@@ -98,6 +98,7 @@ input, select, textarea {
   background: #0f0f0f; color: var(--testo); font: 17px Barlow, sans-serif;
 }
 select.corto { width: auto; }
+input.corto { max-width: 10em; }
 label.spunta { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; cursor: pointer; }
 label.spunta input { width: 22px; min-height: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--giallo); flex: none; }
 input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible {
@@ -167,6 +168,8 @@ h2.titolo-obiettivo { font-size: 19px; }
 details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 6px; color: var(--giallo); font-weight: 600; }
 details.scheda summary { color: var(--testo); }
 details[open] summary { margin-bottom: 6px; }
+/* I numeri del negozio nel check-in: solo verifica, in fondo e chiusi */
+details.verifica { margin-top: 16px; border-top: 1px solid var(--linea); padding-top: 8px; }
 dl.colonna { grid-template-columns: 1fr; gap: 2px; }
 dl.colonna dt { margin-top: 8px; }
 dl.colonna dd { font-weight: 500; }

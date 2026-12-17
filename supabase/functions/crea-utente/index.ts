@@ -4,6 +4,8 @@
 //     (il senior store manager può scegliere il negozio).
 //   - L'admin può creare anche account "manager" e altri account "admin".
 //     Un account admin serve solo a gestire il sito: niente line manager.
+//   - Il line manager si assegna solo alle persone del team: i manager
+//     fanno da coach e non hanno un percorso Ganbaru.
 // La password temporanea si mostra una volta sola, a chi ha creato l'account.
 
 import {
@@ -41,9 +43,9 @@ servi(async (req) => {
   if (!neg) throw new Problema("Negozio non valido");
 
   // Line manager: di base chi crea l'account, se è un manager.
-  // Gli account admin non hanno line manager.
+  // Solo le persone del team hanno un line manager.
   let lineManager: string | null = testo(corpo.line_manager_id, 40) || (io.ruolo === "manager" ? io.id : null);
-  if (ruolo === "admin") lineManager = null;
+  if (ruolo !== "team") lineManager = null;
   if (lineManager) {
     const { data: lm } = await admin
       .from("profiles").select("id").eq("id", lineManager)

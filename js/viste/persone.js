@@ -1,6 +1,7 @@
 // Persone: elenco, nuovi account, reset password, line manager.
 // Per l'admin anche ruolo, negozio, senior store manager, disattivazione e cancellazione.
-// Il percorso di ogni persona (obiettivi, check-in, Hansei) è nella pagina "Il mio team".
+// Il percorso di ogni persona del team (obiettivi, check-in, Hansei) è nella pagina "Il mio team".
+// I manager non hanno un percorso né un line manager: sono i coach del team.
 import { sb, funzione, messaggioErrore } from "../supabase.js";
 import { $, esc, avviso, finestra, chiudiFinestra, mentre, nomeCompleto } from "../ui.js";
 import { stato, nomeNegozio } from "../app.js";
@@ -80,11 +81,12 @@ function schedaPersona(p) {
         ${p.attivo ? "" : '<span class="etichetta">Disattivato</span>'}
       </div>
       <p class="nota-grigia">${esc(p.username)} · ${esc(nomeNegozio(p.negozio_id))}${p.reparto ? " · " + esc(p.reparto) : ""}</p>
-      ${p.ruolo === "admin" ? '<p class="nota-grigia">Account per gestire il sito, senza percorso personale.</p>' : `
+      ${p.ruolo === "admin" ? '<p class="nota-grigia">Account per gestire il sito.</p>'
+        : p.ruolo === "manager" ? '<p class="nota-grigia">Coach del team: non ha un percorso Ganbaru.</p>' : `
       <label for="lm-${p.id}">Line manager</label>
       <select id="lm-${p.id}" data-lm="${p.id}">${opzioniManager(p.line_manager_id, p.id)}</select>`}
       <div class="riga">
-        ${p.ruolo !== "admin" && p.attivo ? `<a class="pulsante piccolo" href="#/team/${p.id}">Percorso</a>` : ""}
+        ${p.ruolo === "team" && p.attivo ? `<a class="pulsante piccolo" href="#/team/${p.id}">Percorso</a>` : ""}
         ${puoResettare(p) && p.attivo ? `<button type="button" class="pulsante piccolo" data-a="reset" data-id="${p.id}">Nuova password</button>` : ""}
         ${sonoAdmin() ? `<button type="button" class="pulsante piccolo" data-a="gestisci" data-id="${p.id}">${p.ruolo !== "admin" ? "Ruolo e accesso" : p.attivo ? "Disattiva" : "Riattiva"}</button>` : ""}
         ${sonoAdmin() ? `<button type="button" class="pulsante piccolo pericolo" data-a="cancella" data-id="${p.id}">Cancella dati</button>` : ""}
@@ -163,15 +165,9 @@ function nuovoAccount(app) {
     if (!toccato) form.username.value = suggerisci(form.nome.value, form.cognome.value);
   };
   form.nome.addEventListener("input", aggiorna);
-  // Un account admin non ha line manager.
-  // Un nuovo manager risponde di solito al senior store manager:
-  // il manager che vede entrambi i negozi e non ha a sua volta un line manager.
-  const senior = persone.find((x) => x.ruolo === "manager" && x.attivo && x.vede_tutti_i_negozi && !x.line_manager_id);
-  let lmToccato = false;
-  form.line_manager_id.addEventListener("change", () => { lmToccato = true; });
+  // Il line manager ce l'hanno solo le persone del team
   form.ruolo?.addEventListener("change", () => {
-    $("#n-blocco-lm", box).hidden = form.ruolo.value === "admin";
-    if (!lmToccato && senior) form.line_manager_id.value = form.ruolo.value === "manager" ? senior.id : "";
+    $("#n-blocco-lm", box).hidden = form.ruolo.value !== "team";
   });
   form.cognome.addEventListener("input", aggiorna);
 
@@ -180,7 +176,7 @@ function nuovoAccount(app) {
     const errore = $("#n-errore", box);
     errore.hidden = true;
     const dati = Object.fromEntries(new FormData(form));
-    if (dati.ruolo === "admin") delete dati.line_manager_id;
+    if (dati.ruolo && dati.ruolo !== "team") delete dati.line_manager_id;
     if (dati.ruolo === "admin" && !confirm("Creare un account admin? Potrà gestire tutto il sito e vedere i dati di tutti.")) return;
     if (!dati.nome.trim()) {
       errore.textContent = "Scrivi il nome.";

@@ -1,10 +1,11 @@
-// Prepara il check-in del mese: la persona scrive la sua visione e i suoi numeri,
-// poi la invia al manager. Si può correggere finché il check-in non è fatto.
+// Prepara il check-in del mese: la persona scrive la sua visione, i comportamenti e i valori
+// che ha messo in pratica e a che punto sono i suoi obiettivi, poi la invia al manager.
+// Si può correggere finché il check-in non è fatto. Niente numeri personali: i KPI sono del negozio.
 import { sb, messaggioErrore } from "../supabase.js";
 import { $, esc, avviso, mentre } from "../ui.js";
 import { etichettaMese, prossimoCheckin, oggiGanbaru, preparabile, aData, cicloKaizen, sposta } from "../date.js";
 import { AVANZAMENTO } from "../contenuti.js";
-import { leggiNumero, andamento } from "../componenti.js";
+import { andamento } from "../componenti.js";
 import { stato } from "../app.js";
 
 export async function vistaCheckin(app) {
@@ -35,7 +36,6 @@ export async function vistaCheckin(app) {
   const obiettivi = g.data;
   // Se non l'ha ancora preparato, lo stato parte dall'ultimo check-in
   const stati = p.data ? prep.stati_obiettivi || {} : Object.fromEntries(g.data.filter((o) => o.avanzamento).map((o) => [o.id, o.avanzamento]));
-  const val = (n) => (n == null ? "" : String(n).replace(".", ","));
 
   app.innerHTML = `
     <section class="stretto">
@@ -48,18 +48,9 @@ export async function vistaCheckin(app) {
         <label for="c-visione">La mia visione del mese</label>
         <textarea id="c-visione" name="visione" rows="4" placeholder="Com'è andato il mese per te: cosa ha funzionato, cosa vuoi cambiare">${esc(prep.visione || "")}</textarea>
 
-        <h2 class="sezione">I miei numeri</h2>
-        <div class="griglia tre">
-          <div><label for="c-budget">Budget personale (%)</label>
-            <input id="c-budget" name="budget_pct" inputmode="decimal" placeholder="es. 104" value="${esc(val(prep.budget_pct))}"></div>
-          <div><label for="c-upt">UPT</label>
-            <input id="c-upt" name="upt" inputmode="decimal" placeholder="es. 1,35" value="${esc(val(prep.upt))}"></div>
-          <div><label for="c-atv">ATV (€)</label>
-            <input id="c-atv" name="atv" inputmode="decimal" placeholder="es. 230" value="${esc(val(prep.atv))}"></div>
-        </div>
-
-        <label for="c-attitude">Attitude</label>
-        <textarea id="c-attitude" name="attitude" rows="3" placeholder="Come hai lavorato sul piano vendita e con il team">${esc(prep.attitude || "")}</textarea>
+        <label for="c-attitude">Comportamenti e valori</label>
+        <p class="nota-grigia">Pensa ai cinque comportamenti, ai sei valori e al tuo ruolo.</p>
+        <textarea id="c-attitude" name="attitude" rows="3" placeholder="Un comportamento o un valore che hai messo in pratica questo mese, con un esempio">${esc(prep.attitude || "")}</textarea>
 
         <h2 class="sezione">Kaizen 90</h2>
         ${obiettivi.length ? obiettivi.map((o) => `
@@ -90,12 +81,6 @@ export async function vistaCheckin(app) {
     const errore = $("#c-errore", app);
     errore.hidden = true;
     const f = new FormData(form);
-    const numeri = { budget_pct: leggiNumero(f.get("budget_pct")), upt: leggiNumero(f.get("upt")), atv: leggiNumero(f.get("atv")) };
-    if (Object.values(numeri).some((n) => Number.isNaN(n))) {
-      errore.textContent = "Nei numeri scrivi solo cifre, con la virgola se serve (es. 1,35).";
-      errore.hidden = false;
-      return;
-    }
     const statiNuovi = {};
     for (const o of obiettivi) if (f.get("stato-" + o.id)) statiNuovi[o.id] = f.get("stato-" + o.id);
     const riga = {
@@ -105,7 +90,6 @@ export async function vistaCheckin(app) {
       attitude: f.get("attitude").trim(),
       bisogno: f.get("bisogno").trim(),
       stati_obiettivi: statiNuovi,
-      ...numeri,
       inviata: invia || !!prep.inviata,
     };
     await mentre(pulsante, async () => {

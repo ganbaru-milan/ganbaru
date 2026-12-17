@@ -22,9 +22,9 @@ const menu = $("#menu");
 
 const PAGINE = {
   "": { titolo: "Il mio Ganbaru", vista: vistaHome },
-  obiettivi: { titolo: "I miei obiettivi", vista: vistaObiettivi, solo: ["team", "manager"] },
-  checkin: { titolo: "Prepara il check-in", vista: vistaCheckin, solo: ["team", "manager"] },
-  hansei: { titolo: "Autovalutazione Hansei", vista: vistaHansei, solo: ["team", "manager"] },
+  obiettivi: { titolo: "I miei obiettivi", vista: vistaObiettivi, solo: ["team"] },
+  checkin: { titolo: "Prepara il check-in", vista: vistaCheckin, solo: ["team"] },
+  hansei: { titolo: "Autovalutazione Hansei", vista: vistaHansei, solo: ["team"] },
   team: { titolo: "Il mio team", vista: (app, id) => (id ? vistaPersona(app, id) : vistaTeam(app)), solo: ["manager", "admin"] },
   persone: { titolo: "Persone", vista: vistaPersone, solo: ["manager", "admin"] },
   calibrazione: { titolo: "Calibrazione", vista: vistaCalibrazione, solo: ["admin"] },
@@ -33,6 +33,8 @@ const PAGINE = {
 };
 
 const gestisce = () => ["manager", "admin"].includes(stato.profilo?.ruolo);
+// Il manager non ha un percorso Ganbaru suo: fa da coach, la sua pagina di partenza è il team
+const casa = () => (stato.profilo?.ruolo === "manager" ? "team" : "");
 
 function disegnaMenu() {
   if (!stato.profilo || stato.profilo.deve_cambiare_password) {
@@ -44,7 +46,12 @@ function disegnaMenu() {
   // Le pagine del proprio percorso stanno sotto "Home"; per il manager "Persone" sta sotto "Team"
   const attuale = ["obiettivi", "checkin", "hansei"].includes(pagina) ? ""
     : (pagina === "persone" && !admin) || pagina === "calibrazione" ? "team" : pagina;
-  const voci = [["", "Home"], ...(gestisce() ? [["team", "Team"]] : []), ...(admin ? [["persone", "Persone"]] : []), ["guida", "Guida"], ["profilo", "Profilo"]];
+  const voci = [
+    ...(casa() === "" ? [["", "Home"]] : []),
+    ...(gestisce() ? [["team", "Team"]] : []),
+    ...(admin ? [["persone", "Persone"]] : []),
+    ["guida", "Guida"], ["profilo", "Profilo"],
+  ];
   menu.hidden = false;
   menu.innerHTML = voci
     .map(([k, t]) => `<a href="#/${k}" ${k === attuale ? 'aria-current="page"' : ""}>${t}</a>`)
@@ -82,9 +89,10 @@ export const nomeNegozio = (id) => stato.negozi.find((n) => n.id === id)?.nome |
 async function mostra() {
   const [chiave, parametro] = location.hash.replace(/^#\/?/, "").split("/");
   const pagina = PAGINE[chiave] || PAGINE[""];
-  if (pagina.solo && !pagina.solo.includes(stato.profilo.ruolo)) {
-    location.hash = "#/";
-    return;
+  if (pagina === PAGINE[""] && casa() !== "" || pagina.solo && !pagina.solo.includes(stato.profilo.ruolo)) {
+    // Pagina non prevista per questo ruolo: si va alla pagina di partenza, senza lasciare traccia nella cronologia
+    history.replaceState(null, "", "#/" + casa());
+    return mostra();
   }
   disegnaMenu();
   document.title = `${pagina.titolo} · Ganbaru`;
