@@ -62,7 +62,7 @@ function disegna(app, cicli) {
         <p><b>${CATEGORIE.personal.lungo}</b> · ${esc(CATEGORIE.personal.f)}</p>
         <p><b>${CATEGORIE.business.lungo}</b> · ${esc(CATEGORIE.business.f)}</p>
         <p>${esc(REGOLA_OBIETTIVO)}</p>
-        <p class="nota-grigia">Example: the store wants to bring UPT to 1.40 → «I always suggest a complementary item when I close a sale: my line manager sees it in 8 out of 10 observed sales».</p>
+        <p class="nota-grigia">Example: the store wants to bring UPT to 1.40 → «I suggest an add-on, like socks or shoe care, in every sale: my line manager sees it in 8 out of 10 observed sales».</p>
         <p><b>The test:</b> «In 90 days, can we say yes or no without arguing?»</p>
         <p class="nota-grigia">Bring the draft to the kick-off: there, with your line manager, you make it verifiable and agree it.</p>
       </details>

@@ -250,6 +250,12 @@ function disegnaTour(tour) {
 
 // After every page: highlight the element the tour step talks about
 export function dopoPagina() {
+  // Text boxes grow with their text, so longer answers are read in full
+  document.querySelectorAll("#app textarea").forEach((t) => {
+    const adatta = () => { t.style.height = "auto"; t.style.height = t.scrollHeight + 4 + "px"; };
+    adatta();
+    t.addEventListener("input", adatta);
+  });
   attivaVivo(document.getElementById("app"));
   document.querySelectorAll(".tour-target").forEach((x) => x.classList.remove("tour-target"));
   const i = leggiPasso();
@@ -319,8 +325,8 @@ async function prepara(cosa) {
       person_id: L, mese: "2027-11-01", manager_id: "p-laura", fatto: false, condiviso: false, data: null,
       ascolto_media: 4.1, stati_obiettivi: p?.stati_obiettivi ?? {},
       attitude: "Courage: he steps forward on his own with international customers. Teamwork: at peak times he takes the waiting customers.",
-      note: "Strength: welcoming the customer. Area of opportunity: the complementary item when there is a queue at the till.",
-      prossimi_passi: "Complementary item in every sale, even at peak times; two new models in English by the end of the month.",
+      note: "Strength: welcoming the customer. Area of opportunity: suggesting add-ons, like socks or shoe care, when the store is busy.",
+      prossimi_passi: "Suggest an add-on in every sale, even when the store is busy; learn to present two new models in English by the end of the month.",
     });
     if (!tabella("numeri_negozio").some((n) => n.negozio_id === "demo" && n.mese === "2027-11-01")) {
       await sb.from("numeri_negozio").insert({ negozio_id: "demo", mese: "2027-11-01", budget_pct: 102, upt: 1.32, atv: 224 });
@@ -332,7 +338,7 @@ async function prepara(cosa) {
       const raggiunto = g.categoria === "personal";
       await sb.from("goals").update({
         esito: raggiunto ? "raggiunto" : "parziale", avanzamento: null,
-        nota_esito: raggiunto ? "Six models presented in English, with confidence." : "Complementary item suggested in 6 out of 10 observed sales: good progress, to be consolidated at peak times.",
+        nota_esito: raggiunto ? "Six models presented in English, with confidence." : "Add-on suggested in 6 out of 10 observed sales: good progress, still to become a habit when the store is busy.",
       }).eq("id", g.id);
     }
     if (tabella("hansei").some((h) => h.person_id === L && h.periodo === "2027-12-01")) return;
@@ -341,7 +347,7 @@ async function prepara(cosa) {
       voti: voti([4, 4, 4, 4, 3, 4, 4, 4, 4, 4, 3, 4], { cliente: "Looks after international customers from welcome to till" }),
       bilancio: "A solid first quarter: one goal achieved and one partly achieved. His courage with international customers made the first one possible.",
       forza_1: "Welcoming the customer", forza_2: "Helpfulness with colleagues",
-      opportunita: [{ area: "Proactivity", azione: "Suggest the complementary item even at peak times", supporto: "A 10-minute role play at the brief" }],
+      opportunita: [{ area: "Proactivity", azione: "Suggest an add-on even when the store is busy", supporto: "A 10-minute role play at the brief" }],
       direzione: "Grow in the customer relationship and in product knowledge.",
       spunti: "Open every sale with a story about the product, as a business goal for the next cycle.",
     });

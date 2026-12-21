@@ -74,13 +74,13 @@ const SCHEDE = [
       </dl>
       <dl class="dati colonna">
         <dt>Vague</dt><dd>Suggest more</dd>
-        <dt>Verifiable</dt><dd>I always suggest a complementary item when I close a sale: my line manager sees it in 8 out of 10 observed sales, by 31 March</dd>
+        <dt>Verifiable</dt><dd>I suggest an add-on, like socks or shoe care, in every sale: my line manager sees it in 8 out of 10 observed sales, by 31 March</dd>
       </dl>
       <dl class="dati colonna">
         <dt>Vague</dt><dd>Welcome customers better</dd>
         <dt>Verifiable</dt><dd>I open every sale with a story about the product: my line manager observes it once a week, by 31 March</dd>
       </dl>
-      <p class="nota-grigia">The store's KPI is everyone's goal. Example: the store wants to bring UPT to 1.40, and your goal is to always suggest a complementary item.</p>
+      <p class="nota-grigia">The store's KPI is everyone's goal. Example: the store wants to bring UPT to 1.40, and your goal is to suggest an add-on, like socks or shoe care, in every sale.</p>
       <details>
         <summary>Example of an 8-field card</summary>
         <dl class="dati colonna">

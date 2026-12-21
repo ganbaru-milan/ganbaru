@@ -34,7 +34,7 @@ export async function vistaHansei(app) {
       <p class="nota-grigia">${esc(x.f)}</p>
       ${sceltaVoto(`${gruppo}.${x.k}`, dato(gruppo, x)?.v, x.t)}
       <label for="es-${gruppo}-${x.k}" class="piccola">A concrete example</label>
-      <input id="es-${gruppo}-${x.k}" name="es.${gruppo}.${x.k}" value="${esc(dato(gruppo, x)?.es || "")}">
+      <textarea id="es-${gruppo}-${x.k}" name="es.${gruppo}.${x.k}" rows="1" class="esempio">${esc(dato(gruppo, x)?.es || "")}</textarea>
     </div>`).join("");
 
   app.innerHTML = `

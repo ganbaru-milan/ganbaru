@@ -695,3 +695,5 @@ h2.sezione { font-size: 24px; }
   body.con-tour .tessera-nome { font-size: 14px; white-space: normal; padding-right: 10px; }
   body.con-tour .tessera-nota { font-size: 12px; white-space: normal; }
 }
+
+textarea.esempio { min-height: 0; resize: none; overflow: hidden; }

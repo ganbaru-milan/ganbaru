@@ -492,7 +492,7 @@ async function sezioneHansei(box) {
         ${auto?.inviata && (gruppo !== "jd" || lei) ? `<p class="sua-voce">${nome()}: ${lei?.v ? `<b>${lei.v}</b> · ${esc(SCALA[lei.v - 1][0])}` : "–"}${lei?.es ? ` · «${esc(lei.es)}»` : ""}</p>` : ""}
         ${sceltaVoto(nomeCampo, mio?.v, x.t)}
         <label for="es-${nomeCampo}" class="piccola">A concrete example</label>
-        <input id="es-${nomeCampo}" name="es.${nomeCampo}" value="${esc(mio?.es || "")}">
+        <textarea id="es-${nomeCampo}" name="es.${nomeCampo}" rows="1" class="esempio">${esc(mio?.es || "")}</textarea>
       </div>`;
   };
 
