@@ -100,7 +100,7 @@ async function mostra() {
   document.title = `${pagina.titolo} · Ganbaru`;
   $("#negozio").textContent = nomeNegozio(stato.profilo.negozio_id);
   app.innerHTML = '<p class="nota-grigia">Loading…</p>';
-  app.onclick = app.onchange = null;
+  app.onclick = app.onchange = app.onkeydown = null;
   try {
     await pagina.vista(app, parametro);
   } catch (err) {

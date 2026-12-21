@@ -5,6 +5,7 @@ import { esc, avviso } from "./ui.js";
 import { impostaMeseDemo } from "./date.js";
 import { apriPersona } from "./viste/persona.js";
 import { voti } from "./seed.js";
+import { attivaVivo } from "./vivo.js";
 
 const K = { passo: "ganbaru.en.passo", mese: "ganbaru.en.mese", tm: "ganbaru.en.tm", ridotto: "ganbaru.en.ridotto" };
 const MESI = { 10: "October 2027", 11: "November 2027", 12: "December 2027" };
@@ -150,7 +151,10 @@ function disegnaVista(vista) {
   vista.onclick = (e) => {
     const b = e.target.closest("[data-lato]");
     if (!b || b.getAttribute("aria-pressed") === "true") return;
-    esegui(() => cambiaAccount(b.dataset.lato === "manager" ? LM : teamMember(), ""));
+    esegui(async () => {
+      await cambiaAccount(b.dataset.lato === "manager" ? LM : teamMember(), "");
+      avviso(b.dataset.lato === "manager" ? "Now viewing as Line Manager · Laura" : `Now viewing as Team Member · ${profilo.nome}`);
+    });
   };
   vista.onchange = (e) => {
     if (!e.target.matches("[data-chi]")) return;
@@ -169,7 +173,7 @@ function disegnaStrumenti(strumenti) {
     </select>
     <p class="nota-mese">October: Kaizen 90 kick-off<br>November: check-in<br>December: Hansei Review</p>
     <div class="azioni-demo">
-      <button type="button" class="pulsante piccolo ${i ? "" : "giallo"}" data-demo="tour">${i ? `Tour: step ${i} of ${PASSI.length}` : "Guided tour"}</button>
+      <button type="button" class="pulsante piccolo ${i ? "" : "contorno"}" data-demo="tour">${i ? `Tour: step ${i} of ${PASSI.length}` : "Guided tour"}</button>
       <button type="button" class="pulsante piccolo" data-demo="ricomincia">Restart the demo</button>
       <button type="button" class="pulsante piccolo vuoto" data-demo="esci">Exit the demo</button>
     </div>`;
@@ -225,6 +229,7 @@ function disegnaTour(tour) {
       <p class="tour-fai"><b>Try it</b>${esc(p.fai)}</p>
       <p class="tour-perche"><b>Why it matters</b>${esc(p.perche)}</p>
     </div>
+    <p class="tour-tasti">Tip: use the ← → keys to move through the tour.</p>
     <div class="tour-piede">
       <button type="button" class="pulsante piccolo" data-t="indietro" ${i === 1 ? "disabled" : ""}>‹ Back</button>
       <button type="button" class="pulsante piccolo vuoto" data-t="fine">${i === PASSI.length ? "Finish the tour" : "Exit tour"}</button>
@@ -245,6 +250,7 @@ function disegnaTour(tour) {
 
 // After every page: highlight the element the tour step talks about
 export function dopoPagina() {
+  attivaVivo(document.getElementById("app"));
   document.querySelectorAll(".tour-target").forEach((x) => x.classList.remove("tour-target"));
   const i = leggiPasso();
   if (!i) return;
@@ -255,6 +261,15 @@ export function dopoPagina() {
   el.classList.add("tour-target");
   if (i > 1) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 250);
 }
+
+// Keyboard: arrows move through the tour (not while typing)
+addEventListener("keydown", (e) => {
+  const i = leggiPasso();
+  if (!i || !profilo || e.altKey || e.metaKey || e.ctrlKey) return;
+  if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;
+  if (e.key === "ArrowRight" && i < PASSI.length) { e.preventDefault(); esegui(() => vaiAlPasso(i + 1)); }
+  if (e.key === "ArrowLeft" && i > 1) { e.preventDefault(); esegui(() => vaiAlPasso(i - 1)); }
+});
 
 async function esegui(lavoro) {
   if (occupato) return;

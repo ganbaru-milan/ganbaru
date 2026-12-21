@@ -2,6 +2,7 @@
 import { $ } from "../ui.js";
 import { entraNellaDemo } from "../demo.js";
 import { annoGanbaru } from "../grafici.js";
+import { attivaVivo } from "../vivo.js";
 
 const VISTO = "ganbaru.en.disclaimer";
 
@@ -106,6 +107,7 @@ export function vistaAccesso(app) {
     }
     if (e.target.closest('[data-a="disclaimer"]')) disclaimer();
   };
+  attivaVivo(app);
   if (!sessionStorage.getItem(VISTO)) disclaimer();
 }
 

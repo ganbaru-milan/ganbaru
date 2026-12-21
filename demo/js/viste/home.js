@@ -78,9 +78,9 @@ function percorso(d, oggi, ciclo) {
     etichetta: x.t, valore: ultima.voti?.[gr]?.[x.k]?.v, confronto: auto?.voti?.[gr]?.[x.k]?.v })) : [];
   return `
     <div class="tessere">
-      ${tessera(`${miei.filter((g) => g.stato === "approvato").length}<small>/${miei.length || 0}</small>`, "Goals approved", etichettaCiclo(ciclo).replace("Kaizen 90 · ", ""))}
-      ${tessera(`${raggiunti}<small>/${chiusi}</small>`, "Goals achieved", "All closed cycles")}
-      ${tessera(d.checkin.length, "Check-ins shared", "By your line manager")}
+      ${tessera(`${miei.filter((g) => g.stato === "approvato").length}<small>/${miei.length || 0}</small>`, "Goals approved", etichettaCiclo(ciclo).replace("Kaizen 90 · ", ""), "", "#/obiettivi")}
+      ${tessera(`${raggiunti}<small>/${chiusi}</small>`, "Goals achieved", "All closed cycles", "", "#/obiettivi")}
+      ${tessera(d.checkin.length, "Check-ins shared", "By your line manager", "", "#/checkin")}
       ${tessera(ultima ? numero(mediaVoti(ultima.voti)) : "–", "Latest Hansei", ultima ? etichettaMese(daData(ultima.periodo)) : "Not yet")}
     </div>
     <article class="scheda">

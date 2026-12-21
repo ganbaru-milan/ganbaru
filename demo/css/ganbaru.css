@@ -557,3 +557,114 @@ body:not(.in-demo) main { max-width: 1180px; padding-top: 32px; }
   .tour-corpo p { font-size: 16px; }
   .tour-corpo { flex: 1; }
 }
+
+/* =========================================================
+   Calmer colours: yellow as an accent, not as a fill
+   ========================================================= */
+.scheda h2 { color: var(--testo); }
+.titolo-sezione { color: var(--testo); }
+#menu a { color: #cfcfcf; }
+#menu a[aria-current="page"] { background: rgba(252, 205, 12, .1); border-color: rgba(252, 205, 12, .35); color: var(--giallo); }
+#menu a[aria-current="page"] .icona { stroke: var(--giallo); }
+.interruttore button[aria-pressed="true"] { background: #2a2a2a; color: var(--giallo); box-shadow: inset 0 0 0 1px rgba(252, 205, 12, .45); }
+body.lato-lm main::before { background: transparent; color: var(--giallo); border: 1px solid rgba(252, 205, 12, .5); }
+body.lato-tm main::before { border-color: #444; color: #cfcfcf; }
+.tessera.accesa { background: #1a170b; border-color: rgba(252, 205, 12, .5); }
+.tessera.accesa * { color: inherit !important; }
+.tessera.accesa .tessera-valore { color: var(--giallo) !important; }
+.tessera.accesa .tessera-nota { color: var(--grigio) !important; }
+.anno-strip li.ora { background: #1f1c0e; border-color: var(--giallo); color: var(--giallo); }
+.anno-strip li.ora span { color: #e9d58a; }
+.lato-card.lm { background: var(--scheda); border-color: var(--linea); }
+.lato-card .lato-etichetta { background: transparent; border: 1px solid var(--giallo); color: var(--giallo); }
+.lato-card.tm .lato-etichetta { border-color: #555; color: #cfcfcf; }
+.tour-lato.lm { background: transparent; border: 1px solid var(--giallo); color: var(--giallo); }
+.tour-lato.tm { border-color: #555; color: #cfcfcf; }
+.tour { border-color: rgba(252, 205, 12, .6); }
+ul.cose li.urgente a { border-color: rgba(252, 205, 12, .35); }
+.momento-mese { border-color: rgba(252, 205, 12, .5); }
+
+/* =========================================================
+   Interaction
+   ========================================================= */
+main > * { animation: entra .35s ease both; }
+main > *:nth-child(2) { animation-delay: .04s; }
+main > *:nth-child(3) { animation-delay: .08s; }
+@keyframes entra { from { opacity: 0; transform: translateY(6px); } }
+
+a.tessera { position: relative; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s, background .15s; }
+a.tessera:hover { border-color: rgba(252, 205, 12, .6); transform: translateY(-2px); background: #191919; }
+.tessera-vai { position: absolute; top: 12px; right: 14px; font-style: normal; color: #555; font-size: 20px; transition: color .15s, transform .15s; }
+a.tessera:hover .tessera-vai { color: var(--giallo); transform: translateX(2px); }
+
+.cliccabile { cursor: pointer; border-radius: 8px; transition: background .15s; }
+.cliccabile:hover, .cliccabile:focus-visible { background: #1f1f1f; outline: none; }
+.cliccabile:hover .barra-nome { color: var(--giallo); }
+.impilata-riga.cliccabile, .barra-riga.cliccabile { padding: 3px 6px; margin: 0 -6px; }
+
+ul.cose a { transition: border-color .15s, transform .15s; }
+ul.cose a:hover { transform: translateX(3px); }
+.lato-card, .momento, .principi div { transition: border-color .2s, transform .2s; }
+.lato-card:hover, .momento:hover { border-color: rgba(252, 205, 12, .45); transform: translateY(-3px); }
+a.riga-team { transition: border-color .15s, transform .15s; }
+a.riga-team:hover { transform: translateY(-2px); }
+
+/* Charts come in */
+polyline.serie:not(.tenue) { stroke-dasharray: 1; stroke-dashoffset: 1; animation: traccia 1.1s ease-out .15s forwards; }
+@keyframes traccia { to { stroke-dashoffset: 0; } }
+circle.serie, .grafico .valore { animation: compare .4s ease both .9s; }
+@keyframes compare { from { opacity: 0; } }
+circle.serie { cursor: pointer; transition: r .15s; }
+circle.serie.acceso { r: 8; fill: var(--giallo); }
+.pieno { animation: cresce .8s cubic-bezier(.2, .7, .2, 1) both .1s; }
+@keyframes cresce { from { width: 0; } }
+.impilata { transform-origin: left; animation: allarga .8s cubic-bezier(.2, .7, .2, 1) both .1s; }
+@keyframes allarga { from { transform: scaleX(0); } }
+.suggerimento { position: absolute; z-index: 70; transform: translate(-50%, -100%); pointer-events: none; opacity: 0;
+  background: #f3f3f3; color: #000; font: 700 13px Barlow, sans-serif; padding: 5px 9px; border-radius: 8px; white-space: nowrap;
+  transition: opacity .12s; box-shadow: 0 6px 18px rgba(0, 0, 0, .5); }
+.suggerimento.visibile { opacity: 1; }
+
+/* The year strip: each month is a button */
+.anno-strip li { padding: 0; }
+.anno-strip li button { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; width: 100%; height: 100%;
+  padding: 9px 6px 8px; border-radius: 9px; cursor: pointer; }
+.anno-strip li button:focus-visible { outline: 3px solid var(--giallo); outline-offset: 2px; }
+.anno-strip li { transition: transform .15s, border-color .15s; }
+.anno-strip li:hover { transform: translateY(-2px); border-color: #6b6b6b; }
+.anno-strip li.scelto { box-shadow: 0 0 0 2px var(--testo); opacity: 1; }
+.anno-info { margin-top: 12px; min-height: 24px; }
+.anno-info .nota-grigia { margin: 0; font-size: 14px; }
+.anno-spiega { animation: entra .25s ease both; padding: 12px 14px; border-radius: 12px; background: #101010; border: 1px solid var(--linea); }
+.anno-spiega p { margin: 0 0 8px; font-size: 15px; color: #d6d6d6; }
+.anno-spiega p:last-child { margin-bottom: 0; }
+.anno-spiega b { display: block; color: var(--testo); margin-bottom: 2px; }
+
+/* Tour */
+.tour-tasti { font-size: 12px; color: #777; margin: 6px 0 0; }
+@media (max-width: 1023px) { .tour-tasti { display: none; } }
+.tour h2, .tour-corpo { animation: entra .3s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  polyline.serie:not(.tenue) { stroke-dashoffset: 0; }
+}
+
+/* Calmer still: white headings, yellow kept for numbers, the current item and the main action */
+body.in-demo h1 { color: var(--testo); }
+.pulsante.contorno { background: transparent; border-color: var(--giallo); color: var(--giallo); }
+.pulsante.contorno:hover { background: rgba(252, 205, 12, .08); }
+.impilata { height: 20px; gap: 2px; }
+.pezzo { border-radius: 5px; font-size: 12px; }
+.pezzo.p-ok, .legenda .p-ok i { background: #7bd88f; }
+.pezzo.p-parziale, .legenda .p-parziale i { background: #8c8c8c; }
+.pezzo.p-rivedere { background: transparent; border: 1.5px dashed var(--giallo); color: var(--giallo); }
+.legenda .p-rivedere i { background: transparent; border: 1.5px dashed var(--giallo); }
+.pezzo.p-bozza, .legenda .p-bozza i { background: #333; }
+.grafico .area { animation: compare .6s ease both .7s; }
+.anno-strip li.kickoff, .anno-strip li.hansei, .anno-strip li.checkin { border-top-width: 2px; }
+.anno-strip li.hansei { border-top-color: #9a9a9a; }
+.anno-strip li.checkin { border-top-color: #3a3a3a; }
+.anno-strip li.kickoff { border-top-color: rgba(252, 205, 12, .7); }
+.tessera-valore { color: var(--testo); }
+.lato-card h3, .momento h3 { color: var(--testo); }

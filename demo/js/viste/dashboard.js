@@ -65,7 +65,7 @@ export async function vistaDashboard(app) {
   const righeKaizen = team.map((p) => {
     const gs = di(g.data, p.id).filter((x) => x.ciclo === kCiclo);
     const conta = (f) => gs.filter(f).length;
-    return { etichetta: p.nome, parti: [
+    return { etichetta: p.nome, apri: p.id, parti: [
       { n: conta((x) => x.esito === "raggiunto" || x.avanzamento === "raggiunto"), classe: "p-ok" },
       { n: conta((x) => x.stato === "approvato" && !x.esito && x.avanzamento !== "raggiunto" && x.avanzamento !== "a_rischio"), classe: "p-linea" },
       { n: conta((x) => x.stato === "approvato" && !x.esito && x.avanzamento === "a_rischio"), classe: "p-rischio" },
@@ -79,7 +79,7 @@ export async function vistaDashboard(app) {
   const righeHansei = team.map((p) => {
     const ultima = di(h.data, p.id).filter((x) => x.fatta).sort((x, y) => (x.periodo < y.periodo ? 1 : -1))[0];
     const m = ultima ? mediaVoti(ultima.voti) : null;
-    return { etichetta: p.nome, valore: m != null ? Number(numero(m)) : null };
+    return { etichetta: p.nome, apri: p.id, valore: m != null ? Number(numero(m)) : null };
   });
 
   app.innerHTML = `
@@ -94,11 +94,11 @@ export async function vistaDashboard(app) {
       </header>
 
       <div class="tessere">
-        ${tessera(daRivedere, "Goals to review", "Sent for the kick-off", daRivedere ? "accesa" : "")}
-        ${tessera(`${ckFatti}<small>/${team.length}</small>`, `Check-ins · ${meseBreve(meseCk)}`, "Done this month")}
-        ${tessera(`${conObiettivi}<small>/${team.length}</small>`, "Approved Kaizen 90", etichettaCiclo(ciclo).replace("Kaizen 90 · ", ""))}
-        ${tessera(ultimaMedia != null ? numero(ultimaMedia) : "–", "Listening checklist", "Team average, latest check-ins")}
-        ${tessera(`${autoRicevute}<small>/${team.length}</small>`, `Self-assessments · ${meseBreve(periodo)}`, `${hFatte} reviews done`)}
+        ${tessera(daRivedere, "Goals to review", "Sent for the kick-off", daRivedere ? "accesa" : "", "#/team")}
+        ${tessera(`${ckFatti}<small>/${team.length}</small>`, `Check-ins · ${meseBreve(meseCk)}`, "Done this month", "", "#/team")}
+        ${tessera(`${conObiettivi}<small>/${team.length}</small>`, "Approved Kaizen 90", etichettaCiclo(ciclo).replace("Kaizen 90 · ", ""), "", "#/team")}
+        ${tessera(ultimaMedia != null ? numero(ultimaMedia) : "–", "Listening checklist", "Team average, latest check-ins", "", "#ascolto")}
+        ${tessera(`${autoRicevute}<small>/${team.length}</small>`, `Self-assessments · ${meseBreve(periodo)}`, `${hFatte} reviews done`, "", "#/team")}
       </div>
 
       <div class="due-colonne">
@@ -112,20 +112,20 @@ export async function vistaDashboard(app) {
         </article>
         <article class="scheda">
           <h2>Kaizen 90 · this cycle</h2>
-          <p class="nota-grigia">Goal by goal, where each team member stands.</p>
+          <p class="nota-grigia">Goal by goal, where each team member stands. Click a row to open that person.</p>
           ${barreImpilate(righeKaizen, [["p-ok", "Achieved"], ["p-linea", "On track"], ["p-rischio", "At risk"], ["p-parziale", "Partly / not achieved"], ["p-rivedere", "To review"], ["p-bozza", "Draft"]])}
         </article>
       </div>
 
       <div class="due-colonne">
-        <article class="scheda">
+        <article class="scheda" id="ascolto">
           <h2>Listening checklist</h2>
           <p class="nota-grigia">Team average at every check-in. It shows how well we listen to customers on the floor.</p>
           ${graficoLinea([{ nome: "Team average", punti: puntiTeam }], { min: 3, max: 5, titolo: "Listening checklist, team average" })}
         </article>
         <article class="scheda">
           <h2>Latest Hansei Review</h2>
-          <p class="nota-grigia">Average of behaviours and values, on the 1 to 5 scale. A 3 is the standard of the role.</p>
+          <p class="nota-grigia">Average of behaviours and values, 1 to 5. A 3 is the standard of the role (the line on each bar).</p>
           ${barreVoti(righeHansei)}
         </article>
       </div>
@@ -138,8 +138,18 @@ export async function vistaDashboard(app) {
       <p><a class="pulsante giallo" href="#/team">Open my team</a></p>
     </section>`;
 
+  const apri = (a) => {
+    apriPersona(a.dataset.apri, a.dataset.sez);
+    if (a.tagName !== "A") location.hash = `#/team/${a.dataset.apri}`;
+  };
   app.onclick = (e) => {
+    const t = e.target.closest('a[href="#ascolto"]');
+    if (t) { e.preventDefault(); return document.getElementById("ascolto").scrollIntoView({ behavior: "smooth", block: "center" }); }
     const a = e.target.closest("[data-apri]");
-    if (a) apriPersona(a.dataset.apri, a.dataset.sez);
+    if (a) apri(a);
+  };
+  app.onkeydown = (e) => {
+    const a = e.target.closest?.("[data-apri]");
+    if (a && a.tagName !== "A" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); apri(a); }
   };
 }
