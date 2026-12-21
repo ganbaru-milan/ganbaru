@@ -67,6 +67,11 @@ I dettagli sono in `docs/requisiti.md`.
   - La barra permette di passare tra Laura (`demo.manager`), Luca (`demo.luca`) e Giulia (`demo.giulia`) senza password, tramite la funzione protetta `demo`, che accetta solo account `demo.*` del negozio `demo`.
   - Barra su una riga in basso, richiudibile. Percorso guidato di 7 passi da ottobre a dicembre 2027 (la visita libera è a ottobre). "Ricomincia la demo" riporta Luca alle bozze già compilate; le bozze del manager (check-in, Hansei ed esiti) si preparano quando si arriva a quel passo.
   - Dopo la demo vanno cancellati: account `demo.*`, negozio `demo`, funzione `demo` su Supabase e in `supabase/functions/demo`, `js/demo.js` e il suo collegamento in `js/app.js`.
+- **Demo in inglese per EMEA** (dicembre 2026): cartella `demo/`, all'indirizzo `https://ganbaru-milan.github.io/ganbaru/demo/`.
+  - Copia del sito tradotta in inglese, senza Supabase: i dati sono inventati (`demo/js/seed.js`) e restano nel browser di chi la apre (`demo/js/supabase.js` imita il client Supabase). Niente login: all'apertura c'è il disclaimer, poi una pagina d'ingresso con i due lati (Line Manager e Team Member) e il tour guidato.
+  - Nel sito: barra laterale su computer con il cambio di lato, la scelta della persona, il mese della demo (ottobre, novembre, dicembre 2027), "Restart the demo" ed "Exit the demo". Dashboard del line manager in `demo/js/viste/dashboard.js`, grafici in `demo/js/grafici.js`, tour di 12 passi in `demo/js/demo.js`.
+  - Nessun riferimento esplicito all'azienda o ai negozi; Ganbaru è presentato come framework. Il sito vero e i suoi dati non vengono toccati.
+  - Se cambia il sito vero, la demo non si aggiorna da sola: va aggiornata a mano.
 - **In sospeso:** mail di promemoria ai manager (vedi `docs/decisioni-aperte.md`, punto 22).
 - Le risposte alle decisioni sono in `docs/decisioni-aperte.md`.
 
