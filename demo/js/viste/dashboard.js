@@ -95,10 +95,10 @@ export async function vistaDashboard(app) {
 
       <div class="tessere">
         ${tessera(daRivedere, "Goals to review", "Sent for the kick-off", daRivedere ? "accesa" : "", "#/team")}
-        ${tessera(`${ckFatti}<small>/${team.length}</small>`, `Check-ins · ${meseBreve(meseCk)}`, "Done this month", "", "#/team")}
-        ${tessera(`${conObiettivi}<small>/${team.length}</small>`, "Approved Kaizen 90", etichettaCiclo(ciclo).replace("Kaizen 90 · ", ""), "", "#/team")}
-        ${tessera(ultimaMedia != null ? numero(ultimaMedia) : "–", "Listening checklist", "Team average, latest check-ins", "", "#ascolto")}
-        ${tessera(`${autoRicevute}<small>/${team.length}</small>`, `Self-assessments · ${meseBreve(periodo)}`, `${hFatte} reviews done`, "", "#/team")}
+        ${tessera(`${ckFatti}<small>/${team.length}</small>`, "Check-ins done", meseBreve(meseCk), "", "#/team")}
+        ${tessera(`${conObiettivi}<small>/${team.length}</small>`, "Goals approved", etichettaCiclo(ciclo).replace("Kaizen 90 · ", ""), "", "#/team")}
+        ${tessera(ultimaMedia != null ? numero(ultimaMedia) : "–", "Listening checklist", "Team average", "", "#ascolto")}
+        ${tessera(`${autoRicevute}<small>/${team.length}</small>`, "Self-assessments", `${meseBreve(periodo)} · ${hFatte} reviewed`, "", "#/team")}
       </div>
 
       <div class="due-colonne">

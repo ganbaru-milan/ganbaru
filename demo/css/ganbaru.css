@@ -668,3 +668,30 @@ body.in-demo h1 { color: var(--testo); }
 .anno-strip li.kickoff { border-top-color: rgba(252, 205, 12, .7); }
 .tessera-valore { color: var(--testo); }
 .lato-card h3, .momento h3 { color: var(--testo); }
+
+/* Readable titles: the heavy display font only for page titles and big numbers */
+.scheda h2, .titolo-sezione, .tour h2, .momento h3, .lato-card h3, .finestra h2, .guida details.scheda summary h2, h2.sezione {
+  font-family: Barlow, system-ui, sans-serif; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+.scheda h2 { font-size: 21px; }
+.titolo-sezione { font-size: clamp(26px, 3vw, 34px); font-weight: 800; }
+.tour h2 { font-size: 22px; }
+.momento h3 { font-size: 22px; }
+.lato-card h3 { font-size: 28px; font-weight: 800; }
+h2.sezione { font-size: 24px; }
+.motto { font-family: Barlow, system-ui, sans-serif; font-weight: 700; }
+
+/* Dashboard: tiles fill each row edge to edge, cards in a row have the same height */
+.tessere { display: flex; flex-wrap: wrap; }
+.tessere > .tessera { flex: 1 1 150px; }
+.tessera-nome, .tessera-nota { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 14px; }
+.due-colonne { align-items: stretch; }
+@media (min-width: 900px) { .due-colonne { align-items: stretch; } }
+/* With the tour docked, the five tiles stay on one row */
+@media (min-width: 1280px) {
+  body.con-tour .tessere { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  body.con-tour .tessere:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  body.con-tour .tessera { padding: 14px 12px 12px; }
+  body.con-tour .tessera-valore { font-size: 30px; }
+  body.con-tour .tessera-nome { font-size: 14px; white-space: normal; padding-right: 10px; }
+  body.con-tour .tessera-nota { font-size: 12px; white-space: normal; }
+}
