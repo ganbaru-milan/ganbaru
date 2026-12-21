@@ -6,6 +6,14 @@ import { datiIniziali } from "./seed.js";
 const CHIAVE_DB = "ganbaru.en.db";
 const CHIAVE_UTENTE = "ganbaru.en.utente";
 
+// Every time the site is opened (or reloaded) the demo starts from zero:
+// fresh data, nobody signed in, no tour step, the entrance page and the disclaimer.
+try {
+  for (const k of Object.keys(localStorage)) if (k.startsWith("ganbaru.en.")) localStorage.removeItem(k);
+  sessionStorage.removeItem("ganbaru.en.disclaimer");
+} catch (_) { /* storage blocked: the demo works in memory */ }
+history.replaceState(null, "", location.pathname);
+
 export const configurato = true;
 export const emailDaUsername = (u) => u;
 

@@ -1,7 +1,7 @@
 // Ganbaru demo · start-up and navigation
 import { sb, messaggioErrore } from "./supabase.js";
 import { $, esc, avviso } from "./ui.js";
-import { vistaAccesso } from "./viste/accesso.js";
+import { vistaAccesso, disclaimer } from "./viste/accesso.js";
 import { vistaHome } from "./viste/home.js";
 import { vistaProfilo } from "./viste/profilo.js";
 import { vistaObiettivi } from "./viste/obiettivi.js";
@@ -150,4 +150,5 @@ sb.auth.onAuthStateChange((evento) => {
   }
 });
 
-avvia();
+// The disclaimer appears every time the site is opened, wherever you land
+avvia().finally(disclaimer);

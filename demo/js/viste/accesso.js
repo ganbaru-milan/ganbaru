@@ -4,7 +4,6 @@ import { entraNellaDemo } from "../demo.js";
 import { annoGanbaru } from "../grafici.js";
 import { attivaVivo } from "../vivo.js";
 
-const VISTO = "ganbaru.en.disclaimer";
 
 export function vistaAccesso(app) {
   app.innerHTML = `
@@ -108,11 +107,11 @@ export function vistaAccesso(app) {
     if (e.target.closest('[data-a="disclaimer"]')) disclaimer();
   };
   attivaVivo(app);
-  if (!sessionStorage.getItem(VISTO)) disclaimer();
 }
 
 // The disclaimer shown when the site opens (text approved by Alessandro)
-function disclaimer() {
+export function disclaimer() {
+  if (document.querySelector(".disclaimer-finestra")) return;
   const f = document.createElement("div");
   f.className = "finestra disclaimer-finestra";
   f.innerHTML = `
@@ -129,7 +128,6 @@ function disclaimer() {
   document.body.append(f);
   const b = $('[data-a="inizia"]', f);
   b.addEventListener("click", () => {
-    sessionStorage.setItem(VISTO, "1");
     f.remove();
   });
   b.focus();
